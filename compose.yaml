@@ -1,0 +1,47 @@
+# FL-XAI intrusion detection: website + Flask API (+ optional training).
+#
+#   docker compose up --build -d            start website and API
+#   open http://localhost:8080              website (Detect attacks uses the API)
+#   open http://localhost:5000/api/health   API
+#   docker compose down                     stop
+#
+#   docker compose --profile train run --rm pipeline
+#       re-train the models inside Docker (about 20 minutes), then
+#       docker compose up --build -d   to use the new results
+#
+# frontend/public/results.json and detector.json must exist first: they come
+# from the training pipeline (locally, in Docker as above, or from CI).
+name: fl-xai-ids
+
+services:
+  backend:
+    build: ./backend
+    container_name: fl-xai-backend
+    ports:
+      - "5000:5000"
+    environment:
+      DETECTOR_PATH: /model/detector.json
+      CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+    volumes:
+      - ./frontend/public:/model:ro
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:5000
+    container_name: fl-xai-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  pipeline:
+    build: .
+    container_name: fl-xai-pipeline
+    profiles: ["train"]
+    volumes:
+      - .:/project

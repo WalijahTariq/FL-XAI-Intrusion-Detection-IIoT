@@ -1,0 +1,328 @@
+{
+  "classes": [
+    "Backdoor",
+    "DDoS_HTTP",
+    "DDoS_ICMP",
+    "DDoS_TCP",
+    "DDoS_UDP",
+    "Normal",
+    "Password",
+    "Port_Scanning",
+    "SQL_injection",
+    "Uploading",
+    "Vulnerability_scanner",
+    "XSS",
+    "Zero_Day"
+  ],
+  "xgb_params": {
+    "n_estimators": 215,
+    "max_depth": 15,
+    "learning_rate": 0.101,
+    "subsample": 0.884,
+    "colsample_bytree": 0.809,
+    "gamma": 0.187,
+    "min_child_weight": 3,
+    "tree_method": "hist",
+    "objective": "multi:softprob",
+    "eval_metric": "mlogloss",
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": 0
+  },
+  "protocol": {
+    "paper_protocol": {
+      "all_test_rows": {
+        "accuracy": 0.9449693746735672,
+        "macro_f1": 0.9457014503714398,
+        "weighted_f1": 0.9457019735821651,
+        "n": 63183
+      },
+      "real_test_rows_only": {
+        "accuracy": 0.946470207253886,
+        "macro_f1": 0.9381646595244214,
+        "weighted_f1": 0.9469833037222113,
+        "n": 30880
+      },
+      "synthetic_test_rows_only": {
+        "accuracy": 0.9435346562238801,
+        "macro_f1": 0.9468991631808891,
+        "weighted_f1": 0.9444648987079803,
+        "n": 32303
+      },
+      "share_of_test_rows_synthetic": 0.5112609404428407,
+      "fit_seconds": 44.94792993299998
+    },
+    "leak_free_protocol": {
+      "real_test_rows": {
+        "accuracy": 0.9380402995147347,
+        "macro_f1": 0.9284452028632313,
+        "weighted_f1": 0.938551396220474,
+        "n": 31117
+      },
+      "fit_seconds": 46.57161055900002
+    }
+  },
+  "loao": [
+    {
+      "held_out": "Backdoor",
+      "n_unseen": 10195,
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "alert_raised": 1.0
+      },
+      "open_set": {
+        "threshold": 0.5161235928535461,
+        "flagged_unknown": 0.00039234919077979404,
+        "alert_raised": 1.0,
+        "missed": 0.0
+      },
+      "top_predicted_as": {
+        "Zero_Day": 10025,
+        "Port_Scanning": 165,
+        "Vulnerability_scanner": 5
+      },
+      "known_acc_on_accepted": 0.968216044019693,
+      "normal_false_alarm_closed": 0.0,
+      "normal_false_alarm_open": 0.0
+    },
+    {
+      "held_out": "DDoS_HTTP",
+      "n_unseen": 10561,
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "alert_raised": 1.0
+      },
+      "open_set": {
+        "threshold": 0.5363525152206421,
+        "flagged_unknown": 0.48679102357731274,
+        "alert_raised": 1.0,
+        "missed": 0.0
+      },
+      "top_predicted_as": {
+        "SQL_injection": 4250,
+        "Password": 2790,
+        "XSS": 1732
+      },
+      "known_acc_on_accepted": 0.9780263395273318,
+      "normal_false_alarm_closed": 0.0,
+      "normal_false_alarm_open": 0.0
+    },
+    {
+      "held_out": "DDoS_ICMP",
+      "n_unseen": 14090,
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "alert_raised": 1.0
+      },
+      "open_set": {
+        "threshold": 0.4943132698535919,
+        "flagged_unknown": 0.0,
+        "alert_raised": 1.0,
+        "missed": 0.0
+      },
+      "top_predicted_as": {
+        "Zero_Day": 14090
+      },
+      "known_acc_on_accepted": 0.9594059039223675,
+      "normal_false_alarm_closed": 0.0,
+      "normal_false_alarm_open": 0.0
+    },
+    {
+      "held_out": "DDoS_TCP",
+      "n_unseen": 10247,
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "alert_raised": 1.0
+      },
+      "open_set": {
+        "threshold": 0.49767088890075684,
+        "flagged_unknown": 0.021079340294720406,
+        "alert_raised": 1.0,
+        "missed": 0.0
+      },
+      "top_predicted_as": {
+        "Port_Scanning": 8242,
+        "Zero_Day": 1065,
+        "Backdoor": 940
+      },
+      "known_acc_on_accepted": 0.9634632097334879,
+      "normal_false_alarm_closed": 0.0,
+      "normal_false_alarm_open": 0.0
+    },
+    {
+      "held_out": "DDoS_UDP",
+      "n_unseen": 14498,
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "alert_raised": 1.0
+      },
+      "open_set": {
+        "threshold": 0.49570050835609436,
+        "flagged_unknown": 0.0,
+        "alert_raised": 1.0,
+        "missed": 0.0
+      },
+      "top_predicted_as": {
+        "Zero_Day": 13096,
+        "DDoS_ICMP": 1402
+      },
+      "known_acc_on_accepted": 0.959918200408998,
+      "normal_false_alarm_closed": 0.0,
+      "normal_false_alarm_open": 0.0
+    },
+    {
+      "held_out": "Password",
+      "n_unseen": 9989,
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "alert_raised": 1.0
+      },
+      "open_set": {
+        "threshold": 0.5679675340652466,
+        "flagged_unknown": 0.21673841225347884,
+        "alert_raised": 1.0,
+        "missed": 0.0
+      },
+      "top_predicted_as": {
+        "DDoS_HTTP": 3407,
+        "SQL_injection": 2201,
+        "Vulnerability_scanner": 2108
+      },
+      "known_acc_on_accepted": 0.9776267755810171,
+      "normal_false_alarm_closed": 0.0,
+      "normal_false_alarm_open": 0.0
+    },
+    {
+      "held_out": "Port_Scanning",
+      "n_unseen": 10071,
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "alert_raised": 1.0
+      },
+      "open_set": {
+        "threshold": 0.5189133286476135,
+        "flagged_unknown": 0.018071690993943006,
+        "alert_raised": 1.0,
+        "missed": 0.0
+      },
+      "top_predicted_as": {
+        "Backdoor": 4505,
+        "DDoS_TCP": 4394,
+        "Zero_Day": 1172
+      },
+      "known_acc_on_accepted": 0.9700510001085109,
+      "normal_false_alarm_closed": 0.0,
+      "normal_false_alarm_open": 0.0
+    },
+    {
+      "held_out": "SQL_injection",
+      "n_unseen": 10311,
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "alert_raised": 1.0
+      },
+      "open_set": {
+        "threshold": 0.5648924112319946,
+        "flagged_unknown": 0.1373290660459703,
+        "alert_raised": 1.0,
+        "missed": 0.0
+      },
+      "top_predicted_as": {
+        "DDoS_HTTP": 5410,
+        "Vulnerability_scanner": 3195,
+        "Password": 1299
+      },
+      "known_acc_on_accepted": 0.9772480255053981,
+      "normal_false_alarm_closed": 0.0,
+      "normal_false_alarm_open": 0.0
+    },
+    {
+      "held_out": "Uploading",
+      "n_unseen": 10269,
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "alert_raised": 1.0
+      },
+      "open_set": {
+        "threshold": 0.5374157428741455,
+        "flagged_unknown": 0.24793066510857922,
+        "alert_raised": 1.0,
+        "missed": 0.0
+      },
+      "top_predicted_as": {
+        "DDoS_HTTP": 2747,
+        "Password": 2710,
+        "XSS": 2499
+      },
+      "known_acc_on_accepted": 0.9702884719271078,
+      "normal_false_alarm_closed": 0.0,
+      "normal_false_alarm_open": 0.0
+    },
+    {
+      "held_out": "Vulnerability_scanner",
+      "n_unseen": 10076,
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "alert_raised": 1.0
+      },
+      "open_set": {
+        "threshold": 0.5084249973297119,
+        "flagged_unknown": 0.04654624851131401,
+        "alert_raised": 1.0,
+        "missed": 0.0
+      },
+      "top_predicted_as": {
+        "SQL_injection": 4259,
+        "Uploading": 4203,
+        "DDoS_HTTP": 1096
+      },
+      "known_acc_on_accepted": 0.9656057866184449,
+      "normal_false_alarm_closed": 0.0,
+      "normal_false_alarm_open": 0.0
+    },
+    {
+      "held_out": "XSS",
+      "n_unseen": 10052,
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "alert_raised": 1.0
+      },
+      "open_set": {
+        "threshold": 0.5452354550361633,
+        "flagged_unknown": 0.3339633903700756,
+        "alert_raised": 1.0,
+        "missed": 0.0
+      },
+      "top_predicted_as": {
+        "Password": 3498,
+        "DDoS_HTTP": 3114,
+        "Uploading": 1929
+      },
+      "known_acc_on_accepted": 0.9731351918140073,
+      "normal_false_alarm_closed": 0.0,
+      "normal_false_alarm_open": 0.0
+    },
+    {
+      "held_out": "Zero_Day",
+      "n_unseen": 10925,
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "alert_raised": 1.0
+      },
+      "open_set": {
+        "threshold": 0.5116701722145081,
+        "flagged_unknown": 0.0,
+        "alert_raised": 1.0,
+        "missed": 0.0
+      },
+      "top_predicted_as": {
+        "Backdoor": 9691,
+        "Port_Scanning": 1234
+      },
+      "known_acc_on_accepted": 0.972353583121135,
+      "normal_false_alarm_closed": 0.0,
+      "normal_false_alarm_open": 0.0
+    }
+  ],
+  "total_seconds": 543.841994007
+}

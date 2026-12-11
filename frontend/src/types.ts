@@ -26,6 +26,8 @@ export interface BuildInfo {
 export interface Settings {
   random_state: number;
   test_size: number;
+  smote_before_split?: boolean;
+  fix_absence_artifact?: boolean;
   stratify: boolean;
   smote_k_neighbors: number;
   dropped_classes: string[];
@@ -58,7 +60,7 @@ export interface Results {
   schema_version: number;
   build: BuildInfo;
   settings: Settings;
-  stages: { calibration: boolean; shap: boolean; federated: boolean };
+  stages: { calibration: boolean; shap: boolean; federated: boolean; detector?: boolean };
   paper: { title: string; venue: string; benchmark_targets: Partial<Record<MetricName, number>> };
   dataset: {
     file: string;
@@ -68,6 +70,7 @@ export interface Results {
     rows_after_cleaning: number;
     class_counts_after_cleaning: Record<string, number>;
     class_counts_after_smote: Record<string, number>;
+    smote_applied_to?: string;
     n_features: number;
     feature_names: string[];
     train_rows: number;
@@ -89,4 +92,62 @@ export interface Results {
     metrics: Record<MetricName, number>;
     mean_pairwise_spearman: number | null;
   };
+  detector?: DetectorSummary | null;
+  zero_day?: ZeroDaySummary | null;
+}
+
+// ---- novelty -------------------------------------------------------------
+
+export interface DetectorSummary {
+  n_features: number;
+  known_accept_rate: number;
+  models: Record<string, {
+    title: string;
+    held_out: string | null;
+    threshold: number;
+    n_trees: number;
+    evaluation: Record<string, number>;
+  }>;
+  verification_max_difference: number;
+}
+
+/** mean and standard deviation over random seeds */
+export interface MeanStd {
+  mean: number;
+  std: number;
+  n: number;
+}
+
+export type DetectorName = "msp" | "entropy" | "margin" | "knn" | "iforest" | "msp+knn";
+
+export interface ZeroDaySummary {
+  seeds: number[];
+  complete: boolean;
+  model: string;
+  known_accept_rate: number;
+  file: string;
+  file_modified: string;
+  protocol: Partial<Record<"artifact_present" | "artifact_fixed", {
+    paper_protocol: Record<"accuracy" | "macro_f1", MeanStd>;
+    paper_protocol_real_rows: Record<"accuracy" | "macro_f1", MeanStd>;
+    fair_protocol: Record<"accuracy" | "macro_f1", MeanStd>;
+    share_of_test_rows_synthetic: MeanStd;
+  }>>;
+  calibration_check: null | {
+    seed: number;
+    calibrated: { accuracy: number; macro_f1: number };
+    uncalibrated: { accuracy: number; macro_f1: number };
+  };
+  closed_set: { missed_as_normal: MeanStd; normal_false_alarm: MeanStd };
+  per_detector: Record<DetectorName, Record<
+    "auroc" | "flagged_unknown" | "missed" | "known_test_sent_to_unknown" | "normal_false_alarm" |
+    "known_accuracy_on_accepted", MeanStd | null>>;
+  per_attack: {
+    held_out: string;
+    n_unseen: number;
+    missed_closed: MeanStd;
+    most_often_called: string;
+    most_often_called_share: number;
+    detectors: Record<DetectorName, Record<"flagged_unknown" | "missed" | "auroc", MeanStd>>;
+  }[];
 }

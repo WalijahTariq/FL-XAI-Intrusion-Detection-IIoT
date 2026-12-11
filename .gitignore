@@ -1,5 +1,6 @@
 # Environment
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -18,6 +19,7 @@ outputs/
 frontend/node_modules/
 frontend/dist/
 frontend/public/results.json
+frontend/public/detector.json
 
 # OS / editor
 .DS_Store

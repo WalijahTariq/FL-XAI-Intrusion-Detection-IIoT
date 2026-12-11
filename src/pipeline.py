@@ -71,16 +71,37 @@ class Pipeline:
         preprocessed = preprocessing.preprocess(raw, top_k=self.top_k)
         return raw_counts, preprocessed
 
-    def balance_and_split(self, preprocessed):
-        X_bal, y_bal = balancing.apply_smote(preprocessed.X, preprocessed.y)
+    def balance_and_split(self, preprocessed, smote_before_split: bool | None = None):
+        """Balance with SMOTE and make the 80/20 split.
+
+        ``smote_before_split`` (default ``config.SMOTE_BEFORE_SPLIT``):
+          True  -- paper protocol: SMOTE on all rows, then split (the test set
+                   then contains synthetic rows),
+          False -- fair protocol: split first, SMOTE on the training rows only,
+                   so the test set holds real rows only.
+        X_bal / y_bal are the rows SMOTE was applied to.
+        """
+        if smote_before_split is None:
+            smote_before_split = config.SMOTE_BEFORE_SPLIT
+        if smote_before_split:
+            X_bal, y_bal = balancing.apply_smote(preprocessed.X, preprocessed.y)
+            X_train, X_test, y_train, y_test = train_test_split(
+                X_bal, y_bal,
+                test_size=config.TEST_SIZE,
+                stratify=y_bal,
+                random_state=config.RANDOM_STATE,
+            )
+        else:
+            X_tr, X_test, y_tr, y_test = train_test_split(
+                preprocessed.X, preprocessed.y,
+                test_size=config.TEST_SIZE,
+                stratify=preprocessed.y,
+                random_state=config.RANDOM_STATE,
+            )
+            X_bal, y_bal = balancing.apply_smote(X_tr, y_tr)
+            X_train, y_train = X_bal, y_bal
         importance_df = feature_selection.compute_importances(
             X_bal, y_bal, preprocessed.feature_names
-        )
-        X_train, X_test, y_train, y_test = train_test_split(
-            X_bal, y_bal,
-            test_size=config.TEST_SIZE,
-            stratify=y_bal,
-            random_state=config.RANDOM_STATE,
         )
         return X_bal, y_bal, importance_df, X_train, X_test, y_train, y_test
 

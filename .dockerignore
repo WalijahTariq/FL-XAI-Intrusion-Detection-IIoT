@@ -1,0 +1,5 @@
+# The root Dockerfile (training pipeline) only needs requirements.txt;
+# the project itself is mounted at run time. Ignore everything else so the
+# dataset, virtual environment and node_modules are not sent to Docker.
+*
+!requirements.txt

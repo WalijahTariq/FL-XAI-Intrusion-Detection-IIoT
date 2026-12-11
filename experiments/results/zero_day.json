@@ -1,0 +1,4821 @@
+{
+  "protocol": {
+    "42": {
+      "artifact_present": {
+        "paper_protocol": {
+          "all_test_rows": {
+            "accuracy": 0.9463779814190526,
+            "macro_f1": 0.9471501180156753,
+            "weighted_f1": 0.947150650739048,
+            "n": 63183
+          },
+          "real_test_rows_only": {
+            "accuracy": 0.9473121761658031,
+            "macro_f1": 0.9391696809505847,
+            "weighted_f1": 0.9478327315318591,
+            "n": 30880
+          },
+          "share_of_test_rows_synthetic": 0.5112609404428407
+        },
+        "fair_protocol": {
+          "real_test_rows": {
+            "accuracy": 0.9386187614487258,
+            "macro_f1": 0.9291692791495831,
+            "weighted_f1": 0.9391623113849883,
+            "n": 31117
+          }
+        }
+      },
+      "artifact_fixed": {
+        "paper_protocol": {
+          "all_test_rows": {
+            "accuracy": 0.9397622778278968,
+            "macro_f1": 0.940477681216825,
+            "weighted_f1": 0.940478404195596,
+            "n": 63183
+          },
+          "real_test_rows_only": {
+            "accuracy": 0.9397668393782384,
+            "macro_f1": 0.9318256255350629,
+            "weighted_f1": 0.9402563943617344,
+            "n": 30880
+          },
+          "share_of_test_rows_synthetic": 0.5112609404428407
+        },
+        "fair_protocol": {
+          "real_test_rows": {
+            "accuracy": 0.9292669601825368,
+            "macro_f1": 0.9200817939177229,
+            "weighted_f1": 0.9296713761177552,
+            "n": 31117
+          }
+        }
+      }
+    },
+    "7": {
+      "artifact_present": {
+        "paper_protocol": {
+          "all_test_rows": {
+            "accuracy": 0.9434341515914091,
+            "macro_f1": 0.9442197831908508,
+            "weighted_f1": 0.9442195044307116,
+            "n": 63183
+          },
+          "real_test_rows_only": {
+            "accuracy": 0.9457528957528958,
+            "macro_f1": 0.9376861553727919,
+            "weighted_f1": 0.9463137674358623,
+            "n": 31080
+          },
+          "share_of_test_rows_synthetic": 0.5080955320260196
+        },
+        "fair_protocol": {
+          "real_test_rows": {
+            "accuracy": 0.9397435485425973,
+            "macro_f1": 0.9303112876604924,
+            "weighted_f1": 0.9401531591502027,
+            "n": 31117
+          }
+        }
+      },
+      "artifact_fixed": {
+        "paper_protocol": {
+          "all_test_rows": {
+            "accuracy": 0.9353148790022633,
+            "macro_f1": 0.9360391334049096,
+            "weighted_f1": 0.9360388931329168,
+            "n": 63183
+          },
+          "real_test_rows_only": {
+            "accuracy": 0.9356499356499357,
+            "macro_f1": 0.9278640103875108,
+            "weighted_f1": 0.9361792131433881,
+            "n": 31080
+          },
+          "share_of_test_rows_synthetic": 0.5080955320260196
+        },
+        "fair_protocol": {
+          "real_test_rows": {
+            "accuracy": 0.9315165343702799,
+            "macro_f1": 0.9225165361094724,
+            "weighted_f1": 0.9318027122578367,
+            "n": 31117
+          }
+        }
+      }
+    },
+    "2026": {
+      "artifact_present": {
+        "paper_protocol": {
+          "all_test_rows": {
+            "accuracy": 0.945238434388997,
+            "macro_f1": 0.9460930099859369,
+            "weighted_f1": 0.9460908942091155,
+            "n": 63183
+          },
+          "real_test_rows_only": {
+            "accuracy": 0.9470035778175313,
+            "macro_f1": 0.9391518097181193,
+            "weighted_f1": 0.9475655478985932,
+            "n": 31304
+          },
+          "share_of_test_rows_synthetic": 0.5045502745991801
+        },
+        "fair_protocol": {
+          "real_test_rows": {
+            "accuracy": 0.93726901693608,
+            "macro_f1": 0.9275947706409718,
+            "weighted_f1": 0.9377747980981459,
+            "n": 31117
+          }
+        }
+      },
+      "artifact_fixed": {
+        "paper_protocol": {
+          "all_test_rows": {
+            "accuracy": 0.9379421679882247,
+            "macro_f1": 0.9386803966700779,
+            "weighted_f1": 0.938678436957252,
+            "n": 63183
+          },
+          "real_test_rows_only": {
+            "accuracy": 0.9386340403782264,
+            "macro_f1": 0.930852407736788,
+            "weighted_f1": 0.9391031784317942,
+            "n": 31304
+          },
+          "share_of_test_rows_synthetic": 0.5045502745991801
+        },
+        "fair_protocol": {
+          "real_test_rows": {
+            "accuracy": 0.9276279847028955,
+            "macro_f1": 0.9181532957441197,
+            "weighted_f1": 0.9280880479302435,
+            "n": 31117
+          }
+        }
+      }
+    }
+  },
+  "loao": [
+    {
+      "seed": 42,
+      "held_out": "Backdoor",
+      "n_unseen": 10195,
+      "fit_seconds": 65.95554045999961,
+      "known_test": {
+        "accuracy": 0.9279180136185432,
+        "macro_f1": 0.9175159291777636,
+        "weighted_f1": 0.9282489417829172,
+        "n": 29078
+      },
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "normal_false_alarm": 0.024074074074074074
+      },
+      "top_predicted_as": {
+        "Zero_Day": 9540,
+        "Uploading": 387,
+        "Port_Scanning": 126
+      },
+      "thresholds": {
+        "msp": 0.5327057902650854,
+        "entropy": 1.3120202339444518,
+        "margin": 0.7974991549132477,
+        "knn": 0.3813189722099508,
+        "iforest": 0.48791012575538834,
+        "msp+knn": {
+          "msp": 0.5850075381944179,
+          "knn": 0.5559787470439819
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.7318584307968613,
+          "flagged_unknown": 0.09632172633643943,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.049246853291147946,
+          "normal_false_alarm": 0.024897119341563786,
+          "known_accuracy_on_accepted": 0.9568472835129856
+        },
+        "entropy": {
+          "auroc": 0.7428606763341473,
+          "flagged_unknown": 0.15507601765571358,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.049625146158607886,
+          "normal_false_alarm": 0.02448559670781893,
+          "known_accuracy_on_accepted": 0.9568301067486883
+        },
+        "margin": {
+          "auroc": 0.7266261390066144,
+          "flagged_unknown": 0.09995095635115253,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.050347341632849575,
+          "normal_false_alarm": 0.027983539094650206,
+          "known_accuracy_on_accepted": 0.9566524226841457
+        },
+        "knn": {
+          "auroc": 0.7062468365261068,
+          "flagged_unknown": 0.2016674840608141,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04508563174908866,
+          "normal_false_alarm": 0.13353909465020578,
+          "known_accuracy_on_accepted": 0.9248028234955162
+        },
+        "iforest": {
+          "auroc": 0.3550428569438355,
+          "flagged_unknown": 0.0059833251593918585,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.05148222023522938,
+          "normal_false_alarm": 0.2234567901234568,
+          "known_accuracy_on_accepted": 0.9260722961458976
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.10564001961745954,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.045739046701974,
+          "normal_false_alarm": 0.0823045267489712,
+          "known_accuracy_on_accepted": 0.9410047570996107
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "held_out": "DDoS_HTTP",
+      "n_unseen": 10561,
+      "fit_seconds": 62.41701278900018,
+      "known_test": {
+        "accuracy": 0.9375969660403378,
+        "macro_f1": 0.9286866070963077,
+        "weighted_f1": 0.9378815048279968,
+        "n": 29005
+      },
+      "closed_set": {
+        "missed_as_normal": 0.007859104251491337,
+        "normal_false_alarm": 0.02345679012345679
+      },
+      "top_predicted_as": {
+        "SQL_injection": 3631,
+        "Password": 3127,
+        "Vulnerability_scanner": 1472
+      },
+      "thresholds": {
+        "msp": 0.5252039212826303,
+        "entropy": 1.1891129139557814,
+        "margin": 0.8347754098342502,
+        "knn": 0.3824163167559804,
+        "iforest": 0.486828591527436,
+        "msp+knn": {
+          "msp": 0.6135883406218692,
+          "knn": 0.579881216798336
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.9269779325699652,
+          "flagged_unknown": 0.34854653915348927,
+          "missed": 0.0076697282454313035,
+          "known_test_sent_to_unknown": 0.05033614893983796,
+          "normal_false_alarm": 0.023868312757201648,
+          "known_accuracy_on_accepted": 0.9700490107097477
+        },
+        "entropy": {
+          "auroc": 0.9309281541351585,
+          "flagged_unknown": 0.4276110216835527,
+          "missed": 0.0076697282454313035,
+          "known_test_sent_to_unknown": 0.04978451991036028,
+          "normal_false_alarm": 0.02345679012345679,
+          "known_accuracy_on_accepted": 0.9704292297086463
+        },
+        "margin": {
+          "auroc": 0.9253765610972421,
+          "flagged_unknown": 0.34068743490199793,
+          "missed": 0.007196288230281223,
+          "known_test_sent_to_unknown": 0.05054300982589209,
+          "normal_false_alarm": 0.025925925925925925,
+          "known_accuracy_on_accepted": 0.9692073060023966
+        },
+        "knn": {
+          "auroc": 0.6238714348134635,
+          "flagged_unknown": 0.288135593220339,
+          "missed": 0.007859104251491337,
+          "known_test_sent_to_unknown": 0.04719875883468368,
+          "normal_false_alarm": 0.12901234567901235,
+          "known_accuracy_on_accepted": 0.934903748733536
+        },
+        "iforest": {
+          "auroc": 0.2991918139813782,
+          "flagged_unknown": 0.0001893760060600322,
+          "missed": 0.007859104251491337,
+          "known_test_sent_to_unknown": 0.04826754007929667,
+          "normal_false_alarm": 0.2518518518518518,
+          "known_accuracy_on_accepted": 0.9344321680854918
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.4314932298077834,
+          "missed": 0.00776441624846132,
+          "known_test_sent_to_unknown": 0.042234097569384586,
+          "normal_false_alarm": 0.07716049382716049,
+          "known_accuracy_on_accepted": 0.9512598992080633
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "held_out": "DDoS_ICMP",
+      "n_unseen": 14090,
+      "fit_seconds": 65.58811677700032,
+      "known_test": {
+        "accuracy": 0.9212693028022192,
+        "macro_f1": 0.9125052954336909,
+        "weighted_f1": 0.9217544363063168,
+        "n": 28299
+      },
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "normal_false_alarm": 0.025308641975308643
+      },
+      "top_predicted_as": {
+        "Zero_Day": 14090
+      },
+      "thresholds": {
+        "msp": 0.5504651959822935,
+        "entropy": 1.4100999816197046,
+        "margin": 0.8247562776715226,
+        "knn": 0.38541422847883045,
+        "iforest": 0.4964639726555235,
+        "msp+knn": {
+          "msp": 0.6135603095625176,
+          "knn": 0.5711118630689644
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.9846607946156237,
+          "flagged_unknown": 1.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04721014876850772,
+          "normal_false_alarm": 0.025308641975308643,
+          "known_accuracy_on_accepted": 0.9488187516225939
+        },
+        "entropy": {
+          "auroc": 0.9908069915773945,
+          "flagged_unknown": 1.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04819958302413513,
+          "normal_false_alarm": 0.025308641975308643,
+          "known_accuracy_on_accepted": 0.9490254315945795
+        },
+        "margin": {
+          "auroc": 0.9577736811340704,
+          "flagged_unknown": 1.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.0502491254107919,
+          "normal_false_alarm": 0.02757201646090535,
+          "known_accuracy_on_accepted": 0.9500688320869145
+        },
+        "knn": {
+          "auroc": 0.979288467811699,
+          "flagged_unknown": 0.936763662171753,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04660942082759108,
+          "normal_false_alarm": 0.1242798353909465,
+          "known_accuracy_on_accepted": 0.9177909562638992
+        },
+        "iforest": {
+          "auroc": 0.7230959140041889,
+          "flagged_unknown": 0.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.05053182091239973,
+          "normal_false_alarm": 0.22325102880658437,
+          "known_accuracy_on_accepted": 0.9223268450630838
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.9999290276792051,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.041414890985547195,
+          "normal_false_alarm": 0.07757201646090535,
+          "known_accuracy_on_accepted": 0.9307332178272569
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "held_out": "DDoS_TCP",
+      "n_unseen": 10247,
+      "fit_seconds": 65.78056831200001,
+      "known_test": {
+        "accuracy": 0.9238655520005504,
+        "macro_f1": 0.912861766637802,
+        "weighted_f1": 0.924260240353045,
+        "n": 29067
+      },
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "normal_false_alarm": 0.02263374485596708
+      },
+      "top_predicted_as": {
+        "Port_Scanning": 7200,
+        "Backdoor": 1318,
+        "Password": 650
+      },
+      "thresholds": {
+        "msp": 0.5421368906750865,
+        "entropy": 1.4046292908537394,
+        "margin": 0.8070298442030972,
+        "knn": 0.3885787786995919,
+        "iforest": 0.4859739983499389,
+        "msp+knn": {
+          "msp": 0.6136753781993216,
+          "knn": 0.5684795054307259
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.7089667508611874,
+          "flagged_unknown": 0.12833024299795062,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04826779509409296,
+          "normal_false_alarm": 0.023045267489711935,
+          "known_accuracy_on_accepted": 0.9519953730480046
+        },
+        "entropy": {
+          "auroc": 0.7082324271036583,
+          "flagged_unknown": 0.14443251683419536,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.048955860597928925,
+          "normal_false_alarm": 0.02263374485596708,
+          "known_accuracy_on_accepted": 0.9514903776588048
+        },
+        "margin": {
+          "auroc": 0.7216189573615907,
+          "flagged_unknown": 0.19381282326534596,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.05194894553961537,
+          "normal_false_alarm": 0.02633744855967078,
+          "known_accuracy_on_accepted": 0.9530790724679755
+        },
+        "knn": {
+          "auroc": 0.9281445076151517,
+          "flagged_unknown": 0.7467551478481507,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.046478824784119445,
+          "normal_false_alarm": 0.11707818930041153,
+          "known_accuracy_on_accepted": 0.9204791456198586
+        },
+        "iforest": {
+          "auroc": 0.7779085725592285,
+          "flagged_unknown": 0.1219869230018542,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.05108886365982041,
+          "normal_false_alarm": 0.22242798353909465,
+          "known_accuracy_on_accepted": 0.9221956348343122
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.16395042451449204,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04007981559844497,
+          "normal_false_alarm": 0.07592592592592592,
+          "known_accuracy_on_accepted": 0.9332664325137983
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "held_out": "DDoS_UDP",
+      "n_unseen": 14498,
+      "fit_seconds": 69.77727892599978,
+      "known_test": {
+        "accuracy": 0.92167842081015,
+        "macro_f1": 0.9131226905266638,
+        "weighted_f1": 0.9221662223076127,
+        "n": 28217
+      },
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "normal_false_alarm": 0.024074074074074074
+      },
+      "top_predicted_as": {
+        "Zero_Day": 13096,
+        "DDoS_ICMP": 1402
+      },
+      "thresholds": {
+        "msp": 0.5465282790344412,
+        "entropy": 1.4156170413591984,
+        "margin": 0.8167595722297077,
+        "knn": 0.37551897425606695,
+        "iforest": 0.49016856346978843,
+        "msp+knn": {
+          "msp": 0.6134937353702505,
+          "knn": 0.5580515923350621
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.9838936568066161,
+          "flagged_unknown": 1.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.0481978948860616,
+          "normal_false_alarm": 0.0242798353909465,
+          "known_accuracy_on_accepted": 0.9498454779014782
+        },
+        "entropy": {
+          "auroc": 0.9928955889141536,
+          "flagged_unknown": 1.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04720558528546621,
+          "normal_false_alarm": 0.024074074074074074,
+          "known_accuracy_on_accepted": 0.9488190440766227
+        },
+        "margin": {
+          "auroc": 0.9710730081624617,
+          "flagged_unknown": 0.903297006483653,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.05099762554488429,
+          "normal_false_alarm": 0.02633744855967078,
+          "known_accuracy_on_accepted": 0.950929867801927
+        },
+        "knn": {
+          "auroc": 0.9448188482777775,
+          "flagged_unknown": 0.8473582563112153,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.047666300457171205,
+          "normal_false_alarm": 0.13024691358024693,
+          "known_accuracy_on_accepted": 0.9179815421256327
+        },
+        "iforest": {
+          "auroc": 0.41578180243565244,
+          "flagged_unknown": 0.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.049438281886805824,
+          "normal_false_alarm": 0.2337448559670782,
+          "known_accuracy_on_accepted": 0.9201029006039818
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.903297006483653,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.03994046142396428,
+          "normal_false_alarm": 0.07633744855967078,
+          "known_accuracy_on_accepted": 0.9307862679955703
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "held_out": "Password",
+      "n_unseen": 9989,
+      "fit_seconds": 64.30786111100042,
+      "known_test": {
+        "accuracy": 0.9445722723994643,
+        "macro_f1": 0.9362922934491608,
+        "weighted_f1": 0.9447240743952103,
+        "n": 29119
+      },
+      "closed_set": {
+        "missed_as_normal": 0.0393432776053659,
+        "normal_false_alarm": 0.013786008230452675
+      },
+      "top_predicted_as": {
+        "DDoS_HTTP": 3410,
+        "SQL_injection": 2339,
+        "Vulnerability_scanner": 2232
+      },
+      "thresholds": {
+        "msp": 0.4422313289717185,
+        "entropy": 1.1120908595969,
+        "margin": 0.684875411927316,
+        "knn": 0.3492634997983589,
+        "iforest": 0.49168569935762996,
+        "msp+knn": {
+          "msp": 0.5411987431066653,
+          "knn": 0.5026365554119174
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.9149215739360069,
+          "flagged_unknown": 0.27269996996696366,
+          "missed": 0.036339973971368504,
+          "known_test_sent_to_unknown": 0.04969264054397472,
+          "normal_false_alarm": 0.014197530864197531,
+          "known_accuracy_on_accepted": 0.9709453599306158
+        },
+        "entropy": {
+          "auroc": 0.915173432422012,
+          "flagged_unknown": 0.2560816898588447,
+          "missed": 0.03694063469816798,
+          "known_test_sent_to_unknown": 0.04804423228819671,
+          "normal_false_alarm": 0.014197530864197531,
+          "known_accuracy_on_accepted": 0.9690836940836941
+        },
+        "margin": {
+          "auroc": 0.9162489105817491,
+          "flagged_unknown": 0.2958254079487436,
+          "missed": 0.03593953348683552,
+          "known_test_sent_to_unknown": 0.05007040076925719,
+          "normal_false_alarm": 0.015020576131687243,
+          "known_accuracy_on_accepted": 0.9712230215827338
+        },
+        "knn": {
+          "auroc": 0.6328227233548371,
+          "flagged_unknown": 0.19901892081289418,
+          "missed": 0.037341075182700974,
+          "known_test_sent_to_unknown": 0.04838765067481713,
+          "normal_false_alarm": 0.1337448559670782,
+          "known_accuracy_on_accepted": 0.942403464453266
+        },
+        "iforest": {
+          "auroc": 0.40183581382496125,
+          "flagged_unknown": 0.029932926218840725,
+          "missed": 0.039243167484232656,
+          "known_test_sent_to_unknown": 0.04979566605996085,
+          "normal_false_alarm": 0.2168724279835391,
+          "known_accuracy_on_accepted": 0.9416675702049224
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.262288517369106,
+          "missed": 0.038442286515166686,
+          "known_test_sent_to_unknown": 0.04766647206291425,
+          "normal_false_alarm": 0.08024691358024691,
+          "known_accuracy_on_accepted": 0.9575925859146803
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "held_out": "Port_Scanning",
+      "n_unseen": 10071,
+      "fit_seconds": 72.03138834399988,
+      "known_test": {
+        "accuracy": 0.9304195443768684,
+        "macro_f1": 0.9205004990684374,
+        "weighted_f1": 0.930754329431626,
+        "n": 29103
+      },
+      "closed_set": {
+        "missed_as_normal": 0.025717406414457352,
+        "normal_false_alarm": 0.025308641975308643
+      },
+      "top_predicted_as": {
+        "DDoS_TCP": 4394,
+        "Backdoor": 3236,
+        "Zero_Day": 1155
+      },
+      "thresholds": {
+        "msp": 0.5102816865892065,
+        "entropy": 1.3114839737898047,
+        "margin": 0.7854992945139755,
+        "knn": 0.38774517955997956,
+        "iforest": 0.4967505039794883,
+        "msp+knn": {
+          "msp": 0.5775346873231464,
+          "knn": 0.5676369378957999
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.8337794085454768,
+          "flagged_unknown": 0.004567570251216364,
+          "missed": 0.02323503127792672,
+          "known_test_sent_to_unknown": 0.04315706284575473,
+          "normal_false_alarm": 0.02551440329218107,
+          "known_accuracy_on_accepted": 0.9561173555499695
+        },
+        "entropy": {
+          "auroc": 0.8365288972434122,
+          "flagged_unknown": 0.00337603018568166,
+          "missed": 0.025518816403534903,
+          "known_test_sent_to_unknown": 0.04971996014156616,
+          "normal_false_alarm": 0.025308641975308643,
+          "known_accuracy_on_accepted": 0.9587431298814001
+        },
+        "margin": {
+          "auroc": 0.8328650060500762,
+          "flagged_unknown": 0.05987488829311886,
+          "missed": 0.010723860589812333,
+          "known_test_sent_to_unknown": 0.04786448132494932,
+          "normal_false_alarm": 0.027366255144032924,
+          "known_accuracy_on_accepted": 0.9569830386142187
+        },
+        "knn": {
+          "auroc": 0.7941528370573532,
+          "flagged_unknown": 0.419124218051832,
+          "missed": 0.025022341376228777,
+          "known_test_sent_to_unknown": 0.045562313163591384,
+          "normal_false_alarm": 0.12160493827160494,
+          "known_accuracy_on_accepted": 0.9274219678150988
+        },
+        "iforest": {
+          "auroc": 0.712942448375323,
+          "flagged_unknown": 0.005361930294906166,
+          "missed": 0.025717406414457352,
+          "known_test_sent_to_unknown": 0.04971996014156616,
+          "normal_false_alarm": 0.22098765432098766,
+          "known_accuracy_on_accepted": 0.9267789991321955
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.0010922450600734782,
+          "missed": 0.025717406414457352,
+          "known_test_sent_to_unknown": 0.047177266948424564,
+          "normal_false_alarm": 0.07592592592592592,
+          "known_accuracy_on_accepted": 0.9443562928236567
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "held_out": "SQL_injection",
+      "n_unseen": 10311,
+      "fit_seconds": 63.5502323300002,
+      "known_test": {
+        "accuracy": 0.9417656169334022,
+        "macro_f1": 0.9335993498579006,
+        "weighted_f1": 0.9418903600098473,
+        "n": 29055
+      },
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "normal_false_alarm": 0.02345679012345679
+      },
+      "top_predicted_as": {
+        "DDoS_HTTP": 6177,
+        "Vulnerability_scanner": 2410,
+        "Password": 1285
+      },
+      "thresholds": {
+        "msp": 0.45011849342040555,
+        "entropy": 1.1164025463281984,
+        "margin": 0.7030510559687706,
+        "knn": 0.37306963553479794,
+        "iforest": 0.4883001166715202,
+        "msp+knn": {
+          "msp": 0.5521125422601554,
+          "knn": 0.5617075407328368
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.89007697970505,
+          "flagged_unknown": 0.14072349917563767,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.05152297367062468,
+          "normal_false_alarm": 0.027983539094650206,
+          "known_accuracy_on_accepted": 0.9696276943174396
+        },
+        "entropy": {
+          "auroc": 0.8891573743047929,
+          "flagged_unknown": 0.12850353990883523,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04894166236448116,
+          "normal_false_alarm": 0.0242798353909465,
+          "known_accuracy_on_accepted": 0.9677559439800238
+        },
+        "margin": {
+          "auroc": 0.891611860636861,
+          "flagged_unknown": 0.18620890311318009,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.05162622612287042,
+          "normal_false_alarm": 0.030864197530864196,
+          "known_accuracy_on_accepted": 0.9690437307203774
+        },
+        "knn": {
+          "auroc": 0.6614832286697675,
+          "flagged_unknown": 0.1643875472796043,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04856307003958011,
+          "normal_false_alarm": 0.12880658436213993,
+          "known_accuracy_on_accepted": 0.9396975835624367
+        },
+        "iforest": {
+          "auroc": 0.4197775644501269,
+          "flagged_unknown": 0.0001939676074095626,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.050180691791430046,
+          "normal_false_alarm": 0.22469135802469137,
+          "known_accuracy_on_accepted": 0.9410805522339385
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.1478033168460867,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04797797281018758,
+          "normal_false_alarm": 0.07592592592592592,
+          "known_accuracy_on_accepted": 0.9546292614149886
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "held_out": "Uploading",
+      "n_unseen": 10269,
+      "fit_seconds": 63.426944175000244,
+      "known_test": {
+        "accuracy": 0.9371709734026081,
+        "macro_f1": 0.9284215396052745,
+        "weighted_f1": 0.9373988651482797,
+        "n": 29063
+      },
+      "closed_set": {
+        "missed_as_normal": 0.09075859382607848,
+        "normal_false_alarm": 0.0242798353909465
+      },
+      "top_predicted_as": {
+        "XSS": 2538,
+        "Password": 2497,
+        "SQL_injection": 1844
+      },
+      "thresholds": {
+        "msp": 0.4872916540734673,
+        "entropy": 1.174869448519467,
+        "margin": 0.7541655710609169,
+        "knn": 0.3735279565614884,
+        "iforest": 0.4855224372428241,
+        "msp+knn": {
+          "msp": 0.5925128728691647,
+          "knn": 0.5384883226605784
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.9146172330681168,
+          "flagged_unknown": 0.33450189891907683,
+          "missed": 0.010906612133605999,
+          "known_test_sent_to_unknown": 0.05002924680865706,
+          "normal_false_alarm": 0.02551440329218107,
+          "known_accuracy_on_accepted": 0.9635988264696295
+        },
+        "entropy": {
+          "auroc": 0.9177870354055411,
+          "flagged_unknown": 0.3424870970883241,
+          "missed": 0.0052585451358457495,
+          "known_test_sent_to_unknown": 0.04992602277810274,
+          "normal_false_alarm": 0.0242798353909465,
+          "known_accuracy_on_accepted": 0.9637476459510358
+        },
+        "margin": {
+          "auroc": 0.9125716837315018,
+          "flagged_unknown": 0.34550589151816147,
+          "missed": 0.014704450287272373,
+          "known_test_sent_to_unknown": 0.051371159205863125,
+          "normal_false_alarm": 0.029218106995884775,
+          "known_accuracy_on_accepted": 0.9638737758433079
+        },
+        "knn": {
+          "auroc": 0.5923436943595395,
+          "flagged_unknown": 0.1301976823449216,
+          "missed": 0.08890836498198461,
+          "known_test_sent_to_unknown": 0.04751746206516877,
+          "normal_false_alarm": 0.13971193415637861,
+          "known_accuracy_on_accepted": 0.9345423018568022
+        },
+        "iforest": {
+          "auroc": 0.4817681557045524,
+          "flagged_unknown": 0.0013633265167007499,
+          "missed": 0.09075859382607848,
+          "known_test_sent_to_unknown": 0.04872174242163576,
+          "normal_false_alarm": 0.2205761316872428,
+          "known_accuracy_on_accepted": 0.9339530509639382
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.3117148699970786,
+          "missed": 0.021034180543382998,
+          "known_test_sent_to_unknown": 0.047345422014244916,
+          "normal_false_alarm": 0.08580246913580247,
+          "known_accuracy_on_accepted": 0.9493986347383249
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "held_out": "Vulnerability_scanner",
+      "n_unseen": 10076,
+      "fit_seconds": 70.57662705500024,
+      "known_test": {
+        "accuracy": 0.9259844684214144,
+        "macro_f1": 0.9150277424770429,
+        "weighted_f1": 0.9261781641350166,
+        "n": 29102
+      },
+      "closed_set": {
+        "missed_as_normal": 0.003870583564906709,
+        "normal_false_alarm": 0.02242798353909465
+      },
+      "top_predicted_as": {
+        "Uploading": 6962,
+        "Password": 1409,
+        "DDoS_HTTP": 998
+      },
+      "thresholds": {
+        "msp": 0.5282899575522779,
+        "entropy": 1.3498421851787825,
+        "margin": 0.8013771045595356,
+        "knn": 0.3872008306105575,
+        "iforest": 0.48871021818632543,
+        "msp+knn": {
+          "msp": 0.6118029673343375,
+          "knn": 0.5437757148139193
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.9034942982573047,
+          "flagged_unknown": 0.15998412068281065,
+          "missed": 0.0037713378324732037,
+          "known_test_sent_to_unknown": 0.049446773417634524,
+          "normal_false_alarm": 0.02263374485596708,
+          "known_accuracy_on_accepted": 0.9553555290460182
+        },
+        "entropy": {
+          "auroc": 0.9068038750455645,
+          "flagged_unknown": 0.14926558157999206,
+          "missed": 0.003870583564906709,
+          "known_test_sent_to_unknown": 0.049446773417634524,
+          "normal_false_alarm": 0.02242798353909465,
+          "known_accuracy_on_accepted": 0.9543794960777935
+        },
+        "margin": {
+          "auroc": 0.9091971799834283,
+          "flagged_unknown": 0.2697499007542676,
+          "missed": 0.0034736006351726877,
+          "known_test_sent_to_unknown": 0.0510961445948732,
+          "normal_false_alarm": 0.026748971193415638,
+          "known_accuracy_on_accepted": 0.9551330798479087
+        },
+        "knn": {
+          "auroc": 0.911383689444382,
+          "flagged_unknown": 0.7773918221516475,
+          "missed": 0.003870583564906709,
+          "known_test_sent_to_unknown": 0.04604494536457975,
+          "normal_false_alarm": 0.11419753086419752,
+          "known_accuracy_on_accepted": 0.9225560118147108
+        },
+        "iforest": {
+          "auroc": 0.8374905201262106,
+          "flagged_unknown": 0.4151448987693529,
+          "missed": 0.003870583564906709,
+          "known_test_sent_to_unknown": 0.04934368771905711,
+          "normal_false_alarm": 0.2236625514403292,
+          "known_accuracy_on_accepted": 0.9245644473360803
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.31232631996824134,
+          "missed": 0.003870583564906709,
+          "known_test_sent_to_unknown": 0.04068448903855405,
+          "normal_false_alarm": 0.07613168724279835,
+          "known_accuracy_on_accepted": 0.9351314564080522
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "held_out": "XSS",
+      "n_unseen": 10052,
+      "fit_seconds": 79.00101117000031,
+      "known_test": {
+        "accuracy": 0.940357989487065,
+        "macro_f1": 0.9322465636748376,
+        "weighted_f1": 0.9405934741723245,
+        "n": 29107
+      },
+      "closed_set": {
+        "missed_as_normal": 0.01193792280143255,
+        "normal_false_alarm": 0.023251028806584362
+      },
+      "top_predicted_as": {
+        "Password": 4058,
+        "DDoS_HTTP": 3159,
+        "Uploading": 1786
+      },
+      "thresholds": {
+        "msp": 0.467964782146598,
+        "entropy": 1.127204978432032,
+        "margin": 0.7268491467273956,
+        "knn": 0.367906837205191,
+        "iforest": 0.4875022694885358,
+        "msp+knn": {
+          "msp": 0.5161251491101944,
+          "knn": 0.5485070283708472
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.9173839221536039,
+          "flagged_unknown": 0.2590529247910863,
+          "missed": 0.009649820931157979,
+          "known_test_sent_to_unknown": 0.04761741161919813,
+          "normal_false_alarm": 0.0257201646090535,
+          "known_accuracy_on_accepted": 0.965260993470654
+        },
+        "entropy": {
+          "auroc": 0.919975359586501,
+          "flagged_unknown": 0.26532033426183843,
+          "missed": 0.011142061281337047,
+          "known_test_sent_to_unknown": 0.04682722369189542,
+          "normal_false_alarm": 0.02345679012345679,
+          "known_accuracy_on_accepted": 0.9637759515570934
+        },
+        "margin": {
+          "auroc": 0.916022403432067,
+          "flagged_unknown": 0.27029446876243535,
+          "missed": 0.008356545961002786,
+          "known_test_sent_to_unknown": 0.049403923454839044,
+          "normal_false_alarm": 0.027160493827160494,
+          "known_accuracy_on_accepted": 0.9658823954606238
+        },
+        "knn": {
+          "auroc": 0.5592652719890991,
+          "flagged_unknown": 0.11669319538400319,
+          "missed": 0.011639474731396737,
+          "known_test_sent_to_unknown": 0.048064039578108356,
+          "normal_false_alarm": 0.13580246913580246,
+          "known_accuracy_on_accepted": 0.937815793272701
+        },
+        "iforest": {
+          "auroc": 0.4200422054466464,
+          "flagged_unknown": 0.049641862315957026,
+          "missed": 0.011639474731396737,
+          "known_test_sent_to_unknown": 0.04978183942007077,
+          "normal_false_alarm": 0.21851851851851853,
+          "known_accuracy_on_accepted": 0.939511172174416
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.18722642260246716,
+          "missed": 0.010445682451253482,
+          "known_test_sent_to_unknown": 0.0472394956539664,
+          "normal_false_alarm": 0.07839506172839507,
+          "known_accuracy_on_accepted": 0.9527260926006058
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "held_out": "Zero_Day",
+      "n_unseen": 10925,
+      "fit_seconds": 77.73831332600002,
+      "known_test": {
+        "accuracy": 0.9342596433015347,
+        "macro_f1": 0.9255775028262896,
+        "weighted_f1": 0.9350386231283316,
+        "n": 28932
+      },
+      "closed_set": {
+        "missed_as_normal": 0.050892448512585814,
+        "normal_false_alarm": 0.02448559670781893
+      },
+      "top_predicted_as": {
+        "Backdoor": 8382,
+        "XSS": 729,
+        "Uploading": 575
+      },
+      "thresholds": {
+        "msp": 0.5280508837787088,
+        "entropy": 1.3252004880154193,
+        "margin": 0.7642927798473296,
+        "knn": 0.37802851416913447,
+        "iforest": 0.49000286814666044,
+        "msp+knn": {
+          "msp": 0.595827496505504,
+          "knn": 0.5753722465501626
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.5829346932331821,
+          "flagged_unknown": 0.08329519450800915,
+          "missed": 0.04897025171624714,
+          "known_test_sent_to_unknown": 0.04742154016314116,
+          "normal_false_alarm": 0.024897119341563786,
+          "known_accuracy_on_accepted": 0.9626632801161104
+        },
+        "entropy": {
+          "auroc": 0.5825332563912984,
+          "flagged_unknown": 0.039267734553775746,
+          "missed": 0.04778032036613272,
+          "known_test_sent_to_unknown": 0.04866583713535186,
+          "normal_false_alarm": 0.024691358024691357,
+          "known_accuracy_on_accepted": 0.9622874582182822
+        },
+        "margin": {
+          "auroc": 0.5914449568640553,
+          "flagged_unknown": 0.13217391304347825,
+          "missed": 0.04192219679633867,
+          "known_test_sent_to_unknown": 0.049080602792755425,
+          "normal_false_alarm": 0.02860082304526749,
+          "known_accuracy_on_accepted": 0.962961616749055
+        },
+        "knn": {
+          "auroc": 0.6555861625824431,
+          "flagged_unknown": 0.10196796338672769,
+          "missed": 0.050892448512585814,
+          "known_test_sent_to_unknown": 0.046764827872252175,
+          "normal_false_alarm": 0.12839506172839507,
+          "known_accuracy_on_accepted": 0.9314695964320678
+        },
+        "iforest": {
+          "auroc": 0.313930393400955,
+          "flagged_unknown": 0.023066361556064074,
+          "missed": 0.050892448512585814,
+          "known_test_sent_to_unknown": 0.04876952854970275,
+          "normal_false_alarm": 0.22818930041152263,
+          "known_accuracy_on_accepted": 0.931470513426111
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.002288329519450801,
+          "missed": 0.05061784897025172,
+          "known_test_sent_to_unknown": 0.04237522466473109,
+          "normal_false_alarm": 0.07962962962962963,
+          "known_accuracy_on_accepted": 0.9458961957698694
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "held_out": "Backdoor",
+      "n_unseen": 10195,
+      "fit_seconds": 66.48214247199985,
+      "known_test": {
+        "accuracy": 0.9310819176009354,
+        "macro_f1": 0.921118277682738,
+        "weighted_f1": 0.9313048736084086,
+        "n": 29078
+      },
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "normal_false_alarm": 0.022016460905349793
+      },
+      "top_predicted_as": {
+        "Zero_Day": 8999,
+        "DDoS_HTTP": 655,
+        "Uploading": 373
+      },
+      "thresholds": {
+        "msp": 0.5476529573288407,
+        "entropy": 1.332071794321091,
+        "margin": 0.8308569672481458,
+        "knn": 0.3608601183657863,
+        "iforest": 0.4898819649626216,
+        "msp+knn": {
+          "msp": 0.590249801946872,
+          "knn": 0.5114330833701268
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.7216281428844324,
+          "flagged_unknown": 0.07278077488965179,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04873099938097531,
+          "normal_false_alarm": 0.022839506172839506,
+          "known_accuracy_on_accepted": 0.958931347384404
+        },
+        "entropy": {
+          "auroc": 0.7266926661984824,
+          "flagged_unknown": 0.0558116723884257,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04996904876538964,
+          "normal_false_alarm": 0.022016460905349793,
+          "known_accuracy_on_accepted": 0.9587330316742081
+        },
+        "margin": {
+          "auroc": 0.7213978748741652,
+          "flagged_unknown": 0.16498283472290337,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04773368182130821,
+          "normal_false_alarm": 0.0242798353909465,
+          "known_accuracy_on_accepted": 0.9579631635969664
+        },
+        "knn": {
+          "auroc": 0.694806615249151,
+          "flagged_unknown": 0.21353604708190288,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.051275878671160326,
+          "normal_false_alarm": 0.13148148148148148,
+          "known_accuracy_on_accepted": 0.9278645738935005
+        },
+        "iforest": {
+          "auroc": 0.3352914491104594,
+          "flagged_unknown": 0.0059833251593918585,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04852465781690625,
+          "normal_false_alarm": 0.21358024691358024,
+          "known_accuracy_on_accepted": 0.9293020566017277
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.06905345757724375,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.05223880597014925,
+          "normal_false_alarm": 0.07901234567901234,
+          "known_accuracy_on_accepted": 0.9462970354512138
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "held_out": "DDoS_HTTP",
+      "n_unseen": 10561,
+      "fit_seconds": 69.28588505299967,
+      "known_test": {
+        "accuracy": 0.9379762109981038,
+        "macro_f1": 0.9291040680599387,
+        "weighted_f1": 0.9382756844069723,
+        "n": 29005
+      },
+      "closed_set": {
+        "missed_as_normal": 0.008427232269671433,
+        "normal_false_alarm": 0.021810699588477367
+      },
+      "top_predicted_as": {
+        "SQL_injection": 3618,
+        "Password": 3320,
+        "Vulnerability_scanner": 1483
+      },
+      "thresholds": {
+        "msp": 0.5057637788620707,
+        "entropy": 1.2201834041566622,
+        "margin": 0.8311921227115401,
+        "knn": 0.3626999962740877,
+        "iforest": 0.4876101641529301,
+        "msp+knn": {
+          "msp": 0.6145981070904172,
+          "knn": 0.5150818267793315
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.927794292998502,
+          "flagged_unknown": 0.3743016759776536,
+          "missed": 0.007575040242401288,
+          "known_test_sent_to_unknown": 0.04716428202034132,
+          "normal_false_alarm": 0.02242798353909465,
+          "known_accuracy_on_accepted": 0.97040199732243
+        },
+        "entropy": {
+          "auroc": 0.9333438816084282,
+          "flagged_unknown": 0.41189281318057,
+          "missed": 0.007859104251491337,
+          "known_test_sent_to_unknown": 0.04719875883468368,
+          "normal_false_alarm": 0.021810699588477367,
+          "known_accuracy_on_accepted": 0.9705456650745404
+        },
+        "margin": {
+          "auroc": 0.9256705917490919,
+          "flagged_unknown": 0.31152352996875293,
+          "missed": 0.007196288230281223,
+          "known_test_sent_to_unknown": 0.04775038786416135,
+          "normal_false_alarm": 0.02345679012345679,
+          "known_accuracy_on_accepted": 0.9688631426502534
+        },
+        "knn": {
+          "auroc": 0.6258900390718186,
+          "flagged_unknown": 0.29078685730517945,
+          "missed": 0.008427232269671433,
+          "known_test_sent_to_unknown": 0.05195655921392863,
+          "normal_false_alarm": 0.13662551440329218,
+          "known_accuracy_on_accepted": 0.9348316241181177
+        },
+        "iforest": {
+          "auroc": 0.33695411105324347,
+          "flagged_unknown": 9.46880030300161e-05,
+          "missed": 0.008427232269671433,
+          "known_test_sent_to_unknown": 0.04937079813825203,
+          "normal_false_alarm": 0.21172839506172839,
+          "known_accuracy_on_accepted": 0.9368585210169369
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.4047912129533188,
+          "missed": 0.008048480257551368,
+          "known_test_sent_to_unknown": 0.04357869332873642,
+          "normal_false_alarm": 0.07983539094650206,
+          "known_accuracy_on_accepted": 0.9499657546591688
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "held_out": "DDoS_ICMP",
+      "n_unseen": 14090,
+      "fit_seconds": 71.12483967000026,
+      "known_test": {
+        "accuracy": 0.9238135623166897,
+        "macro_f1": 0.915058174127599,
+        "weighted_f1": 0.9241424305433974,
+        "n": 28299
+      },
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "normal_false_alarm": 0.02139917695473251
+      },
+      "top_predicted_as": {
+        "Zero_Day": 14090
+      },
+      "thresholds": {
+        "msp": 0.5602012884302108,
+        "entropy": 1.425488302323463,
+        "margin": 0.8465119920268029,
+        "knn": 0.36549383555666337,
+        "iforest": 0.4974033268557196,
+        "msp+knn": {
+          "msp": 0.6147602930504169,
+          "knn": 0.5352083288352915
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.9868163603551058,
+          "flagged_unknown": 1.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.0472454857062087,
+          "normal_false_alarm": 0.021604938271604937,
+          "known_accuracy_on_accepted": 0.950560047474223
+        },
+        "entropy": {
+          "auroc": 0.9848708700769144,
+          "flagged_unknown": 1.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04696279020460087,
+          "normal_false_alarm": 0.02139917695473251,
+          "known_accuracy_on_accepted": 0.94990730441231
+        },
+        "margin": {
+          "auroc": 0.9821871312302763,
+          "flagged_unknown": 1.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.047068801017703804,
+          "normal_false_alarm": 0.023251028806584362,
+          "known_accuracy_on_accepted": 0.9500871435458152
+        },
+        "knn": {
+          "auroc": 0.979856587458507,
+          "flagged_unknown": 0.940028388928318,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.05084985335170854,
+          "normal_false_alarm": 0.1259259259259259,
+          "known_accuracy_on_accepted": 0.9202903946388682
+        },
+        "iforest": {
+          "auroc": 0.6486184210377819,
+          "flagged_unknown": 0.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.048234919961836105,
+          "normal_false_alarm": 0.20411522633744855,
+          "known_accuracy_on_accepted": 0.9249647285958268
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.9999290276792051,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04445386762783137,
+          "normal_false_alarm": 0.07839506172839507,
+          "known_accuracy_on_accepted": 0.9338042232165971
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "held_out": "DDoS_TCP",
+      "n_unseen": 10247,
+      "fit_seconds": 72.74041883500013,
+      "known_test": {
+        "accuracy": 0.9252760862834142,
+        "macro_f1": 0.9143601199762276,
+        "weighted_f1": 0.9255598600664808,
+        "n": 29067
+      },
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "normal_false_alarm": 0.02119341563786008
+      },
+      "top_predicted_as": {
+        "Port_Scanning": 7540,
+        "Backdoor": 788,
+        "Uploading": 683
+      },
+      "thresholds": {
+        "msp": 0.5571473162386046,
+        "entropy": 1.4231010705332907,
+        "margin": 0.842618885898369,
+        "knn": 0.3652169818105494,
+        "iforest": 0.49225886818204506,
+        "msp+knn": {
+          "msp": 0.6149689985736885,
+          "knn": 0.52797332349747
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.6966262688549514,
+          "flagged_unknown": 0.1553625451351615,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04723569683833901,
+          "normal_false_alarm": 0.021604938271604937,
+          "known_accuracy_on_accepted": 0.9527695529717628
+        },
+        "entropy": {
+          "auroc": 0.6982467682030971,
+          "flagged_unknown": 0.12179174392505124,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04716689028795541,
+          "normal_false_alarm": 0.02119341563786008,
+          "known_accuracy_on_accepted": 0.9517619872905835
+        },
+        "margin": {
+          "auroc": 0.6895994259168745,
+          "flagged_unknown": 0.18385869034839467,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04678845426084563,
+          "normal_false_alarm": 0.02448559670781893,
+          "known_accuracy_on_accepted": 0.9518894142274515
+        },
+        "knn": {
+          "auroc": 0.9297033550317714,
+          "flagged_unknown": 0.7583683029179272,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.05188013898923177,
+          "normal_false_alarm": 0.13148148148148148,
+          "known_accuracy_on_accepted": 0.9219492724699735
+        },
+        "iforest": {
+          "auroc": 0.768731424199672,
+          "flagged_unknown": 0.2514882404606226,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04761413286544879,
+          "normal_false_alarm": 0.20349794238683128,
+          "known_accuracy_on_accepted": 0.92363544413539
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.4063628379037767,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04451783809818695,
+          "normal_false_alarm": 0.07448559670781893,
+          "known_accuracy_on_accepted": 0.9364850754329744
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "held_out": "DDoS_UDP",
+      "n_unseen": 14498,
+      "fit_seconds": 70.07451720100016,
+      "known_test": {
+        "accuracy": 0.9229542474394868,
+        "macro_f1": 0.9143148570805045,
+        "weighted_f1": 0.9232787065896563,
+        "n": 28217
+      },
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "normal_false_alarm": 0.020781893004115225
+      },
+      "top_predicted_as": {
+        "Zero_Day": 13097,
+        "DDoS_ICMP": 1401
+      },
+      "thresholds": {
+        "msp": 0.5660030794336987,
+        "entropy": 1.421433170979283,
+        "margin": 0.8513726476470322,
+        "knn": 0.36914035985274557,
+        "iforest": 0.4961552848756306,
+        "msp+knn": {
+          "msp": 0.6147535323154721,
+          "knn": 0.5412459420180119
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.983496775988689,
+          "flagged_unknown": 1.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.046992947513910054,
+          "normal_false_alarm": 0.020987654320987655,
+          "known_accuracy_on_accepted": 0.9500576401026366
+        },
+        "entropy": {
+          "auroc": 0.9870161672417634,
+          "flagged_unknown": 1.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.048375093029025054,
+          "normal_false_alarm": 0.020781893004115225,
+          "known_accuracy_on_accepted": 0.9497988976612542
+        },
+        "margin": {
+          "auroc": 0.9783539793899566,
+          "flagged_unknown": 0.9033659815146917,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.046603111599390436,
+          "normal_false_alarm": 0.023662551440329218,
+          "known_accuracy_on_accepted": 0.9492602780462419
+        },
+        "knn": {
+          "auroc": 0.9511100887988808,
+          "flagged_unknown": 0.8479100565595254,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.048339653400432364,
+          "normal_false_alarm": 0.11502057613168724,
+          "known_accuracy_on_accepted": 0.9196737794659815
+        },
+        "iforest": {
+          "auroc": 0.39147578201031163,
+          "flagged_unknown": 0.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.049013006343693516,
+          "normal_false_alarm": 0.19876543209876543,
+          "known_accuracy_on_accepted": 0.9240143102034732
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.9033659815146917,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04341354502604813,
+          "normal_false_alarm": 0.07263374485596708,
+          "known_accuracy_on_accepted": 0.9337581505631298
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "held_out": "Password",
+      "n_unseen": 9989,
+      "fit_seconds": 69.18043444999967,
+      "known_test": {
+        "accuracy": 0.9456712112366497,
+        "macro_f1": 0.9375911846044165,
+        "weighted_f1": 0.9458112152078123,
+        "n": 29119
+      },
+      "closed_set": {
+        "missed_as_normal": 0.038942837120832914,
+        "normal_false_alarm": 0.013786008230452675
+      },
+      "top_predicted_as": {
+        "DDoS_HTTP": 3103,
+        "Vulnerability_scanner": 2698,
+        "SQL_injection": 2231
+      },
+      "thresholds": {
+        "msp": 0.45312144023422624,
+        "entropy": 1.1378153784111196,
+        "margin": 0.7181053294401814,
+        "knn": 0.33931687777925224,
+        "iforest": 0.49422619422354414,
+        "msp+knn": {
+          "msp": 0.564525436998336,
+          "knn": 0.45427615754433426
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.907523285057569,
+          "flagged_unknown": 0.23245570127139853,
+          "missed": 0.036440084092501754,
+          "known_test_sent_to_unknown": 0.05175315086369724,
+          "normal_false_alarm": 0.01440329218106996,
+          "known_accuracy_on_accepted": 0.972041141532667
+        },
+        "entropy": {
+          "auroc": 0.9088113979534569,
+          "flagged_unknown": 0.21543698067874661,
+          "missed": 0.03764140554610071,
+          "known_test_sent_to_unknown": 0.048112915965520794,
+          "normal_false_alarm": 0.013786008230452675,
+          "known_accuracy_on_accepted": 0.969911249007865
+        },
+        "margin": {
+          "auroc": 0.9076346854578259,
+          "flagged_unknown": 0.23986385023525877,
+          "missed": 0.03533887276003604,
+          "known_test_sent_to_unknown": 0.04965829870531268,
+          "normal_false_alarm": 0.015020576131687243,
+          "known_accuracy_on_accepted": 0.9715968633686265
+        },
+        "knn": {
+          "auroc": 0.631091626868748,
+          "flagged_unknown": 0.2044248673540895,
+          "missed": 0.03593953348683552,
+          "known_test_sent_to_unknown": 0.04855935986812734,
+          "normal_false_alarm": 0.13868312757201645,
+          "known_accuracy_on_accepted": 0.9438368525536907
+        },
+        "iforest": {
+          "auroc": 0.44249303548096386,
+          "flagged_unknown": 0.0073080388427269995,
+          "missed": 0.038942837120832914,
+          "known_test_sent_to_unknown": 0.04869672722277551,
+          "normal_false_alarm": 0.19465020576131686,
+          "known_accuracy_on_accepted": 0.9449839355979929
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.24647111823005305,
+          "missed": 0.038342176394033436,
+          "known_test_sent_to_unknown": 0.048318966997493044,
+          "normal_false_alarm": 0.08436213991769548,
+          "known_accuracy_on_accepted": 0.9584656466512702
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "held_out": "Port_Scanning",
+      "n_unseen": 10071,
+      "fit_seconds": 73.31713002099968,
+      "known_test": {
+        "accuracy": 0.9315878088169605,
+        "macro_f1": 0.9215883657243166,
+        "weighted_f1": 0.9318474925698516,
+        "n": 29103
+      },
+      "closed_set": {
+        "missed_as_normal": 0.02810048654552676,
+        "normal_false_alarm": 0.020781893004115225
+      },
+      "top_predicted_as": {
+        "DDoS_TCP": 4394,
+        "Backdoor": 3236,
+        "Zero_Day": 1153
+      },
+      "thresholds": {
+        "msp": 0.5145336317553857,
+        "entropy": 1.3234833278768092,
+        "margin": 0.7959389109430143,
+        "knn": 0.36799275217172644,
+        "iforest": 0.49288751345258375,
+        "msp+knn": {
+          "msp": 0.5862793089857917,
+          "knn": 0.5287816363602095
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.8255698221628602,
+          "flagged_unknown": 0.004567570251216364,
+          "missed": 0.025717406414457352,
+          "known_test_sent_to_unknown": 0.04741779198020823,
+          "normal_false_alarm": 0.022016460905349793,
+          "known_accuracy_on_accepted": 0.958229628828049
+        },
+        "entropy": {
+          "auroc": 0.8288969673937863,
+          "flagged_unknown": 9.92950054612253e-05,
+          "missed": 0.02810048654552676,
+          "known_test_sent_to_unknown": 0.050888224581658245,
+          "normal_false_alarm": 0.020781893004115225,
+          "known_accuracy_on_accepted": 0.9598508435305192
+        },
+        "margin": {
+          "auroc": 0.821185249778287,
+          "flagged_unknown": 0.06464104855525767,
+          "missed": 0.010425975573428656,
+          "known_test_sent_to_unknown": 0.04903274576504141,
+          "normal_false_alarm": 0.023662551440329218,
+          "known_accuracy_on_accepted": 0.9581586934528111
+        },
+        "knn": {
+          "auroc": 0.8064471592312389,
+          "flagged_unknown": 0.43590507397477907,
+          "missed": 0.023532916294310396,
+          "known_test_sent_to_unknown": 0.04985740301687111,
+          "normal_false_alarm": 0.12510288065843622,
+          "known_accuracy_on_accepted": 0.9287212498191812
+        },
+        "iforest": {
+          "auroc": 0.697894816234007,
+          "flagged_unknown": 0.07903882434713534,
+          "missed": 0.02810048654552676,
+          "known_test_sent_to_unknown": 0.049513795828608737,
+          "normal_false_alarm": 0.21008230452674898,
+          "known_accuracy_on_accepted": 0.9280240040488758
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.093436600139013,
+          "missed": 0.02810048654552676,
+          "known_test_sent_to_unknown": 0.04992612445452359,
+          "normal_false_alarm": 0.07448559670781893,
+          "known_accuracy_on_accepted": 0.945497287522604
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "held_out": "SQL_injection",
+      "n_unseen": 10311,
+      "fit_seconds": 72.91944660100035,
+      "known_test": {
+        "accuracy": 0.9433832386852521,
+        "macro_f1": 0.9354831326751122,
+        "weighted_f1": 0.9434239223635691,
+        "n": 29055
+      },
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "normal_false_alarm": 0.022016460905349793
+      },
+      "top_predicted_as": {
+        "DDoS_HTTP": 5713,
+        "Vulnerability_scanner": 2873,
+        "Password": 1335
+      },
+      "thresholds": {
+        "msp": 0.47545998373220166,
+        "entropy": 1.1317995878965568,
+        "margin": 0.7375411545453325,
+        "knn": 0.3758909910173814,
+        "iforest": 0.4935417313401596,
+        "msp+knn": {
+          "msp": 0.5567085556093391,
+          "knn": 0.5143129810724023
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.8906074131842663,
+          "flagged_unknown": 0.11240422849384153,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04969884701428325,
+          "normal_false_alarm": 0.02345679012345679,
+          "known_accuracy_on_accepted": 0.9698670819600884
+        },
+        "entropy": {
+          "auroc": 0.8901021994995395,
+          "flagged_unknown": 0.11919309475317622,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.05042161418000344,
+          "normal_false_alarm": 0.022222222222222223,
+          "known_accuracy_on_accepted": 0.9696266763320044
+        },
+        "margin": {
+          "auroc": 0.8919190661395995,
+          "flagged_unknown": 0.14867617107942974,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04973326449836517,
+          "normal_false_alarm": 0.026131687242798355,
+          "known_accuracy_on_accepted": 0.9698297718218037
+        },
+        "knn": {
+          "auroc": 0.6659517970634852,
+          "flagged_unknown": 0.1654543691203569,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04759938048528652,
+          "normal_false_alarm": 0.1205761316872428,
+          "known_accuracy_on_accepted": 0.9414570685169124
+        },
+        "iforest": {
+          "auroc": 0.4413427485229997,
+          "flagged_unknown": 0.0003879352148191252,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04787472035794183,
+          "normal_false_alarm": 0.20205761316872428,
+          "known_accuracy_on_accepted": 0.942633024869867
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.15342837746096402,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.05241782825675443,
+          "normal_false_alarm": 0.07530864197530865,
+          "known_accuracy_on_accepted": 0.9573950312363795
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "held_out": "Uploading",
+      "n_unseen": 10269,
+      "fit_seconds": 70.75967349300026,
+      "known_test": {
+        "accuracy": 0.9392010460035096,
+        "macro_f1": 0.9306102853096961,
+        "weighted_f1": 0.9393390068966243,
+        "n": 29063
+      },
+      "closed_set": {
+        "missed_as_normal": 0.15308209173239848,
+        "normal_false_alarm": 0.022839506172839506
+      },
+      "top_predicted_as": {
+        "XSS": 2538,
+        "Password": 1754,
+        "SQL_injection": 1670
+      },
+      "thresholds": {
+        "msp": 0.5036693145515178,
+        "entropy": 1.2037038883004665,
+        "margin": 0.7941849859030686,
+        "knn": 0.3489618072447263,
+        "iforest": 0.49489018082135544,
+        "msp+knn": {
+          "msp": 0.6001296173436805,
+          "knn": 0.49598442062009795
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.9164376409665836,
+          "flagged_unknown": 0.3339176161262051,
+          "missed": 0.004576881877495375,
+          "known_test_sent_to_unknown": 0.044558373189278466,
+          "normal_false_alarm": 0.023662551440329218,
+          "known_accuracy_on_accepted": 0.9629069432440219
+        },
+        "entropy": {
+          "auroc": 0.9211898063416732,
+          "flagged_unknown": 0.33411237705716235,
+          "missed": 0.00564806699776025,
+          "known_test_sent_to_unknown": 0.04755187007535354,
+          "normal_false_alarm": 0.022839506172839506,
+          "known_accuracy_on_accepted": 0.9637296340450128
+        },
+        "margin": {
+          "auroc": 0.9125531009265075,
+          "flagged_unknown": 0.28084526244035446,
+          "missed": 0.06446586814684974,
+          "known_test_sent_to_unknown": 0.045865877576299764,
+          "normal_false_alarm": 0.025308641975308643,
+          "known_accuracy_on_accepted": 0.9641182834475297
+        },
+        "knn": {
+          "auroc": 0.5968435795606261,
+          "flagged_unknown": 0.14519427402862986,
+          "missed": 0.15074496056091147,
+          "known_test_sent_to_unknown": 0.052093727419743316,
+          "normal_false_alarm": 0.13930041152263375,
+          "known_accuracy_on_accepted": 0.9364768231151765
+        },
+        "iforest": {
+          "auroc": 0.4973648486849869,
+          "flagged_unknown": 9.738046547862498e-05,
+          "missed": 0.15308209173239848,
+          "known_test_sent_to_unknown": 0.04882496645219007,
+          "normal_false_alarm": 0.21213991769547325,
+          "known_accuracy_on_accepted": 0.9381782665316163
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.26711461680786835,
+          "missed": 0.07293796864349011,
+          "known_test_sent_to_unknown": 0.04896259849292915,
+          "normal_false_alarm": 0.0823045267489712,
+          "known_accuracy_on_accepted": 0.9511939218523878
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "held_out": "Vulnerability_scanner",
+      "n_unseen": 10076,
+      "fit_seconds": 80.91017226699933,
+      "known_test": {
+        "accuracy": 0.9289395917806337,
+        "macro_f1": 0.9183907475924173,
+        "weighted_f1": 0.9291235993870239,
+        "n": 29102
+      },
+      "closed_set": {
+        "missed_as_normal": 0.003969829297340214,
+        "normal_false_alarm": 0.01934156378600823
+      },
+      "top_predicted_as": {
+        "Uploading": 6779,
+        "XSS": 1042,
+        "Password": 1012
+      },
+      "thresholds": {
+        "msp": 0.5441602476533307,
+        "entropy": 1.3757266305448679,
+        "margin": 0.8355948970905929,
+        "knn": 0.36776084088287686,
+        "iforest": 0.49383011690560225,
+        "msp+knn": {
+          "msp": 0.611884363474151,
+          "knn": 0.5501204338628886
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.9066930412092618,
+          "flagged_unknown": 0.1631599841206828,
+          "missed": 0.003969829297340214,
+          "known_test_sent_to_unknown": 0.04769431654181843,
+          "normal_false_alarm": 0.019753086419753086,
+          "known_accuracy_on_accepted": 0.955401602078372
+        },
+        "entropy": {
+          "auroc": 0.9126473622815583,
+          "flagged_unknown": 0.15670901151250496,
+          "missed": 0.003969829297340214,
+          "known_test_sent_to_unknown": 0.04693835475225071,
+          "normal_false_alarm": 0.01934156378600823,
+          "known_accuracy_on_accepted": 0.9539226997404096
+        },
+        "margin": {
+          "auroc": 0.9110560271112795,
+          "flagged_unknown": 0.2536720921000397,
+          "missed": 0.0031758634378721714,
+          "known_test_sent_to_unknown": 0.04604494536457975,
+          "normal_false_alarm": 0.022222222222222223,
+          "known_accuracy_on_accepted": 0.9544341185793531
+        },
+        "knn": {
+          "auroc": 0.9101786988606883,
+          "flagged_unknown": 0.7946605795950774,
+          "missed": 0.003969829297340214,
+          "known_test_sent_to_unknown": 0.05212700158064738,
+          "normal_false_alarm": 0.1273662551440329,
+          "known_accuracy_on_accepted": 0.9253942359978249
+        },
+        "iforest": {
+          "auroc": 0.8536120365300687,
+          "flagged_unknown": 0.24692338229456134,
+          "missed": 0.003969829297340214,
+          "known_test_sent_to_unknown": 0.04820974503470552,
+          "normal_false_alarm": 0.21172839506172839,
+          "known_accuracy_on_accepted": 0.9273981010144771
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.29773719730051607,
+          "missed": 0.003969829297340214,
+          "known_test_sent_to_unknown": 0.041680984124802416,
+          "normal_false_alarm": 0.0691358024691358,
+          "known_accuracy_on_accepted": 0.9380400874896913
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "held_out": "XSS",
+      "n_unseen": 10052,
+      "fit_seconds": 69.76509248900038,
+      "known_test": {
+        "accuracy": 0.9427285532689731,
+        "macro_f1": 0.9349561223195453,
+        "weighted_f1": 0.9428840780935303,
+        "n": 29107
+      },
+      "closed_set": {
+        "missed_as_normal": 0.01631516116195782,
+        "normal_false_alarm": 0.019753086419753086
+      },
+      "top_predicted_as": {
+        "Password": 3642,
+        "DDoS_HTTP": 2418,
+        "Uploading": 2405
+      },
+      "thresholds": {
+        "msp": 0.4760273212080633,
+        "entropy": 1.1461711821786387,
+        "margin": 0.7575721914487674,
+        "knn": 0.35538028511797615,
+        "iforest": 0.48832240120717774,
+        "msp+knn": {
+          "msp": 0.5151979453823095,
+          "knn": 0.5071124202437816
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.9194312176059213,
+          "flagged_unknown": 0.318842021488261,
+          "missed": 0.013131715081575806,
+          "known_test_sent_to_unknown": 0.047445631635001886,
+          "normal_false_alarm": 0.021810699588477367,
+          "known_accuracy_on_accepted": 0.9659886027555363
+        },
+        "entropy": {
+          "auroc": 0.922483364444901,
+          "flagged_unknown": 0.34082769598089935,
+          "missed": 0.014723438121766812,
+          "known_test_sent_to_unknown": 0.04796097158759061,
+          "normal_false_alarm": 0.020164609053497942,
+          "known_accuracy_on_accepted": 0.9656093248168597
+        },
+        "margin": {
+          "auroc": 0.9163359104477927,
+          "flagged_unknown": 0.25825706327099085,
+          "missed": 0.011539992041384799,
+          "known_test_sent_to_unknown": 0.036314288659085446,
+          "normal_false_alarm": 0.023045267489711935,
+          "known_accuracy_on_accepted": 0.960891265597148
+        },
+        "knn": {
+          "auroc": 0.5595184919546609,
+          "flagged_unknown": 0.12087146836450458,
+          "missed": 0.01581774771189813,
+          "known_test_sent_to_unknown": 0.049575703439035286,
+          "normal_false_alarm": 0.13477366255144033,
+          "known_accuracy_on_accepted": 0.9403918449971082
+        },
+        "iforest": {
+          "auroc": 0.4567731528487362,
+          "flagged_unknown": 0.006665340230799841,
+          "missed": 0.01631516116195782,
+          "known_test_sent_to_unknown": 0.04892293949908957,
+          "normal_false_alarm": 0.20164609053497942,
+          "known_accuracy_on_accepted": 0.9418415634143699
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.26223637087146834,
+          "missed": 0.01432550736171906,
+          "known_test_sent_to_unknown": 0.047548699625519636,
+          "normal_false_alarm": 0.07633744855967078,
+          "known_accuracy_on_accepted": 0.9535043105003066
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "held_out": "Zero_Day",
+      "n_unseen": 10925,
+      "fit_seconds": 70.67778424800053,
+      "known_test": {
+        "accuracy": 0.9349163555924236,
+        "macro_f1": 0.9260860201909661,
+        "weighted_f1": 0.935572830226933,
+        "n": 28932
+      },
+      "closed_set": {
+        "missed_as_normal": 0.06251716247139588,
+        "normal_false_alarm": 0.02119341563786008
+      },
+      "top_predicted_as": {
+        "Backdoor": 4962,
+        "Vulnerability_scanner": 2957,
+        "XSS": 729
+      },
+      "thresholds": {
+        "msp": 0.5428030079657818,
+        "entropy": 1.335615634755753,
+        "margin": 0.7853122498106777,
+        "knn": 0.36586912220383183,
+        "iforest": 0.4877124658462047,
+        "msp+knn": {
+          "msp": 0.5903169585344397,
+          "knn": 0.5181633665823122
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.6221619335609324,
+          "flagged_unknown": 0.13382151029748285,
+          "missed": 0.04384439359267735,
+          "known_test_sent_to_unknown": 0.04845845430665008,
+          "normal_false_alarm": 0.021604938271604937,
+          "known_accuracy_on_accepted": 0.9633853977479113
+        },
+        "entropy": {
+          "auroc": 0.622410982779474,
+          "flagged_unknown": 0.07441647597254004,
+          "missed": 0.054096109839816935,
+          "known_test_sent_to_unknown": 0.04980644269321167,
+          "normal_false_alarm": 0.02119341563786008,
+          "known_accuracy_on_accepted": 0.9628605725510166
+        },
+        "margin": {
+          "auroc": 0.624683753050236,
+          "flagged_unknown": 0.1568878718535469,
+          "missed": 0.035606407322654465,
+          "known_test_sent_to_unknown": 0.04870040094013549,
+          "normal_false_alarm": 0.024691358024691357,
+          "known_accuracy_on_accepted": 0.9639210841841369
+        },
+        "knn": {
+          "auroc": 0.6487161421035863,
+          "flagged_unknown": 0.10498855835240274,
+          "missed": 0.06251716247139588,
+          "known_test_sent_to_unknown": 0.051188994884556895,
+          "normal_false_alarm": 0.13065843621399176,
+          "known_accuracy_on_accepted": 0.9318421915412918
+        },
+        "iforest": {
+          "auroc": 0.3014486853257429,
+          "flagged_unknown": 0.023066361556064074,
+          "missed": 0.06251716247139588,
+          "known_test_sent_to_unknown": 0.04963362366929352,
+          "normal_false_alarm": 0.21646090534979423,
+          "known_accuracy_on_accepted": 0.9319901076520221
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.03633867276887872,
+          "missed": 0.04924485125858124,
+          "known_test_sent_to_unknown": 0.05177657956587861,
+          "normal_false_alarm": 0.0794238683127572,
+          "known_accuracy_on_accepted": 0.9492235911642487
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "held_out": "Backdoor",
+      "n_unseen": 10195,
+      "fit_seconds": 70.25597781800025,
+      "known_test": {
+        "accuracy": 0.929637526652452,
+        "macro_f1": 0.9195298553882538,
+        "weighted_f1": 0.930047041505476,
+        "n": 29078
+      },
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "normal_false_alarm": 0.023662551440329218
+      },
+      "top_predicted_as": {
+        "Zero_Day": 9554,
+        "Uploading": 390,
+        "Port_Scanning": 126
+      },
+      "thresholds": {
+        "msp": 0.5410160130849101,
+        "entropy": 1.3303912815901384,
+        "margin": 0.8057336082492165,
+        "knn": 0.3556341483562173,
+        "iforest": 0.48334015118106544,
+        "msp+knn": {
+          "msp": 0.5843913788025116,
+          "knn": 0.5239644356130624
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.7105930604670512,
+          "flagged_unknown": 0.08190289357528201,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04642685191553752,
+          "normal_false_alarm": 0.023662551440329218,
+          "known_accuracy_on_accepted": 0.9562896710905944
+        },
+        "entropy": {
+          "auroc": 0.7243896133519352,
+          "flagged_unknown": 0.15527219225110347,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.048559048077584425,
+          "normal_false_alarm": 0.023868312757201648,
+          "known_accuracy_on_accepted": 0.9572037880430854
+        },
+        "margin": {
+          "auroc": 0.7010154487662532,
+          "flagged_unknown": 0.0754291319274154,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04818075521012449,
+          "normal_false_alarm": 0.02757201646090535,
+          "known_accuracy_on_accepted": 0.9566065686309932
+        },
+        "knn": {
+          "auroc": 0.7032834417624464,
+          "flagged_unknown": 0.22256007846983816,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.050278561111493224,
+          "normal_false_alarm": 0.14176954732510288,
+          "known_accuracy_on_accepted": 0.9264194669756662
+        },
+        "iforest": {
+          "auroc": 0.33865374391200465,
+          "flagged_unknown": 0.0059833251593918585,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.053236123529816354,
+          "normal_false_alarm": 0.21954732510288066,
+          "known_accuracy_on_accepted": 0.9277515437704322
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.10436488474742521,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04811197468876814,
+          "normal_false_alarm": 0.08395061728395062,
+          "known_accuracy_on_accepted": 0.9436034538820044
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "held_out": "DDoS_HTTP",
+      "n_unseen": 10561,
+      "fit_seconds": 68.93829122999978,
+      "known_test": {
+        "accuracy": 0.9372521978969143,
+        "macro_f1": 0.9281763419834128,
+        "weighted_f1": 0.9376281951992115,
+        "n": 29005
+      },
+      "closed_set": {
+        "missed_as_normal": 0.008616608275731465,
+        "normal_false_alarm": 0.022222222222222223
+      },
+      "top_predicted_as": {
+        "SQL_injection": 3701,
+        "Password": 3056,
+        "XSS": 1910
+      },
+      "thresholds": {
+        "msp": 0.5233093307189163,
+        "entropy": 1.2382063533640437,
+        "margin": 0.8520753375080475,
+        "knn": 0.380843979720365,
+        "iforest": 0.4855333858810925,
+        "msp+knn": {
+          "msp": 0.6185319724996869,
+          "knn": 0.570960674760386
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.9257646088890081,
+          "flagged_unknown": 0.3444749550231986,
+          "missed": 0.0082378562636114,
+          "known_test_sent_to_unknown": 0.046336838476124804,
+          "normal_false_alarm": 0.022222222222222223,
+          "known_accuracy_on_accepted": 0.9681862550160877
+        },
+        "entropy": {
+          "auroc": 0.932551804465895,
+          "flagged_unknown": 0.40270807688665844,
+          "missed": 0.008332544266641416,
+          "known_test_sent_to_unknown": 0.04609550077572832,
+          "normal_false_alarm": 0.022222222222222223,
+          "known_accuracy_on_accepted": 0.9681943038889692
+        },
+        "margin": {
+          "auroc": 0.9225003162931872,
+          "flagged_unknown": 0.28207556102641795,
+          "missed": 0.007953792254521351,
+          "known_test_sent_to_unknown": 0.048612308222720224,
+          "normal_false_alarm": 0.02448559670781893,
+          "known_accuracy_on_accepted": 0.9677115419460047
+        },
+        "knn": {
+          "auroc": 0.6248327751267985,
+          "flagged_unknown": 0.2923018653536597,
+          "missed": 0.008616608275731465,
+          "known_test_sent_to_unknown": 0.04940527495259438,
+          "normal_false_alarm": 0.13662551440329218,
+          "known_accuracy_on_accepted": 0.9343899608298274
+        },
+        "iforest": {
+          "auroc": 0.331812740199804,
+          "flagged_unknown": 9.46880030300161e-05,
+          "missed": 0.008616608275731465,
+          "known_test_sent_to_unknown": 0.05016376486812619,
+          "normal_false_alarm": 0.21810699588477367,
+          "known_accuracy_on_accepted": 0.9363702359346643
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.41122999715935993,
+          "missed": 0.008427232269671433,
+          "known_test_sent_to_unknown": 0.042854680227546973,
+          "normal_false_alarm": 0.08106995884773663,
+          "known_accuracy_on_accepted": 0.9494632951516462
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "held_out": "DDoS_ICMP",
+      "n_unseen": 14090,
+      "fit_seconds": 70.39165534899985,
+      "known_test": {
+        "accuracy": 0.921551998303827,
+        "macro_f1": 0.9125608543633345,
+        "weighted_f1": 0.9220350018945939,
+        "n": 28299
+      },
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "normal_false_alarm": 0.02242798353909465
+      },
+      "top_predicted_as": {
+        "Zero_Day": 14090
+      },
+      "thresholds": {
+        "msp": 0.5427133999966122,
+        "entropy": 1.4034045344477362,
+        "margin": 0.8313361193852505,
+        "knn": 0.3759988221219697,
+        "iforest": 0.49133679988713486,
+        "msp+knn": {
+          "msp": 0.6182286835817359,
+          "knn": 0.549543665657332
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.9912326248666056,
+          "flagged_unknown": 1.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.046397399201385206,
+          "normal_false_alarm": 0.02263374485596708,
+          "known_accuracy_on_accepted": 0.9487512043281702
+        },
+        "entropy": {
+          "auroc": 0.9908068084974477,
+          "flagged_unknown": 1.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.047704865896321426,
+          "normal_false_alarm": 0.02242798353909465,
+          "known_accuracy_on_accepted": 0.9483839845634346
+        },
+        "margin": {
+          "auroc": 0.983914204623842,
+          "flagged_unknown": 1.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.0477402028340224,
+          "normal_false_alarm": 0.025102880658436213,
+          "known_accuracy_on_accepted": 0.9491613477809114
+        },
+        "knn": {
+          "auroc": 0.9794623899993607,
+          "flagged_unknown": 0.9383960255500355,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.048658963214247855,
+          "normal_false_alarm": 0.1286008230452675,
+          "known_accuracy_on_accepted": 0.9177624247827056
+        },
+        "iforest": {
+          "auroc": 0.7376368306293052,
+          "flagged_unknown": 0.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04710413795540479,
+          "normal_false_alarm": 0.20473251028806586,
+          "known_accuracy_on_accepted": 0.9201587183861158
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.9999290276792051,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.03844658821866497,
+          "normal_false_alarm": 0.0757201646090535,
+          "known_accuracy_on_accepted": 0.9295872992539782
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "held_out": "DDoS_TCP",
+      "n_unseen": 10247,
+      "fit_seconds": 75.94878968400008,
+      "known_test": {
+        "accuracy": 0.9236591323493997,
+        "macro_f1": 0.9124971375553211,
+        "weighted_f1": 0.9240751082652707,
+        "n": 29067
+      },
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "normal_false_alarm": 0.02139917695473251
+      },
+      "top_predicted_as": {
+        "Port_Scanning": 7870,
+        "Backdoor": 738,
+        "Uploading": 534
+      },
+      "thresholds": {
+        "msp": 0.541061300684087,
+        "entropy": 1.4079355133186915,
+        "margin": 0.8231661578210853,
+        "knn": 0.37154684384167863,
+        "iforest": 0.48995209865286177,
+        "msp+knn": {
+          "msp": 0.6187129744577289,
+          "knn": 0.5523569588043502
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.6551811330760149,
+          "flagged_unknown": 0.13477115253244853,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04809577871813397,
+          "normal_false_alarm": 0.02242798353909465,
+          "known_accuracy_on_accepted": 0.9522208970327803
+        },
+        "entropy": {
+          "auroc": 0.6567234553710875,
+          "flagged_unknown": 0.14082170391334048,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04813018199332576,
+          "normal_false_alarm": 0.02139917695473251,
+          "known_accuracy_on_accepted": 0.9508457423738615
+        },
+        "margin": {
+          "auroc": 0.6490738752134219,
+          "flagged_unknown": 0.21118376110081,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04871503767158634,
+          "normal_false_alarm": 0.0257201646090535,
+          "known_accuracy_on_accepted": 0.9515388231890347
+        },
+        "knn": {
+          "auroc": 0.9282005896204999,
+          "flagged_unknown": 0.7525129306138382,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04757972959025699,
+          "normal_false_alarm": 0.12489711934156379,
+          "known_accuracy_on_accepted": 0.920314983383904
+        },
+        "iforest": {
+          "auroc": 0.7639074266316919,
+          "flagged_unknown": 0.1718551771250122,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.05277462414421853,
+          "normal_false_alarm": 0.2191358024691358,
+          "known_accuracy_on_accepted": 0.9218392474485163
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.20932955987118182,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.0395981697457598,
+          "normal_false_alarm": 0.0808641975308642,
+          "known_accuracy_on_accepted": 0.9322252471700817
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "held_out": "DDoS_UDP",
+      "n_unseen": 14498,
+      "fit_seconds": 73.4508388510003,
+      "known_test": {
+        "accuracy": 0.921217705638445,
+        "macro_f1": 0.9124769557968425,
+        "weighted_f1": 0.9217192097167443,
+        "n": 28217
+      },
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "normal_false_alarm": 0.02242798353909465
+      },
+      "top_predicted_as": {
+        "Zero_Day": 13097,
+        "DDoS_ICMP": 1401
+      },
+      "thresholds": {
+        "msp": 0.5471411259216168,
+        "entropy": 1.406176467015217,
+        "margin": 0.8348282223662505,
+        "knn": 0.3718420027284383,
+        "iforest": 0.49306247148878146,
+        "msp+knn": {
+          "msp": 0.6181044044792169,
+          "knn": 0.535959588941009
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.9852027475045068,
+          "flagged_unknown": 1.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.046213275684870825,
+          "normal_false_alarm": 0.02242798353909465,
+          "known_accuracy_on_accepted": 0.9482406272061829
+        },
+        "entropy": {
+          "auroc": 0.9892802334633078,
+          "flagged_unknown": 1.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04805613637169082,
+          "normal_false_alarm": 0.02242798353909465,
+          "known_accuracy_on_accepted": 0.9483265701202487
+        },
+        "margin": {
+          "auroc": 0.9726795981401318,
+          "flagged_unknown": 0.903297006483653,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04777261934294929,
+          "normal_false_alarm": 0.0257201646090535,
+          "known_accuracy_on_accepted": 0.9486769139156649
+        },
+        "knn": {
+          "auroc": 0.943158260411046,
+          "flagged_unknown": 0.8474962063732928,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.05018251408725236,
+          "normal_false_alarm": 0.1279835390946502,
+          "known_accuracy_on_accepted": 0.9172418939591807
+        },
+        "iforest": {
+          "auroc": 0.3959831916329154,
+          "flagged_unknown": 0.0,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.05362015806074352,
+          "normal_false_alarm": 0.20699588477366254,
+          "known_accuracy_on_accepted": 0.9221839424805273
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.903297006483653,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.040401176595669275,
+          "normal_false_alarm": 0.0742798353909465,
+          "known_accuracy_on_accepted": 0.9293865642427153
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "held_out": "Password",
+      "n_unseen": 9989,
+      "fit_seconds": 68.51697976700052,
+      "known_test": {
+        "accuracy": 0.9440228029808716,
+        "macro_f1": 0.9357911716913687,
+        "weighted_f1": 0.9442633338806362,
+        "n": 29119
+      },
+      "closed_set": {
+        "missed_as_normal": 0.03944338772649915,
+        "normal_false_alarm": 0.014609053497942387
+      },
+      "top_predicted_as": {
+        "DDoS_HTTP": 3064,
+        "Vulnerability_scanner": 2559,
+        "SQL_injection": 2305
+      },
+      "thresholds": {
+        "msp": 0.44282631200081934,
+        "entropy": 1.1015082677861818,
+        "margin": 0.7035918516268295,
+        "knn": 0.3356504754339016,
+        "iforest": 0.48538421067838367,
+        "msp+knn": {
+          "msp": 0.546032752207096,
+          "knn": 0.4578665706526317
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.9113671953534684,
+          "flagged_unknown": 0.27870657723495845,
+          "missed": 0.036640304334768246,
+          "known_test_sent_to_unknown": 0.048765410900099594,
+          "normal_false_alarm": 0.01625514403292181,
+          "known_accuracy_on_accepted": 0.9697823026102025
+        },
+        "entropy": {
+          "auroc": 0.9098109417663596,
+          "flagged_unknown": 0.2087296025628191,
+          "missed": 0.0378416257883672,
+          "known_test_sent_to_unknown": 0.04849067619080326,
+          "normal_false_alarm": 0.014814814814814815,
+          "known_accuracy_on_accepted": 0.9684195329700076
+        },
+        "margin": {
+          "auroc": 0.9138413170040461,
+          "flagged_unknown": 0.29612573831214334,
+          "missed": 0.03603964360796877,
+          "known_test_sent_to_unknown": 0.048662385384113466,
+          "normal_false_alarm": 0.01748971193415638,
+          "known_accuracy_on_accepted": 0.9697133780954443
+        },
+        "knn": {
+          "auroc": 0.634297406050464,
+          "flagged_unknown": 0.1999199119030934,
+          "missed": 0.03744118530383422,
+          "known_test_sent_to_unknown": 0.04859370170678938,
+          "normal_false_alarm": 0.14074074074074075,
+          "known_accuracy_on_accepted": 0.9417773606699393
+        },
+        "iforest": {
+          "auroc": 0.4372671025390542,
+          "flagged_unknown": 0.03393733106417059,
+          "missed": 0.03944338772649915,
+          "known_test_sent_to_unknown": 0.0527834060235585,
+          "normal_false_alarm": 0.19711934156378602,
+          "known_accuracy_on_accepted": 0.9432963526937858
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.24126539193112423,
+          "missed": 0.038342176394033436,
+          "known_test_sent_to_unknown": 0.04735739551495587,
+          "normal_false_alarm": 0.08662551440329218,
+          "known_accuracy_on_accepted": 0.9559120403749098
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "held_out": "Port_Scanning",
+      "n_unseen": 10071,
+      "fit_seconds": 73.49764554800004,
+      "known_test": {
+        "accuracy": 0.930075937188606,
+        "macro_f1": 0.9199396890043158,
+        "weighted_f1": 0.9304855144709251,
+        "n": 29103
+      },
+      "closed_set": {
+        "missed_as_normal": 0.008737960480587826,
+        "normal_false_alarm": 0.02263374485596708
+      },
+      "top_predicted_as": {
+        "DDoS_TCP": 4394,
+        "Backdoor": 3232,
+        "Uploading": 1203
+      },
+      "thresholds": {
+        "msp": 0.5137540704502057,
+        "entropy": 1.3221507633000484,
+        "margin": 0.8039512612474529,
+        "knn": 0.36787384503370996,
+        "iforest": 0.48410543756669616,
+        "msp+knn": {
+          "msp": 0.5882639798957757,
+          "knn": 0.5292051511656978
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.8302211601003662,
+          "flagged_unknown": 0.0032767351802204347,
+          "missed": 0.0077450104259755735,
+          "known_test_sent_to_unknown": 0.04271037350101364,
+          "normal_false_alarm": 0.023045267489711935,
+          "known_accuracy_on_accepted": 0.9559224694903087
+        },
+        "entropy": {
+          "auroc": 0.8331490440823117,
+          "flagged_unknown": 0.000992950054612253,
+          "missed": 0.008539370469665375,
+          "known_test_sent_to_unknown": 0.04892966360856269,
+          "normal_false_alarm": 0.02263374485596708,
+          "known_accuracy_on_accepted": 0.9585967701145273
+        },
+        "margin": {
+          "auroc": 0.8281672345704328,
+          "flagged_unknown": 0.05630026809651475,
+          "missed": 0.0005957700327673518,
+          "known_test_sent_to_unknown": 0.044703295192935436,
+          "normal_false_alarm": 0.026748971193415638,
+          "known_accuracy_on_accepted": 0.9552550176246313
+        },
+        "knn": {
+          "auroc": 0.8041944952750055,
+          "flagged_unknown": 0.43302551881640355,
+          "missed": 0.007943600436898023,
+          "known_test_sent_to_unknown": 0.05030409236161221,
+          "normal_false_alarm": 0.12921810699588476,
+          "known_accuracy_on_accepted": 0.9269510474329752
+        },
+        "iforest": {
+          "auroc": 0.6684023623320025,
+          "flagged_unknown": 0.07496772912322511,
+          "missed": 0.008737960480587826,
+          "known_test_sent_to_unknown": 0.05215957117822905,
+          "normal_false_alarm": 0.204320987654321,
+          "known_accuracy_on_accepted": 0.9262280224759833
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.0721874689703108,
+          "missed": 0.008638665475126601,
+          "known_test_sent_to_unknown": 0.04831117066969041,
+          "normal_false_alarm": 0.07901234567901234,
+          "known_accuracy_on_accepted": 0.9432790554933748
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "held_out": "SQL_injection",
+      "n_unseen": 10311,
+      "fit_seconds": 72.6551185849994,
+      "known_test": {
+        "accuracy": 0.9413526071244191,
+        "macro_f1": 0.9330450626024082,
+        "weighted_f1": 0.9415016593405016,
+        "n": 29055
+      },
+      "closed_set": {
+        "missed_as_normal": 0.0,
+        "normal_false_alarm": 0.02263374485596708
+      },
+      "top_predicted_as": {
+        "DDoS_HTTP": 5853,
+        "Vulnerability_scanner": 2781,
+        "Password": 1271
+      },
+      "thresholds": {
+        "msp": 0.45613324507878855,
+        "entropy": 1.1294839915961998,
+        "margin": 0.7196038715676605,
+        "knn": 0.36807770758822134,
+        "iforest": 0.4863395313864125,
+        "msp+knn": {
+          "msp": 0.5714706313217013,
+          "knn": 0.5465334536599606
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.8867154102490834,
+          "flagged_unknown": 0.12743671806808263,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.049492342109791775,
+          "normal_false_alarm": 0.025308641975308643,
+          "known_accuracy_on_accepted": 0.9683528261578014
+        },
+        "entropy": {
+          "auroc": 0.8861580179094087,
+          "flagged_unknown": 0.11696246726796625,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04742729306487696,
+          "normal_false_alarm": 0.02263374485596708,
+          "known_accuracy_on_accepted": 0.966145174693789
+        },
+        "margin": {
+          "auroc": 0.8874504076215418,
+          "flagged_unknown": 0.15779264862767917,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04976768198244708,
+          "normal_false_alarm": 0.027777777777777776,
+          "known_accuracy_on_accepted": 0.9688507370784889
+        },
+        "knn": {
+          "auroc": 0.6705650901265932,
+          "flagged_unknown": 0.16302977402773736,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04708311822405782,
+          "normal_false_alarm": 0.13168724279835392,
+          "known_accuracy_on_accepted": 0.9390688770903312
+        },
+        "iforest": {
+          "auroc": 0.43033971485426536,
+          "flagged_unknown": 0.0007758704296382504,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.0518327310273619,
+          "normal_false_alarm": 0.21975308641975308,
+          "known_accuracy_on_accepted": 0.9405423064358053
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.137038114634856,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.045396661504044054,
+          "normal_false_alarm": 0.07716049382716049,
+          "known_accuracy_on_accepted": 0.9530934525526392
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "held_out": "Uploading",
+      "n_unseen": 10269,
+      "fit_seconds": 73.23195611599931,
+      "known_test": {
+        "accuracy": 0.9354849809035544,
+        "macro_f1": 0.9262815429085839,
+        "weighted_f1": 0.9357119623869586,
+        "n": 29063
+      },
+      "closed_set": {
+        "missed_as_normal": 0.10069140130489823,
+        "normal_false_alarm": 0.02242798353909465
+      },
+      "top_predicted_as": {
+        "XSS": 2683,
+        "Password": 2083,
+        "SQL_injection": 1902
+      },
+      "thresholds": {
+        "msp": 0.49094518766951684,
+        "entropy": 1.1733155978084706,
+        "margin": 0.7761904661700615,
+        "knn": 0.35618872621371317,
+        "iforest": 0.48600828360540616,
+        "msp+knn": {
+          "msp": 0.5825644777073729,
+          "knn": 0.5184671811546515
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.9102214246426027,
+          "flagged_unknown": 0.3374233128834356,
+          "missed": 0.009738046547862499,
+          "known_test_sent_to_unknown": 0.04899700650311393,
+          "normal_false_alarm": 0.023251028806584362,
+          "known_accuracy_on_accepted": 0.9622272875284924
+        },
+        "entropy": {
+          "auroc": 0.9130608511104954,
+          "flagged_unknown": 0.3460901743110332,
+          "missed": 0.005063784204888499,
+          "known_test_sent_to_unknown": 0.04916904655403778,
+          "normal_false_alarm": 0.02242798353909465,
+          "known_accuracy_on_accepted": 0.9617500180936528
+        },
+        "margin": {
+          "auroc": 0.9084923894618044,
+          "flagged_unknown": 0.3312883435582822,
+          "missed": 0.01645729866588762,
+          "known_test_sent_to_unknown": 0.046347589718886556,
+          "normal_false_alarm": 0.026748971193415638,
+          "known_accuracy_on_accepted": 0.9613219800837062
+        },
+        "knn": {
+          "auroc": 0.5969552338719891,
+          "flagged_unknown": 0.1488947317168176,
+          "missed": 0.09738046547862499,
+          "known_test_sent_to_unknown": 0.04968516670680934,
+          "normal_false_alarm": 0.13312757201646092,
+          "known_accuracy_on_accepted": 0.9326188493428437
+        },
+        "iforest": {
+          "auroc": 0.47999453485937366,
+          "flagged_unknown": 0.0013633265167007499,
+          "missed": 0.10069140130489823,
+          "known_test_sent_to_unknown": 0.05288511165399305,
+          "normal_false_alarm": 0.21604938271604937,
+          "known_accuracy_on_accepted": 0.9343166460800697
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.3281721686629662,
+          "missed": 0.0190865712338105,
+          "known_test_sent_to_unknown": 0.04693252589202766,
+          "normal_false_alarm": 0.07798353909465021,
+          "known_accuracy_on_accepted": 0.947037799198527
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "held_out": "Vulnerability_scanner",
+      "n_unseen": 10076,
+      "fit_seconds": 69.69878612699995,
+      "known_test": {
+        "accuracy": 0.9267404302109821,
+        "macro_f1": 0.9159804429093862,
+        "weighted_f1": 0.9270489902133313,
+        "n": 29102
+      },
+      "closed_set": {
+        "missed_as_normal": 0.003572846367606193,
+        "normal_false_alarm": 0.022839506172839506
+      },
+      "top_predicted_as": {
+        "Uploading": 7592,
+        "XSS": 1058,
+        "DDoS_HTTP": 800
+      },
+      "thresholds": {
+        "msp": 0.5292705473406052,
+        "entropy": 1.3534713813052595,
+        "margin": 0.8159330566392194,
+        "knn": 0.382862436943996,
+        "iforest": 0.48499614287754583,
+        "msp+knn": {
+          "msp": 0.6160755399740374,
+          "knn": 0.5462553323342643
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.8954291092596275,
+          "flagged_unknown": 0.10847558554982135,
+          "missed": 0.003572846367606193,
+          "known_test_sent_to_unknown": 0.047488145144663596,
+          "normal_false_alarm": 0.022839506172839506,
+          "known_accuracy_on_accepted": 0.9547619047619048
+        },
+        "entropy": {
+          "auroc": 0.9035345616323296,
+          "flagged_unknown": 0.1240571655418817,
+          "missed": 0.003572846367606193,
+          "known_test_sent_to_unknown": 0.047316335647034566,
+          "normal_false_alarm": 0.022839506172839506,
+          "known_accuracy_on_accepted": 0.9535076645626691
+        },
+        "margin": {
+          "auroc": 0.8989737799609094,
+          "flagged_unknown": 0.17268757443429933,
+          "missed": 0.0028781262405716554,
+          "known_test_sent_to_unknown": 0.04769431654181843,
+          "normal_false_alarm": 0.025925925925925925,
+          "known_accuracy_on_accepted": 0.9540304539222054
+        },
+        "knn": {
+          "auroc": 0.9095773093495005,
+          "flagged_unknown": 0.7555577610162763,
+          "missed": 0.003572846367606193,
+          "known_test_sent_to_unknown": 0.04717888804893135,
+          "normal_false_alarm": 0.12448559670781893,
+          "known_accuracy_on_accepted": 0.9232572397129359
+        },
+        "iforest": {
+          "auroc": 0.8427261400395685,
+          "flagged_unknown": 0.35936879714172293,
+          "missed": 0.003572846367606193,
+          "known_test_sent_to_unknown": 0.05216136348017318,
+          "normal_false_alarm": 0.20102880658436215,
+          "known_accuracy_on_accepted": 0.9251015081206496
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.2631996824136562,
+          "missed": 0.003572846367606193,
+          "known_test_sent_to_unknown": 0.037969898976015395,
+          "normal_false_alarm": 0.07777777777777778,
+          "known_accuracy_on_accepted": 0.9338857734757295
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "held_out": "XSS",
+      "n_unseen": 10052,
+      "fit_seconds": 74.23935706999964,
+      "known_test": {
+        "accuracy": 0.940220565499708,
+        "macro_f1": 0.9319787926671212,
+        "weighted_f1": 0.9405109230890278,
+        "n": 29107
+      },
+      "closed_set": {
+        "missed_as_normal": 0.014126541981695185,
+        "normal_false_alarm": 0.022016460905349793
+      },
+      "top_predicted_as": {
+        "DDoS_HTTP": 3652,
+        "Password": 3079,
+        "Uploading": 2153
+      },
+      "thresholds": {
+        "msp": 0.4636459153118763,
+        "entropy": 1.1121882580246392,
+        "margin": 0.7277066227241636,
+        "knn": 0.3581738232089244,
+        "iforest": 0.48780440175125167,
+        "msp+knn": {
+          "msp": 0.5105275492236274,
+          "knn": 0.5164410499895227
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.9181361858726966,
+          "flagged_unknown": 0.2934739355352169,
+          "missed": 0.009649820931157979,
+          "known_test_sent_to_unknown": 0.049575703439035286,
+          "normal_false_alarm": 0.0257201646090535,
+          "known_accuracy_on_accepted": 0.9649725274725275
+        },
+        "entropy": {
+          "auroc": 0.9207907676591157,
+          "flagged_unknown": 0.30750099482690013,
+          "missed": 0.012236370871468364,
+          "known_test_sent_to_unknown": 0.05033153536949875,
+          "normal_false_alarm": 0.022016460905349793,
+          "known_accuracy_on_accepted": 0.9647637652847116
+        },
+        "margin": {
+          "auroc": 0.916111451496298,
+          "flagged_unknown": 0.29426979705531237,
+          "missed": 0.007958615200955034,
+          "known_test_sent_to_unknown": 0.049300855464321294,
+          "normal_false_alarm": 0.02880658436213992,
+          "known_accuracy_on_accepted": 0.9645851402139347
+        },
+        "knn": {
+          "auroc": 0.5602697371613123,
+          "flagged_unknown": 0.12186629526462396,
+          "missed": 0.013927576601671309,
+          "known_test_sent_to_unknown": 0.04981619541691002,
+          "normal_false_alarm": 0.14588477366255145,
+          "known_accuracy_on_accepted": 0.9376288100661677
+        },
+        "iforest": {
+          "auroc": 0.4463796110570312,
+          "flagged_unknown": 0.03869876641464385,
+          "missed": 0.014126541981695185,
+          "known_test_sent_to_unknown": 0.0531487271103171,
+          "normal_false_alarm": 0.21337448559670782,
+          "known_accuracy_on_accepted": 0.9392235123367199
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.21130123358535616,
+          "missed": 0.011738957421408675,
+          "known_test_sent_to_unknown": 0.051327859277836944,
+          "normal_false_alarm": 0.08518518518518518,
+          "known_accuracy_on_accepted": 0.9528845109187701
+        }
+      }
+    },
+    {
+      "seed": 2026,
+      "held_out": "Zero_Day",
+      "n_unseen": 10925,
+      "fit_seconds": 78.38082445099917,
+      "known_test": {
+        "accuracy": 0.9341905156919674,
+        "macro_f1": 0.9253678677604311,
+        "weighted_f1": 0.9350083149397926,
+        "n": 28932
+      },
+      "closed_set": {
+        "missed_as_normal": 0.023707093821510296,
+        "normal_false_alarm": 0.023662551440329218
+      },
+      "top_predicted_as": {
+        "Backdoor": 7315,
+        "Vulnerability_scanner": 1381,
+        "XSS": 729
+      },
+      "thresholds": {
+        "msp": 0.5282881088068124,
+        "entropy": 1.3180403499037223,
+        "margin": 0.774331044018213,
+        "knn": 0.35866441107579383,
+        "iforest": 0.48038001718767825,
+        "msp+knn": {
+          "msp": 0.6046614981885863,
+          "knn": 0.547439430682786
+        }
+      },
+      "detectors": {
+        "msp": {
+          "auroc": 0.6321899421068133,
+          "flagged_unknown": 0.3622883295194508,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04641918982441587,
+          "normal_false_alarm": 0.023662551440329218,
+          "known_accuracy_on_accepted": 0.9629562506796187
+        },
+        "entropy": {
+          "auroc": 0.6249177587088923,
+          "flagged_unknown": 0.11707093821510298,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.049115166597539055,
+          "normal_false_alarm": 0.023662551440329218,
+          "known_accuracy_on_accepted": 0.9629602704372796
+        },
+        "margin": {
+          "auroc": 0.645981260881271,
+          "flagged_unknown": 0.42929061784897027,
+          "missed": 0.0,
+          "known_test_sent_to_unknown": 0.04686851928660307,
+          "normal_false_alarm": 0.026748971193415638,
+          "known_accuracy_on_accepted": 0.9627212068465332
+        },
+        "knn": {
+          "auroc": 0.6654604484088152,
+          "flagged_unknown": 0.10535469107551487,
+          "missed": 0.023707093821510296,
+          "known_test_sent_to_unknown": 0.04980644269321167,
+          "normal_false_alarm": 0.13004115226337448,
+          "known_accuracy_on_accepted": 0.9311411007238732
+        },
+        "iforest": {
+          "auroc": 0.2761594044711801,
+          "flagged_unknown": 0.023066361556064074,
+          "missed": 0.023707093821510296,
+          "known_test_sent_to_unknown": 0.05347020600027651,
+          "normal_false_alarm": 0.21213991769547325,
+          "known_accuracy_on_accepted": 0.9310206317327003
+        },
+        "msp+knn": {
+          "auroc": null,
+          "flagged_unknown": 0.057208237986270026,
+          "missed": 0.004576659038901602,
+          "known_test_sent_to_unknown": 0.041960459007327526,
+          "normal_false_alarm": 0.07304526748971193,
+          "known_accuracy_on_accepted": 0.9452702215167039
+        }
+      }
+    }
+  ],
+  "config": {
+    "xgb_params": {
+      "n_estimators": 215,
+      "max_depth": 15,
+      "learning_rate": 0.101,
+      "subsample": 0.884,
+      "colsample_bytree": 0.809,
+      "gamma": 0.187,
+      "min_child_weight": 3,
+      "tree_method": "hist",
+      "objective": "multi:softprob",
+      "eval_metric": "mlogloss",
+      "random_state": 42,
+      "n_jobs": -1,
+      "verbosity": 0
+    },
+    "lgbm_params": {
+      "n_estimators": 291,
+      "max_depth": -1,
+      "learning_rate": 0.077,
+      "subsample": 0.622,
+      "colsample_bytree": 0.898,
+      "num_leaves": 74,
+      "min_child_samples": 24,
+      "reg_alpha": 0.027,
+      "reg_lambda": 0.013,
+      "objective": "multiclass",
+      "random_state": 42,
+      "n_jobs": -1,
+      "verbosity": -1
+    },
+    "val_size": 0.1,
+    "knn_k": 5,
+    "knn_reference_rows": 20000,
+    "known_accept_rate": 0.95
+  },
+  "classes": [
+    "Backdoor",
+    "DDoS_HTTP",
+    "DDoS_ICMP",
+    "DDoS_TCP",
+    "DDoS_UDP",
+    "Normal",
+    "Password",
+    "Port_Scanning",
+    "SQL_injection",
+    "Uploading",
+    "Vulnerability_scanner",
+    "XSS",
+    "Zero_Day"
+  ],
+  "summary": {
+    "seeds": [
+      7,
+      42,
+      2026
+    ],
+    "complete": true,
+    "model": "Hybrid XGB-LGBM (paper Table I hyperparameters, soft voting)",
+    "known_accept_rate": 0.95,
+    "protocol": {
+      "artifact_present": {
+        "paper_protocol": {
+          "accuracy": {
+            "mean": 0.9450168557998196,
+            "std": 0.0012119835853996587,
+            "n": 3
+          },
+          "macro_f1": {
+            "mean": 0.9458209703974876,
+            "std": 0.0012116709398340723,
+            "n": 3
+          }
+        },
+        "paper_protocol_real_rows": {
+          "accuracy": {
+            "mean": 0.9466895499120768,
+            "std": 0.0006741903764626346,
+            "n": 3
+          },
+          "macro_f1": {
+            "mean": 0.9386692153471653,
+            "std": 0.000695166661143818,
+            "n": 3
+          }
+        },
+        "fair_protocol": {
+          "accuracy": {
+            "mean": 0.9385437756424677,
+            "std": 0.0010116138331954052,
+            "n": 3
+          },
+          "macro_f1": {
+            "mean": 0.9290251124836825,
+            "std": 0.0011136888254816158,
+            "n": 3
+          }
+        },
+        "share_of_test_rows_synthetic": {
+          "mean": 0.5079689156893468,
+          "std": 0.0027410804182356487,
+          "n": 3
+        }
+      },
+      "artifact_fixed": {
+        "paper_protocol": {
+          "accuracy": {
+            "mean": 0.9376731082727949,
+            "std": 0.00182558372882245,
+            "n": 3
+          },
+          "macro_f1": {
+            "mean": 0.9383990704306041,
+            "std": 0.0018229161636284684,
+            "n": 3
+          }
+        },
+        "paper_protocol_real_rows": {
+          "accuracy": {
+            "mean": 0.9380169384688002,
+            "std": 0.0017364398736094482,
+            "n": 3
+          },
+          "macro_f1": {
+            "mean": 0.9301806812197873,
+            "std": 0.0016856276832009492,
+            "n": 3
+          }
+        },
+        "fair_protocol": {
+          "accuracy": {
+            "mean": 0.9294704930852374,
+            "std": 0.0015940041532338418,
+            "n": 3
+          },
+          "macro_f1": {
+            "mean": 0.9202505419237718,
+            "std": 0.0017852774833098455,
+            "n": 3
+          }
+        },
+        "share_of_test_rows_synthetic": {
+          "mean": 0.5079689156893468,
+          "std": 0.0027410804182356487,
+          "n": 3
+        }
+      }
+    },
+    "calibration_check": {
+      "seed": 42,
+      "calibrated": {
+        "accuracy": 0.9299096956647491,
+        "macro_f1": 0.9208532708128682,
+        "weighted_f1": 0.9303554672462785,
+        "n": 31117
+      },
+      "uncalibrated": {
+        "accuracy": 0.9292669601825368,
+        "macro_f1": 0.9200817939177229,
+        "weighted_f1": 0.9296713761177552,
+        "n": 31117
+      }
+    },
+    "closed_set": {
+      "missed_as_normal": {
+        "mean": 0.020573054931499166,
+        "std": 0.003947500197593448,
+        "n": 3
+      },
+      "normal_false_alarm": {
+        "mean": 0.021844993141289435,
+        "std": 0.0010091864862525478,
+        "n": 3
+      }
+    },
+    "per_detector": {
+      "msp": {
+        "auroc": {
+          "mean": 0.8569612908823866,
+          "std": 0.0018823565483336465,
+          "n": 3
+        },
+        "flagged_unknown": {
+          "mean": 0.32782965305378753,
+          "std": 0.00852385501134055,
+          "n": 3
+        },
+        "missed": {
+          "mean": 0.009760610877156716,
+          "std": 0.0024545711060044648,
+          "n": 3
+        },
+        "known_test_sent_to_unknown": {
+          "mean": 0.047873910623820314,
+          "std": 0.000518100741125666,
+          "n": 3
+        },
+        "normal_false_alarm": {
+          "mean": 0.02270804755372657,
+          "std": 0.0010795057492298168,
+          "n": 3
+        },
+        "known_accuracy_on_accepted": {
+          "mean": 0.9601202817353339,
+          "std": 0.0006084691353162136,
+          "n": 3
+        }
+      },
+      "entropy": {
+        "auroc": {
+          "mean": 0.8598769266807027,
+          "std": 0.0019678247865692958,
+          "n": 3
+        },
+        "flagged_unknown": {
+          "mean": 0.3239421941637975,
+          "std": 0.0033729176800185137,
+          "n": 3
+        },
+        "missed": {
+          "mean": 0.010161268673994346,
+          "std": 0.0027715147998073238,
+          "n": 3
+        },
+        "known_test_sent_to_unknown": {
+          "mean": 0.04850057866383264,
+          "std": 0.0002082966458856581,
+          "n": 3
+        },
+        "normal_false_alarm": {
+          "mean": 0.02193072702331961,
+          "std": 0.00105709100091305,
+          "n": 3
+        },
+        "known_accuracy_on_accepted": {
+          "mean": 0.9597700828005413,
+          "std": 0.0005860698247768633,
+          "n": 3
+        }
+      },
+      "margin": {
+        "auroc": {
+          "mean": 0.8550891230040764,
+          "std": 0.0019672976114747842,
+          "n": 3
+        },
+        "flagged_unknown": {
+          "mean": 0.3409360121943515,
+          "std": 0.008280609333492674,
+          "n": 3
+        },
+        "missed": {
+          "mean": 0.010054138597274845,
+          "std": 0.0032629068632085614,
+          "n": 3
+        },
+        "known_test_sent_to_unknown": {
+          "mean": 0.04834052253178328,
+          "std": 0.0015113302128100087,
+          "n": 3
+        },
+        "normal_false_alarm": {
+          "mean": 0.02520004572473708,
+          "std": 0.0014101652732046188,
+          "n": 3
+        },
+        "known_accuracy_on_accepted": {
+          "mean": 0.9598951247696466,
+          "std": 0.0005231359485503367,
+          "n": 3
+        }
+      },
+      "knn": {
+        "auroc": {
+          "mean": 0.7502716405810727,
+          "std": 0.0010657617177054308,
+          "n": 3
+        },
+        "flagged_unknown": {
+          "mean": 0.41479183685521465,
+          "std": 0.003159018337497256,
+          "n": 3
+        },
+        "missed": {
+          "mean": 0.01997422641609818,
+          "std": 0.003779694217771171,
+          "n": 3
+        },
+        "known_test_sent_to_unknown": {
+          "mean": 0.048828320773490225,
+          "std": 0.0014156361915077164,
+          "n": 3
+        },
+        "normal_false_alarm": {
+          "mean": 0.1302354823959762,
+          "std": 0.0020244010914980334,
+          "n": 3
+        },
+        "known_accuracy_on_accepted": {
+          "mean": 0.9298101905984307,
+          "std": 0.0008914003073160356,
+          "n": 3
+        }
+      },
+      "iforest": {
+        "auroc": {
+          "mean": 0.5133353159847286,
+          "std": 0.0007768625781776399,
+          "n": 3
+        },
+        "flagged_unknown": {
+          "mean": 0.055111938515410186,
+          "std": 0.0030707230332067625,
+          "n": 3
+        },
+        "missed": {
+          "mean": 0.02056198387063336,
+          "std": 0.003951385000622856,
+          "n": 3
+        },
+        "known_test_sent_to_unknown": {
+          "mean": 0.05019155003055376,
+          "std": 0.001424686629638376,
+          "n": 3
+        },
+        "normal_false_alarm": {
+          "mean": 0.2144718792866941,
+          "std": 0.008123338481716527,
+          "n": 3
+        },
+        "known_accuracy_on_accepted": {
+          "mean": 0.9312781356050809,
+          "std": 0.0010972779789578343,
+          "n": 3
+        }
+      },
+      "msp+knn": {
+        "auroc": null,
+        "flagged_unknown": {
+          "mean": 0.3307732770777072,
+          "std": 0.01074176763596919,
+          "n": 3
+        },
+        "missed": {
+          "mean": 0.01297902257407447,
+          "std": 0.004104370627177843,
+          "n": 3
+        },
+        "known_test_sent_to_unknown": {
+          "mean": 0.04520493742665272,
+          "std": 0.0015547199783290512,
+          "n": 3
+        },
+        "normal_false_alarm": {
+          "mean": 0.07832647462277093,
+          "std": 0.0009209378079689975,
+          "n": 3
+        },
+        "known_accuracy_on_accepted": {
+          "mean": 0.9443344423134871,
+          "std": 0.0013290881922667834,
+          "n": 3
+        }
+      }
+    },
+    "per_attack": [
+      {
+        "held_out": "Backdoor",
+        "n_unseen": 10195,
+        "missed_closed": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3
+        },
+        "most_often_called": "Zero_Day",
+        "most_often_called_share": 0.9317744610281924,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.08366846493379108,
+              "std": 0.00969130298847009,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.7213598780494483,
+              "std": 0.008683623219688083,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.12205329409841426,
+              "std": 0.046839968375984836,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.7313143186281884,
+              "std": 0.008218466820073224,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.1134543076671571,
+              "std": 0.03778643313561301,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.716346487549011,
+              "std": 0.01104880835440275,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.21258786987085174,
+              "std": 0.00855567668481628,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.7014456311792348,
+              "std": 0.004847874209125169,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.0059833251593918585,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.34299601665543317,
+              "std": 0.008628287867390222,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.0930194539807095,
+              "std": 0.016954512279280194,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "DDoS_HTTP",
+        "n_unseen": 10561,
+        "missed_closed": {
+          "mean": 0.008300981598964745,
+          "std": 0.00032187731676878957,
+          "n": 3
+        },
+        "most_often_called": "SQL_injection",
+        "most_often_called_share": 0.43249861758432734,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.3557743900514471,
+              "std": 0.013205799033658533,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.007827541583814664,
+              "std": 0.0002927001387335699,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9268456114858251,
+              "std": 0.0008338809059907795,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.41407063725026044,
+              "std": 0.010282553286941354,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.007953792254521351,
+              "std": 0.0002787539332237428,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9322746134031606,
+              "std": 0.0010055051699593167,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.3114288419657229,
+              "std": 0.02392829098459481,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.007448789571694599,
+              "std": 0.00035709082154419564,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.924515823046507,
+              "std": 0.0014302247167410139,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.2904081052930594,
+              "std": 0.0017218295864641448,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.008300981598964745,
+              "std": 0.00032187731676878957,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6248647496706935,
+              "std": 0.0008244018302402874,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.00012625067070668814,
+              "std": 4.4636352693024496e-05,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.008300981598964745,
+              "std": 0.00032187731676878957,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.3226528884114752,
+              "std": 0.016721741010314765,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.415838146640154,
+              "std": 0.011377630311332688,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.00808004292522804,
+              "std": 0.0002715123336503055,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "DDoS_ICMP",
+        "n_unseen": 14090,
+        "missed_closed": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3
+        },
+        "most_often_called": "Zero_Day",
+        "most_often_called_share": 1.0,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.987569926612445,
+              "std": 0.0027353409038095217,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9888282233839188,
+              "std": 0.0027982713599320435,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9746250056627295,
+              "std": 0.01193652795426249,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.9383960255500354,
+              "std": 0.0013328191171992825,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9795358150898555,
+              "std": 0.00023767402916312458,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.7031170552237587,
+              "std": 0.03899089987999194,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.9999290276792051,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "DDoS_TCP",
+        "n_unseen": 10247,
+        "missed_closed": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3
+        },
+        "most_often_called": "Port_Scanning",
+        "most_often_called_share": 0.827568537022803,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.13948798022185357,
+              "std": 0.011528882203637307,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6869247175973845,
+              "std": 0.023004539301850327,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.1356819882241957,
+              "std": 0.009931889968003385,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6877342168926143,
+              "std": 0.022303644597962694,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.19628509157151686,
+              "std": 0.011291558966455098,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6867640861639623,
+              "std": 0.02968418882847649,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.7525454604599721,
+              "std": 0.004741106503186527,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9286828174224743,
+              "std": 0.0007219921776230427,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.18177678019582966,
+              "std": 0.0533321445378571,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.7701824744635308,
+              "std": 0.005807304708854619,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.2598809407631502,
+              "std": 0.1052220703207206,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "DDoS_UDP",
+        "n_unseen": 14498,
+        "missed_closed": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3
+        },
+        "most_often_called": "Zero_Day",
+        "most_often_called_share": 0.9033429898376788,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9841977267666039,
+              "std": 0.0007288935032502516,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9897306632064082,
+              "std": 0.002421303370163136,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.9033199981606659,
+              "std": 3.2515141453370274e-05,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9740355285641834,
+              "std": 0.0031232510828786216,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.8475881730813445,
+              "std": 0.0002344700194782332,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9463623991625681,
+              "std": 0.003424889845221038,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.4010802586929598,
+              "std": 0.010557169023629187,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.9033199981606659,
+              "std": 3.2515141453370274e-05,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "Password",
+        "n_unseen": 9989,
+        "missed_closed": {
+          "mean": 0.039243167484232656,
+          "std": 0.00021626257878359107,
+          "n": 3
+        },
+        "most_often_called": "DDoS_HTTP",
+        "most_often_called_share": 0.40002506160979073,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.26128741615777357,
+              "std": 0.020534047663736378,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0364734541328795,
+              "std": 0.00012485925807634955,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9112706847823481,
+              "std": 0.0030211096526451113,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.22674942436680348,
+              "std": 0.020921019405838404,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.037474555344211964,
+              "std": 0.0003862861448523455,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9112652573806095,
+              "std": 0.002793462137940316,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.27727166549871524,
+              "std": 0.026451604005182247,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.03577268328494678,
+              "std": 0.0003094610236425303,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9125749710145404,
+              "std": 0.0036289523506801385,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.20112123335669238,
+              "std": 0.0023648036462143736,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.036907264657790234,
+              "std": 0.0006855086790193928,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6327372520913497,
+              "std": 0.0013101486030580932,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.023726098708579436,
+              "std": 0.011723859770012071,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.03920979744385491,
+              "std": 0.0002057067441842361,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.4271986506149931,
+              "std": 0.018060688641479115,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.25000834251009446,
+              "std": 0.008939683719266024,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.03837554643441119,
+              "std": 4.7192363679151726e-05,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "Port_Scanning",
+        "n_unseen": 10071,
+        "missed_closed": {
+          "mean": 0.02085195114685731,
+          "std": 0.008620956834931283,
+          "n": 3
+        },
+        "most_often_called": "DDoS_TCP",
+        "most_often_called_share": 0.49937492896920105,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.004137291894217721,
+              "std": 0.0006085054880630932,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.018899149372786545,
+              "std": 0.007952008480595345,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.8298567969362344,
+              "std": 0.0033614379393292434,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.0014894250819183794,
+              "std": 0.0013830193900490637,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.020719557806242347,
+              "std": 0.008676941774845773,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.8328583029065033,
+              "std": 0.003122497518641719,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.06027206831496376,
+              "std": 0.003416671737480933,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.007248535398669446,
+              "std": 0.004705787155624182,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.827405830132932,
+              "std": 0.004798539998804094,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.42935160361433816,
+              "std": 0.007326778330692251,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.018832952702479065,
+              "std": 0.0077239062372005405,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.8015981638545325,
+              "std": 0.005344361019649649,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.053122827921755544,
+              "std": 0.033812926134565026,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.02085195114685731,
+              "std": 0.008620956834931283,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6930798756471108,
+              "std": 0.018499415411089855,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.055572104723132426,
+              "std": 0.03948774261747668,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.02081885281170357,
+              "std": 0.008667467542227735,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "SQL_injection",
+        "n_unseen": 10311,
+        "missed_closed": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3
+        },
+        "most_often_called": "DDoS_HTTP",
+        "most_often_called_share": 0.5974476395716883,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.12685481524585396,
+              "std": 0.011568613606308462,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.8891332677127998,
+              "std": 0.0017233428668541253,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.12155303397665923,
+              "std": 0.004998404697457904,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.8884725305712471,
+              "std": 0.0016814478500217995,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.164225907606763,
+              "std": 0.01598367102802731,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.8903271114660009,
+              "std": 0.002037999437646624,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.16429056347589951,
+              "std": 0.0009922095660442204,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6660000386199486,
+              "std": 0.0037078113324953465,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.0004525910839556461,
+              "std": 0.00024192011035295262,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.430486675942464,
+              "std": 0.008804562801763824,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.1460899363139689,
+              "std": 0.006800094779393637,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "Uploading",
+        "n_unseen": 10269,
+        "missed_closed": {
+          "mean": 0.1148440289544584,
+          "std": 0.027340778455877825,
+          "n": 3
+        },
+        "most_often_called": "XSS",
+        "most_often_called_share": 0.3977138756471372,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.3352809426429058,
+              "std": 0.001533549103907257,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.00840718018632129,
+              "std": 0.0027501242678579715,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9137587662257678,
+              "std": 0.002609349898115293,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.3408965494855065,
+              "std": 0.005017588266709459,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.005323465446164833,
+              "std": 0.00024290955865705478,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9173458976192365,
+              "std": 0.003333259685603334,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.3192131658389327,
+              "std": 0.027744148643150456,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.03187587236666991,
+              "std": 0.02305571495419603,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9112057247066047,
+              "std": 0.0019186327498449446,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.141428896030123,
+              "std": 0.00808407765951106,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.1123445970071737,
+              "std": 0.027372553924210508,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.5953808359307183,
+              "std": 0.002148067094521339,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.0009413444996267083,
+              "std": 0.0005967726916236647,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.1148440289544584,
+              "std": 0.027340778455877825,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.4863758464163043,
+              "std": 0.007804061373047868,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.3023338851559711,
+              "std": 0.025794163643174634,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.03768624014022787,
+              "std": 0.02493941415185298,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "Vulnerability_scanner",
+        "n_unseen": 10076,
+        "missed_closed": {
+          "mean": 0.003804419743284372,
+          "std": 0.00016868530877308397,
+          "n": 3
+        },
+        "most_often_called": "Uploading",
+        "most_often_called_share": 0.771481267177781,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.1438732301177716,
+              "std": 0.025063472197113294,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0037713378324732033,
+              "std": 0.00016206760240725004,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.901872149575398,
+              "std": 0.00473937868650569,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.1433439195447929,
+              "std": 0.013972242059804763,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.003804419743284372,
+              "std": 0.00016868530877308397,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9076619329864841,
+              "std": 0.0037694368713489298,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.23203652242953554,
+              "std": 0.04247624594120366,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0031758634378721714,
+              "std": 0.00024310140361087523,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9064089956852057,
+              "std": 0.00531197720949539,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.7758700542543338,
+              "std": 0.015999884131906086,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.003804419743284372,
+              "std": 0.00016868530877308397,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9103798992181903,
+              "std": 0.0007510496875219213,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.34047902606854574,
+              "std": 0.0699630247090915,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.003804419743284372,
+              "std": 0.00016868530877308397,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.8446095655652824,
+              "std": 0.0067149729000768495,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.2910877332274712,
+              "std": 0.020599646577857095,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.003804419743284372,
+              "std": 0.00016868530877308397,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "XSS",
+        "n_unseen": 10052,
+        "missed_closed": {
+          "mean": 0.014126541981695185,
+          "std": 0.0017870000776372837,
+          "n": 3
+        },
+        "most_often_called": "Password",
+        "most_often_called_share": 0.4090391621129326,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.29045629393818806,
+              "std": 0.024501886207285013,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.010810452314630589,
+              "std": 0.001641380643422812,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9183171085440739,
+              "std": 0.0008455390497718444,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.3045496750232126,
+              "std": 0.030896311914542,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.012700623424857407,
+              "std": 0.00149849098390967,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9210831638968392,
+              "std": 0.0010445553319684616,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.27427377636291284,
+              "std": 0.014968977150304706,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.009285051067780874,
+              "std": 0.0016027385559881377,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9161565884587192,
+              "std": 0.0001319082288557122,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.1198103196710439,
+              "std": 0.0022412448930515705,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.013794933014988726,
+              "std": 0.0017083494989244279,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.5596845003683574,
+              "std": 0.0004265416475256676,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.031668656320466906,
+              "std": 0.01823571950113636,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.014027059291683247,
+              "std": 0.0019101367321812802,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.44106498978413794,
+              "std": 0.015459075516116515,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.22025467568643053,
+              "std": 0.031270285990830836,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.012170049078127071,
+              "std": 0.0016129972817370084,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "Zero_Day",
+        "n_unseen": 10925,
+        "missed_closed": {
+          "mean": 0.04570556826849733,
+          "std": 0.01626311065268254,
+          "n": 3
+        },
+        "most_often_called": "Backdoor",
+        "most_often_called_share": 0.7442270975179222,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.1931350114416476,
+              "std": 0.1213750685804468,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.030938215102974828,
+              "std": 0.021976479407072105,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6124288563003093,
+              "std": 0.021253540569699296,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.07691838291380626,
+              "std": 0.03181225422955288,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.03395881006864989,
+              "std": 0.024150540161356676,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6099539992932216,
+              "std": 0.01941638204129194,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.2394508009153318,
+              "std": 0.1346156553799606,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.025842868039664377,
+              "std": 0.01845467728527748,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6207033235985208,
+              "std": 0.022441553391415143,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.10410373760488177,
+              "std": 0.0015175994038683005,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.04570556826849733,
+              "std": 0.01626311065268254,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6565875843649481,
+              "std": 0.0068724126089115285,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.023066361556064074,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.04570556826849733,
+              "std": 0.01626311065268254,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.2971794943992927,
+              "std": 0.01571265720278101,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.031945080091533185,
+              "std": 0.022635176591046198,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.03481311975591152,
+              "std": 0.02138775269786467,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      }
+    ]
+  },
+  "calibration_check": {
+    "seed": 42,
+    "calibrated": {
+      "accuracy": 0.9299096956647491,
+      "macro_f1": 0.9208532708128682,
+      "weighted_f1": 0.9303554672462785,
+      "n": 31117
+    },
+    "uncalibrated": {
+      "accuracy": 0.9292669601825368,
+      "macro_f1": 0.9200817939177229,
+      "weighted_f1": 0.9296713761177552,
+      "n": 31117
+    }
+  },
+  "total_seconds_last_run": 6114.3911918
+}

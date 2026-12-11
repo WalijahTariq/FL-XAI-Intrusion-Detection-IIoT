@@ -40,8 +40,31 @@ RAW_CLASSES = [
 ]
 
 
-def make_synthetic_frame(seed: int = 0, min_rows: int = 25, max_rows: int = 70) -> pd.DataFrame:
-    """Return an imbalanced synthetic frame (so SMOTE has something to balance)."""
+def expected_classes() -> list[str]:
+    """Class names preprocessing should produce, derived from src/config.py,
+    so the tests keep passing when the config is changed on purpose."""
+    from src import config
+
+    kept = [c for c in RAW_CLASSES if c not in config.DROPPED_CLASSES]
+    renamed = {config.ZERO_DAY_LABEL if c in config.ZERO_DAY_SOURCE_CLASSES else c for c in kept}
+    return sorted(renamed)
+
+
+def expected_n_features() -> int:
+    """Feature count after preprocessing, derived from src/config.py."""
+    from src import config
+
+    all_features = TEXT_COLUMNS + list(CATEGORICAL_COLUMNS) + NUMERIC_COLUMNS
+    return len([c for c in all_features if c not in config.DROP_COLUMNS])
+
+
+def make_synthetic_frame(seed: int = 0, min_rows: int = 25, max_rows: int = 70,
+                         absence_artifact: bool = True) -> pd.DataFrame:
+    """Return an imbalanced synthetic frame (so SMOTE has something to balance).
+
+    ``absence_artifact`` copies the real file's quirk: attack rows write an
+    absent text field as "0.0", normal rows as "0".
+    """
     rng = np.random.default_rng(seed)
     parts = []
     for i, cls in enumerate(RAW_CLASSES):
@@ -49,6 +72,8 @@ def make_synthetic_frame(seed: int = 0, min_rows: int = 25, max_rows: int = 70) 
         data = {col: rng.normal(loc=i * 0.5, scale=1.0, size=n).round(4) for col in NUMERIC_COLUMNS}
         for col, choices in CATEGORICAL_COLUMNS.items():
             data[col] = rng.choice(choices, size=n)
+            if absence_artifact and cls != "Normal":
+                data[col] = np.where(data[col] == "0", "0.0", data[col])
         for col in TEXT_COLUMNS:
             data[col] = [f"{col}-{cls}-{k}" for k in range(n)]
         data["Attack_label"] = 0 if cls == "Normal" else 1

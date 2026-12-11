@@ -66,6 +66,22 @@ SMOTE_K_NEIGHBORS = 5
 TEST_SIZE = 0.20
 STRATIFY = True
 
+# Evaluation protocol for the main results.
+#   True  = paper protocol: SMOTE on the whole dataset, then the 80/20 split
+#           (about half of the test rows are then synthetic SMOTE rows).
+#   False = fair protocol: split first, SMOTE on the training part only, so the
+#           test set holds real rows only (novelty, see NOVELTY.md).
+SMOTE_BEFORE_SPLIT = True
+
+# Edge-IIoTset writes an empty protocol field as "0" in normal traffic and as
+# "0.0" in attack traffic, so a text column such as mqtt.protoname gives the
+# label away. True maps both spellings to "0" before encoding (novelty).
+# False keeps the paper's preprocessing.
+FIX_ABSENCE_ARTIFACT = False
+
+# Spellings of an absent field that are unified when FIX_ABSENCE_ARTIFACT is on.
+ABSENT_SPELLINGS = ["0.0", "0"]
+
 # --------------------------------------------------------------------------- #
 # Feature selection
 # --------------------------------------------------------------------------- #
@@ -162,6 +178,35 @@ BENCHMARK_TARGETS = {
     "precision": 0.9409,
     "recall": 0.9371,
 }
+
+# --------------------------------------------------------------------------- #
+# Detection website (novelty): compact model that runs inside the browser
+# --------------------------------------------------------------------------- #
+# Always trained with the fair protocol and the artifact fix, because it is
+# meant for traffic it has never seen. Smaller than the paper's hybrid so the
+# exported model file stays small enough for a web page.
+DETECTOR_PARAMS = {
+    "n_estimators": 120,
+    "num_leaves": 31,
+    "learning_rate": 0.1,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.9,
+    "min_child_samples": 20,
+    "objective": "multiclass",
+    "random_state": RANDOM_STATE,
+    "n_jobs": -1,
+    "verbosity": -1,
+}
+# Share of known traffic the "unknown attack" threshold accepts; the rest is
+# reported as "Unknown attack". Set on a validation split of the training rows.
+DETECTOR_KNOWN_ACCEPT_RATE = 0.95
+# Attack type left out of the second, "zero-day demo" model on the website, so
+# a user can see what the detector says about an attack it has never seen.
+# None turns the demo model off.
+DETECTOR_DEMO_HELD_OUT: str | None = "DDoS_UDP"
+# Real test rows per class exported as clickable examples on the website.
+DETECTOR_SAMPLES_PER_CLASS = 3
 
 # SHAP visualisation settings.
 SHAP_TOP_FEATURES = 20

@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from src import config, data_loader, federated, models, preprocessing
-from tests.synthetic_data import make_synthetic_frame
+from tests.synthetic_data import expected_classes, expected_n_features, make_synthetic_frame
 
 
 def test_loader_finds_gz_copy(synthetic_csv_gz):
@@ -22,12 +22,13 @@ def test_loader_missing_file_gives_clear_error(tmp_path):
 
 
 def test_preprocessing_matches_paper_rules():
+    # Expected values come from src/config.py (13 classes / 45 features with the paper's settings).
     pre = preprocessing.preprocess(make_synthetic_frame())
     for dropped in config.DROPPED_CLASSES + config.ZERO_DAY_SOURCE_CLASSES:
-        assert dropped not in pre.class_names
-    assert config.ZERO_DAY_LABEL in pre.class_names
-    assert len(pre.class_names) == 13
-    assert len(pre.feature_names) == 45
+        if dropped != config.ZERO_DAY_LABEL:
+            assert dropped not in pre.class_names
+    assert pre.class_names == expected_classes()
+    assert len(pre.feature_names) == expected_n_features()
     assert not set(config.DROP_COLUMNS) & set(pre.feature_names)
     # z-score scaling: every feature has mean ~0
     assert np.allclose(pre.X.mean(axis=0), 0, atol=1e-6)

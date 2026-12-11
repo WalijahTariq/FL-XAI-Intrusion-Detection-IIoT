@@ -7,7 +7,8 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "verify-detector": "node scripts/verify-detector.mjs"
   },
   "devDependencies": {
     "typescript": "^7.0.2",

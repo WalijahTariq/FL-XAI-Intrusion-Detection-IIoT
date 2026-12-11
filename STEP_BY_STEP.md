@@ -175,6 +175,47 @@ Every later change is the same three commands: `git add .` → `git commit -m ".
 
 ---
 
+## Part 8b — Show the novelty live (two switches in `src/config.py`)
+
+Two settings turn the paper's evaluation problems on and off:
+
+| Setting | Paper (default) | Honest version |
+|---|---|---|
+| `SMOTE_BEFORE_SPLIT` | `True` (SMOTE on all rows, then split) | `False` (split first, SMOTE on training rows only) |
+| `FIX_ABSENCE_ARTIFACT` | `False` (keeps the "0" / "0.0" leak) | `True` (both spellings made the same) |
+
+1. In `src/config.py` set both to the honest version, save, then:
+
+   ```
+   git add .
+   git commit -m "Honest evaluation: split before SMOTE, fix 0/0.0 artifact"
+   git push
+   ```
+
+2. When the run is green, the **Paper reproduction** view shows a lower accuracy, and
+   **Settings used for this run** says "fair" and "fixed". Set them back the same way.
+
+The **Zero-day study** view shows the full comparison over 3 seeds. It comes from
+`experiments/results/zero_day.json`; to re-run it yourself (1–2 hours):
+
+```
+python experiments/zero_day.py
+```
+
+## Part 8c — Use the "Detect attacks" page
+
+Open your page and click **Detect attacks**:
+
+- **Choose an example record** → the answer appears on the right (Normal, the attack
+  type, or Unknown attack), with the true label of the example.
+- Change any value in the boxes and press **Check this record**.
+- Click **Zero-day demo** at the top: this model never saw one attack type. Pick an
+  example of that attack to show what happens with a brand-new attack.
+- **Download example CSV**, then **Choose CSV file** and pick the downloaded file to
+  check many records at once.
+
+---
+
 ## Part 9 — Preview the page on your computer (optional)
 
 ```
@@ -184,12 +225,63 @@ npm install
 npm run dev
 ```
 
-Open the `http://localhost:...` address it prints (Ctrl+click). Press `Ctrl+C` in the
+`run_pipeline.py` writes both `frontend/public/results.json` and
+`frontend/public/detector.json` (the model used by **Detect attacks**). Open the
+`http://localhost:...` address it prints (Ctrl+click). Press `Ctrl+C` in the
 terminal to stop it, and `cd ..` to go back to the project folder.
 
 ---
 
+## Part 10 — Run everything with Docker (Lab 13)
+
+1. Open **Docker Desktop** and wait until it says *Engine running*.
+2. In the VS Code terminal, in the project folder:
+
+   ```
+   docker compose up --build -d
+   ```
+
+   The first time takes a few minutes (it downloads Python, Node and nginx).
+3. Check both containers are running:
+
+   ```
+   docker compose ps
+   ```
+
+   You should see `fl-xai-backend` (Up, healthy) and `fl-xai-frontend` (Up).
+4. Open http://localhost:8080 → **Detect attacks**. It says *"Records are sent to the
+   Flask backend"*. Pick an example, then open **Last API call** to show the JSON
+   request and response.
+5. Open http://localhost:5000/api/health in the browser: the API answers directly.
+6. Optional automatic check:
+
+   ```
+   python scripts/docker_smoke_test.py
+   ```
+
+7. Stop everything:
+
+   ```
+   docker compose down
+   ```
+
+On GitHub, the **Build Docker images** job does the same on every push.
+
+**Screenshots for the lab report:** `docker compose ps` output, the Detect page with
+the API call open, http://localhost:5000/api/health, the repository on GitHub, and
+the green Actions run including the Docker job.
+
+---
+
 ## If something fails
+
+- **`docker compose up` says it cannot connect / "docker daemon is not running":**
+  open Docker Desktop first and wait for *Engine running*.
+- **"port is already allocated":** something else uses port 8080 or 5000. Run
+  `docker compose down`, close the other program, try again.
+- **Detect page says the Flask backend is not reachable:** run `docker compose ps`;
+  if the backend is not healthy, run `docker compose logs backend`. It usually means
+  `frontend/public/detector.json` is missing: run `python scripts/run_pipeline.py`.
 
 - **A job has a red cross:** click it, then the red step, and read the last lines of
   the log. You can paste them to me.

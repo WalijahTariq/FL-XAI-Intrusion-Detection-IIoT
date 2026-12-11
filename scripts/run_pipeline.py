@@ -8,6 +8,11 @@ It trains every model with the settings in ``src/config.py``, evaluates them on
 the held-out test set, and writes ``frontend/public/results.json``. The
 frontend page reads that file, so whatever the code produced is exactly what
 the page shows -- together with the commit and settings that produced it.
+
+It also trains the small detector used by the "Detect attacks" page and writes
+it to ``frontend/public/detector.json`` (skip with --no-detector), and copies
+the summary of the zero-day experiments (``experiments/results/zero_day.json``,
+made by ``python experiments/zero_day.py``) into results.json.
 """
 from __future__ import annotations
 
@@ -32,10 +37,12 @@ import pandas as pd  # noqa: E402
 from scipy.stats import spearmanr  # noqa: E402
 from sklearn.metrics import classification_report  # noqa: E402
 
-from src import config, data_loader, evaluation, federated  # noqa: E402
+from src import config, data_loader, detector, evaluation, federated  # noqa: E402
 from src.pipeline import Pipeline  # noqa: E402
 
 DEFAULT_OUTPUT = ROOT / "frontend" / "public" / "results.json"
+DETECTOR_FILE_NAME = "detector.json"   # written next to results.json
+ZERO_DAY_RESULTS = ROOT / "experiments" / "results" / "zero_day.json"
 PACKAGES = ["numpy", "pandas", "scikit-learn", "imbalanced-learn", "xgboost",
             "lightgbm", "catboost", "shap", "optuna"]
 
@@ -105,6 +112,8 @@ def build_settings() -> dict:
     return {
         "random_state": config.RANDOM_STATE,
         "test_size": config.TEST_SIZE,
+        "smote_before_split": config.SMOTE_BEFORE_SPLIT,
+        "fix_absence_artifact": config.FIX_ABSENCE_ARTIFACT,
         "stratify": config.STRATIFY,
         "smote_k_neighbors": config.SMOTE_K_NEIGHBORS,
         "dropped_classes": config.DROPPED_CLASSES,
@@ -127,7 +136,27 @@ def _metric_rows(df: pd.DataFrame) -> list[dict]:
     return rows
 
 
-def build_results(result, dataset_path: Path, duration_s: float, stages: dict) -> dict:
+def load_zero_day_summary(path: Path | None = None) -> dict | None:
+    """Summary of the zero-day experiments, if they have been run.
+
+    They take over an hour, so CI does not re-run them on every push; the page
+    shows the committed results and says when and with which seeds they ran.
+    """
+    path = path or ZERO_DAY_RESULTS
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    summary = data.get("summary")
+    if not summary:
+        return None
+    modified = datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc)
+    return {**summary, "file": str(path.relative_to(ROOT)).replace("\\", "/"),
+            "file_modified": modified.isoformat(timespec="seconds")}
+
+
+def build_results(result, dataset_path: Path, duration_s: float, stages: dict,
+                  detector_summary: dict | None = None,
+                  zero_day: dict | None = None) -> dict:
     """Assemble everything the frontend needs from a finished PipelineResult."""
     class_names = list(result.class_names)
     report = result.preprocessed.report
@@ -137,7 +166,9 @@ def build_results(result, dataset_path: Path, duration_s: float, stages: dict) -
                              low_memory=False)[config.ATTACK_TYPE_COLUMN]
     raw_columns = len(pd.read_csv(dataset_path, nrows=0).columns)
 
-    y_all = np.concatenate([result.y_train, result.y_test])
+    # Class counts of the rows SMOTE was applied to.
+    y_all = (np.concatenate([result.y_train, result.y_test]) if config.SMOTE_BEFORE_SPLIT
+             else result.y_train)
     values, counts = np.unique(y_all, return_counts=True)
     after_smote = {class_names[int(v)]: int(c) for v, c in zip(values, counts)}
 
@@ -207,6 +238,8 @@ def build_results(result, dataset_path: Path, duration_s: float, stages: dict) -
             "rows_after_cleaning": report["n_rows_after_cleaning"],
             "class_counts_after_cleaning": report["classes_after_cleaning"],
             "class_counts_after_smote": after_smote,
+            "smote_applied_to": ("all rows (before the split)" if config.SMOTE_BEFORE_SPLIT
+                                 else "training rows only (after the split)"),
             "n_features": len(result.feature_names),
             "feature_names": list(result.feature_names),
             "train_rows": int(len(result.y_train)),
@@ -226,6 +259,8 @@ def build_results(result, dataset_path: Path, duration_s: float, stages: dict) -
         "feature_importance_rf": rf_importance,
         "shap_top_features": shap_section,
         "federated": fed_section,
+        "detector": detector_summary,
+        "zero_day": zero_day,
     })
 
 
@@ -241,6 +276,12 @@ def write_step_summary(results: dict) -> None:
         lines.append(f"| {r['model']} | {r['accuracy']:.4f} | {r['balanced_accuracy']:.4f} | "
                      f"{r['precision']:.4f} | {r['recall']:.4f} | {r['f1']:.4f} |")
     lines += ["", f"Paper target accuracy: {results['paper']['benchmark_targets']['accuracy']}"]
+    det = results.get("detector")
+    if det:
+        ev = det["models"]["main"]["evaluation"]
+        lines += ["", "## Website detector (fair protocol, artifact fixed)", "",
+                  f"Accuracy {ev['accuracy']:.4f}, macro-F1 {ev['macro_f1']:.4f}, "
+                  f"known traffic sent to 'Unknown' {ev['known_sent_to_unknown']:.2%}"]
     with open(path, "a", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
 
@@ -257,6 +298,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-calibration", action="store_true", help="Skip isotonic calibration")
     parser.add_argument("--no-shap", action="store_true", help="Skip SHAP explainability")
     parser.add_argument("--no-federated", action="store_true", help="Skip the federated simulation")
+    parser.add_argument("--no-detector", action="store_true",
+                        help="Skip training the website detector (detector.json)")
     parser.add_argument("--save-models", action="store_true", help="Also save trained models to outputs/models")
     parser.add_argument("--min-accuracy", type=float, default=None,
                         help="Quality gate: exit with an error if the final model's accuracy is below this")
@@ -266,16 +309,28 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Dataset: {dataset_path}")
 
     stages = {"calibration": not args.no_calibration, "shap": not args.no_shap,
-              "federated": not args.no_federated}
+              "federated": not args.no_federated, "detector": not args.no_detector}
     start = time.perf_counter()
     result = Pipeline(dataset_path=dataset_path).run(
         calibrated=stages["calibration"], shap=stages["shap"],
         federated=stages["federated"], save_models=args.save_models,
     )
+
+    detector_summary = None
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    if stages["detector"]:
+        print("Training the website detector ...")
+        export = detector.build_detector(data_loader.load_raw_dataset(dataset_path),
+                                         demo_held_out=config.DETECTOR_DEMO_HELD_OUT)
+        det_path = args.output.with_name(DETECTOR_FILE_NAME)
+        det_path.write_text(json.dumps(_clean(export), separators=(",", ":")), encoding="utf-8")
+        detector_summary = _clean(detector.summary(export))
+        print(f"Detector written to {det_path} ({det_path.stat().st_size / 1e6:.1f} MB)")
     duration = time.perf_counter() - start
 
-    results = build_results(result, dataset_path, duration, stages)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
+    results = build_results(result, dataset_path, duration, stages,
+                            detector_summary=detector_summary,
+                            zero_day=load_zero_day_summary())
     args.output.write_text(json.dumps(results, indent=2), encoding="utf-8")
     config.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     (config.OUTPUT_DIR / "results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")

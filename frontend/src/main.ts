@@ -1,5 +1,8 @@
 import "./style.css";
 import type { FeatureImportance, MetricName, MetricRow, Results } from "./types";
+import { esc, int, num, pct, section, signedPts, table } from "./ui";
+import { renderZeroDay, wireZeroDay } from "./zeroday";
+import { showDetect } from "./detect";
 
 // Hyperparameters published in the paper (Table I). Used only to flag values
 // that the current code has changed, so edits show up clearly on the page.
@@ -21,47 +24,6 @@ const METRICS: { key: MetricName; label: string }[] = [
   { key: "recall", label: "Recall" },
   { key: "f1", label: "F1" },
 ];
-
-// ---------------------------------------------------------------- helpers --
-function esc(value: unknown): string {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-const pct = (v: number | null | undefined, digits = 2): string =>
-  v == null ? "—" : `${(v * 100).toFixed(digits)}%`;
-const num = (v: number | null | undefined, digits = 4): string =>
-  v == null ? "—" : v.toFixed(digits);
-const int = (v: number | null | undefined): string =>
-  v == null ? "—" : Math.round(v).toLocaleString("en-US");
-
-function signedPts(diff: number): string {
-  const pts = diff * 100;
-  return `${pts >= 0 ? "+" : "−"}${Math.abs(pts).toFixed(2)} pts`;
-}
-
-function section(id: string, title: string, intro: string, body: string): string {
-  return `<section class="card" id="${id}">
-    <h2>${esc(title)}</h2>
-    ${intro ? `<p class="intro">${intro}</p>` : ""}
-    ${body}
-  </section>`;
-}
-
-function table(head: string[], rows: string[][], opts: { numericFrom?: number; rowClass?: (i: number) => string } = {}): string {
-  const from = opts.numericFrom ?? 1;
-  const th = head.map((h, i) => `<th class="${i >= from ? "num" : ""}">${esc(h)}</th>`).join("");
-  const tr = rows
-    .map((r, ri) => `<tr class="${opts.rowClass?.(ri) ?? ""}">${r
-      .map((c, i) => `<td class="${i >= from ? "num" : ""}">${c}</td>`)
-      .join("")}</tr>`)
-    .join("");
-  return `<div class="table-wrap"><table><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div>`;
-}
 
 // ---------------------------------------------------------------- sections --
 function renderBuild(r: Results): void {
@@ -251,9 +213,9 @@ function renderDataset(r: Results): string {
     esc(n), int(d.raw_class_counts[n]), int(d.class_counts_after_cleaning[n]), int(d.class_counts_after_smote[n]),
   ]);
   return `<p class="intro">${int(d.raw_rows)} rows × ${d.raw_columns} columns in <code>${esc(d.file)}</code>.
-      After cleaning: ${int(d.rows_after_cleaning)} rows. After SMOTE: ${int(d.train_rows + d.test_rows)} rows,
-      split ${int(d.train_rows)} train / ${int(d.test_rows)} test.</p>` +
-    table(["Class", "Raw", "After cleaning", "After SMOTE"], rows) +
+      After cleaning: ${int(d.rows_after_cleaning)} rows. SMOTE applied to ${esc(d.smote_applied_to ?? "all rows (before the split)")}:
+      ${int(d.train_rows)} train / ${int(d.test_rows)} test rows.</p>` +
+    table(["Class", "Raw", "After cleaning", r.settings.smote_before_split === false ? "Training rows after SMOTE" : "After SMOTE"], rows) +
     `<p class="hint">“—” means the class was removed or renamed during cleaning (${esc(r.settings.dropped_classes.join(", "))} dropped;
       ${esc(r.settings.zero_day_source_classes.join(", "))} → ${esc(r.settings.zero_day_label)}).</p>`;
 }
@@ -281,8 +243,14 @@ function renderSettings(r: Results): string {
   );
   const general = [
     ["Random seed", String(s.random_state)],
-    ["Test split", `${s.test_size * 100}% (stratified: ${s.stratify ? "yes" : "no"})`],
+    ["Test split", `${Number((s.test_size * 100).toFixed(2))}% (stratified: ${s.stratify ? "yes" : "no"})`],
     ["SMOTE k-neighbours", String(s.smote_k_neighbors)],
+    ["Evaluation protocol", s.smote_before_split === false
+      ? "fair: split first, SMOTE on training rows only (SMOTE_BEFORE_SPLIT = False)"
+      : "paper: SMOTE on all rows, then split (SMOTE_BEFORE_SPLIT = True)"],
+    ["“0” / “0.0” artifact", s.fix_absence_artifact
+      ? "fixed (FIX_ABSENCE_ARTIFACT = True)"
+      : "left as in the paper (FIX_ABSENCE_ARTIFACT = False)"],
     ["Calibration", `${s.calibration_method}, ${s.calibration_cv}-fold ${r.stages.calibration ? "" : "(skipped)"}`],
     ["Federated clients", `${s.fl_clients} (α = ${s.fl_non_iid_alpha}) ${r.stages.federated ? "" : "(skipped)"}`],
     ["SHAP", r.stages.shap ? "on" : "skipped"],
@@ -318,11 +286,36 @@ function wireShapToggle(r: Results): void {
   });
 }
 
+// ---------------------------------------------------------------- views --
+const VIEWS = [
+  { id: "results", label: "Paper reproduction" },
+  { id: "zero-day", label: "Zero-day study (novelty)" },
+  { id: "detect", label: "Detect attacks" },
+] as const;
+type ViewId = (typeof VIEWS)[number]["id"];
+
+function currentView(): ViewId {
+  const h = location.hash.replace("#", "");
+  return (VIEWS.find((v) => v.id === h)?.id ?? "results") as ViewId;
+}
+
+function showView(): void {
+  const view = currentView();
+  for (const v of VIEWS) {
+    document.getElementById(`view-${v.id}`)!.hidden = v.id !== view;
+    document.querySelector(`a[data-view="${v.id}"]`)?.setAttribute("aria-current", v.id === view ? "page" : "false");
+  }
+  if (view === "detect") void showDetect(document.getElementById("view-detect")!);
+}
+
+function renderNav(): void {
+  document.getElementById("nav")!.innerHTML = VIEWS
+    .map((v) => `<a href="#${v.id}" data-view="${v.id}">${esc(v.label)}</a>`).join("");
+}
+
 // ---------------------------------------------------------------- main --
-function render(r: Results): void {
-  renderBuild(r);
-  const app = document.getElementById("app")!;
-  app.innerHTML = [
+function renderResults(r: Results): string {
+  return [
     renderHeadline(r),
     section("models", "Model comparison", "Accuracy and weighted F1 on the held-out test set. The dashed line is the paper’s reported accuracy for the hybrid model.",
       renderModelChart(r) + renderMetricsTable(r)),
@@ -336,11 +329,26 @@ function render(r: Results): void {
     section("dataset", "Dataset", "", renderDataset(r)),
     section("settings", "Settings used for this run", "Read from <code>src/config.py</code> at the commit shown above. Change a value, push, and this section updates.", renderSettings(r)),
   ].join("");
+}
+
+function render(r: Results): void {
+  renderBuild(r);
+  const app = document.getElementById("app")!;
+  app.innerHTML = `<div id="view-results">${renderResults(r)}</div>
+    <div id="view-zero-day" hidden>${renderZeroDay(r)}</div>
+    <div id="view-detect" hidden></div>`;
   renderFooter(r);
   wireShapToggle(r);
+  wireZeroDay(r);
+  showView();
 }
 
 async function main(): Promise<void> {
+  renderNav();
+  window.addEventListener("hashchange", () => {
+    showView();
+    window.scrollTo({ top: 0 });
+  });
   const status = document.getElementById("status");
   try {
     const response = await fetch(`./results.json?t=${Date.now()}`, { cache: "no-store" });
