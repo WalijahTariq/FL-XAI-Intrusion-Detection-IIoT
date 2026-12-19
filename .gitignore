@@ -7,19 +7,38 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 
-# Data: the plain CSV is too big for GitHub; commit the .csv.gz copy instead
+# Local settings (copy .env.example to .env); never commit secrets
+.env
+*.pem
+
+# Dataset: the plain CSV is too big for GitHub; the .csv.gz copy is committed
 # (made by: python scripts/compress_dataset.py)
-data/*.csv
-data/*.rar
+dataset/*.csv
+dataset/*.rar
 
-# Generated artifacts
+# Generated pipeline outputs (CSV tables, saved models)
 outputs/
+# artifacts/results.json and artifacts/detector.json ARE committed: the stack
+# (and AWS EC2) can run without retraining.
 
-# Frontend
-frontend/node_modules/
-frontend/dist/
-frontend/public/results.json
-frontend/public/detector.json
+# Node projects
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+frontend/*.tsbuildinfo
+results-site/dist/
+results-site/public/results.json
+results-site/public/detector.json
+tests/e2e/e2e-screenshots/
+
+# PHP
+backend-php/vendor/
+backend-php/data/
+backend-php/composer.lock
+*.sqlite
+.phpunit.cache/
+.phpunit.result.cache
 
 # OS / editor
 .DS_Store

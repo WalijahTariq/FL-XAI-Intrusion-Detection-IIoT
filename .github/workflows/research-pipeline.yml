@@ -1,0 +1,158 @@
+# Research pipeline: Python tests -> train all models on the real dataset ->
+# publish the research results site (reproduction + zero-day study) on GitHub Pages.
+#
+# Runs only when research code or data change. The application stack has its
+# own pipelines: backend-ci.yml (PHP), frontend-ci.yml (Next.js) and
+# integration-e2e.yml (Docker Compose end-to-end gate).
+name: Research pipeline (train + results site)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "experiments/**"
+      - "dataset/**"
+      - "tests/**"
+      - "ml-service/**"
+      - "results-site/**"
+      - "requirements*.txt"
+      - "pytest.ini"
+      - ".github/workflows/research-pipeline.yml"
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "experiments/**"
+      - "dataset/**"
+      - "tests/**"
+      - "ml-service/**"
+      - "results-site/**"
+      - "requirements*.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: "3.12"
+  NODE_VERSION: "22"
+  MPLBACKEND: Agg
+
+jobs:
+  test:
+    name: Python tests + results site build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+      - name: Run Python tests (pipeline, novelty, ML service)
+        run: python -m pytest
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: results-site/package-lock.json
+      - name: Build the results site
+        working-directory: results-site
+        run: |
+          npm ci
+          npm run build
+
+  train:
+    name: Train models on the real dataset
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Check the dataset is in the repository
+        run: |
+          ls -la dataset/
+          test -f dataset/ML-EdgeIIoT-dataset.csv.gz || test -f dataset/ML-EdgeIIoT-dataset.csv || {
+            echo "::error::Dataset missing. Commit dataset/ML-EdgeIIoT-dataset.csv.gz (python scripts/compress_dataset.py)."
+            exit 1
+          }
+      - name: Run the full pipeline (fails if final accuracy < 0.90)
+        run: python scripts/run_pipeline.py --min-accuracy 0.90
+      - name: Upload model artifacts (results.json, detector.json)
+        uses: actions/upload-artifact@v7
+        with:
+          name: model-artifacts
+          path: |
+            artifacts/results.json
+            artifacts/detector.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload pipeline outputs (CSV tables)
+        uses: actions/upload-artifact@v7
+        with:
+          name: pipeline-outputs
+          path: outputs/
+          if-no-files-found: error
+          retention-days: 30
+
+  deploy-pages:
+    name: Publish results site to GitHub Pages
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download the freshly trained model artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: model-artifacts
+          path: artifacts
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: results-site/package-lock.json
+      - name: Install, check and build the results site
+        working-directory: results-site
+        run: |
+          npm ci
+          npm run verify-detector
+          npm run build
+          test -f dist/results.json && test -f dist/detector.json
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: results-site/dist
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

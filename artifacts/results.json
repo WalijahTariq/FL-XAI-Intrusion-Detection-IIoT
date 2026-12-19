@@ -1,0 +1,2615 @@
+{
+  "schema_version": 1,
+  "build": {
+    "generated_at": "2026-11-29T17:00:07+00:00",
+    "duration_seconds": 1141.7,
+    "source": "local",
+    "commit_sha": null,
+    "commit_message": null,
+    "commit_author": null,
+    "commit_time": null,
+    "branch": null,
+    "repository": null,
+    "commit_url": null,
+    "run_url": null,
+    "python": "3.13.18",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.1",
+      "imbalanced-learn": "0.14.2",
+      "xgboost": "3.4.1",
+      "lightgbm": "4.7.0",
+      "catboost": "1.2.10",
+      "shap": "0.54.1",
+      "optuna": "5.1.0"
+    }
+  },
+  "settings": {
+    "random_state": 42,
+    "test_size": 0.2,
+    "smote_before_split": true,
+    "fix_absence_artifact": false,
+    "stratify": true,
+    "smote_k_neighbors": 5,
+    "dropped_classes": [
+      "MITM",
+      "Fingerprinting"
+    ],
+    "zero_day_source_classes": [
+      "Ransomware"
+    ],
+    "zero_day_label": "Zero_Day",
+    "dropped_columns": [
+      "frame.time",
+      "ip.src_host",
+      "ip.dst_host",
+      "arp.dst.proto_ipv4",
+      "arp.src.proto_ipv4",
+      "http.file_data",
+      "http.request.uri.query",
+      "http.request.full_uri",
+      "http.referer",
+      "tcp.options",
+      "tcp.payload",
+      "tcp.srcport",
+      "dns.qry.name",
+      "mqtt.msg",
+      "mqtt.topic",
+      "mqtt.msg_decoded_as"
+    ],
+    "xgboost_params": {
+      "n_estimators": 215,
+      "max_depth": 15,
+      "learning_rate": 0.101,
+      "subsample": 0.884,
+      "colsample_bytree": 0.809,
+      "gamma": 0.187,
+      "min_child_weight": 3,
+      "tree_method": "hist",
+      "objective": "multi:softprob",
+      "eval_metric": "mlogloss",
+      "random_state": 42,
+      "n_jobs": -1,
+      "verbosity": 0
+    },
+    "lightgbm_params": {
+      "n_estimators": 291,
+      "max_depth": -1,
+      "learning_rate": 0.077,
+      "subsample": 0.622,
+      "colsample_bytree": 0.898,
+      "num_leaves": 74,
+      "min_child_samples": 24,
+      "reg_alpha": 0.027,
+      "reg_lambda": 0.013,
+      "objective": "multiclass",
+      "random_state": 42,
+      "n_jobs": -1,
+      "verbosity": -1
+    },
+    "calibration_method": "isotonic",
+    "calibration_cv": 5,
+    "fl_clients": 4,
+    "fl_non_iid_alpha": 0.5
+  },
+  "stages": {
+    "calibration": true,
+    "shap": true,
+    "federated": true,
+    "detector": true
+  },
+  "paper": {
+    "title": "A Federated and Explainable Machine Learning Framework for Robust Intrusion Detection and Network Security Enhancement in Industrial Internet of Things (IIoT) Environments",
+    "venue": "ICECTE 2026",
+    "benchmark_targets": {
+      "accuracy": 0.9371,
+      "balanced_accuracy": 0.9372,
+      "f1": 0.9374,
+      "precision": 0.9409,
+      "recall": 0.9371
+    }
+  },
+  "dataset": {
+    "file": "ML-EdgeIIoT-dataset.csv.gz",
+    "raw_rows": 157800,
+    "raw_columns": 63,
+    "raw_class_counts": {
+      "Normal": 24301,
+      "DDoS_UDP": 14498,
+      "DDoS_ICMP": 14090,
+      "Ransomware": 10925,
+      "DDoS_HTTP": 10561,
+      "SQL_injection": 10311,
+      "Uploading": 10269,
+      "DDoS_TCP": 10247,
+      "Backdoor": 10195,
+      "Vulnerability_scanner": 10076,
+      "Port_Scanning": 10071,
+      "XSS": 10052,
+      "Password": 9989,
+      "MITM": 1214,
+      "Fingerprinting": 1001
+    },
+    "rows_after_cleaning": 155585,
+    "class_counts_after_cleaning": {
+      "Normal": 24301,
+      "DDoS_UDP": 14498,
+      "DDoS_ICMP": 14090,
+      "Zero_Day": 10925,
+      "DDoS_HTTP": 10561,
+      "SQL_injection": 10311,
+      "Uploading": 10269,
+      "DDoS_TCP": 10247,
+      "Backdoor": 10195,
+      "Vulnerability_scanner": 10076,
+      "Port_Scanning": 10071,
+      "XSS": 10052,
+      "Password": 9989
+    },
+    "class_counts_after_smote": {
+      "Backdoor": 24301,
+      "DDoS_HTTP": 24301,
+      "DDoS_ICMP": 24301,
+      "DDoS_TCP": 24301,
+      "DDoS_UDP": 24301,
+      "Normal": 24301,
+      "Password": 24301,
+      "Port_Scanning": 24301,
+      "SQL_injection": 24301,
+      "Uploading": 24301,
+      "Vulnerability_scanner": 24301,
+      "XSS": 24301,
+      "Zero_Day": 24301
+    },
+    "smote_applied_to": "all rows (before the split)",
+    "n_features": 45,
+    "feature_names": [
+      "arp.opcode",
+      "arp.hw.size",
+      "icmp.checksum",
+      "icmp.seq_le",
+      "icmp.transmit_timestamp",
+      "icmp.unused",
+      "http.content_length",
+      "http.request.method",
+      "http.request.version",
+      "http.response",
+      "http.tls_port",
+      "tcp.ack",
+      "tcp.ack_raw",
+      "tcp.checksum",
+      "tcp.connection.fin",
+      "tcp.connection.rst",
+      "tcp.connection.syn",
+      "tcp.connection.synack",
+      "tcp.dstport",
+      "tcp.flags",
+      "tcp.flags.ack",
+      "tcp.len",
+      "tcp.seq",
+      "udp.port",
+      "udp.stream",
+      "udp.time_delta",
+      "dns.qry.name.len",
+      "dns.qry.qu",
+      "dns.qry.type",
+      "dns.retransmission",
+      "dns.retransmit_request",
+      "dns.retransmit_request_in",
+      "mqtt.conack.flags",
+      "mqtt.conflag.cleansess",
+      "mqtt.conflags",
+      "mqtt.hdrflags",
+      "mqtt.len",
+      "mqtt.msgtype",
+      "mqtt.proto_len",
+      "mqtt.protoname",
+      "mqtt.topic_len",
+      "mqtt.ver",
+      "mbtcp.len",
+      "mbtcp.trans_id",
+      "mbtcp.unit_id"
+    ],
+    "train_rows": 252730,
+    "test_rows": 63183,
+    "classes": [
+      "Backdoor",
+      "DDoS_HTTP",
+      "DDoS_ICMP",
+      "DDoS_TCP",
+      "DDoS_UDP",
+      "Normal",
+      "Password",
+      "Port_Scanning",
+      "SQL_injection",
+      "Uploading",
+      "Vulnerability_scanner",
+      "XSS",
+      "Zero_Day"
+    ]
+  },
+  "metrics": [
+    {
+      "model": "Random Forest",
+      "accuracy": 0.9299495117357517,
+      "balanced_accuracy": 0.9299497411385685,
+      "precision": 0.9315918834094994,
+      "recall": 0.9299495117357517,
+      "f1": 0.930203452828853
+    },
+    {
+      "model": "CatBoost",
+      "accuracy": 0.9341120238038713,
+      "balanced_accuracy": 0.9341124248082122,
+      "precision": 0.9380310524636294,
+      "recall": 0.9341120238038713,
+      "f1": 0.9349075770425873
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 0.9449693746735672,
+      "balanced_accuracy": 0.9449695520920007,
+      "precision": 0.9487524962068224,
+      "recall": 0.9449693746735672,
+      "f1": 0.9457019735821651
+    },
+    {
+      "model": "LGBM",
+      "accuracy": 0.9456182833990155,
+      "balanced_accuracy": 0.9456184981419844,
+      "precision": 0.9494390052499165,
+      "recall": 0.9456182833990155,
+      "f1": 0.9463654984682538
+    },
+    {
+      "model": "Hybrid XGB-LGBM",
+      "accuracy": 0.9463779814190526,
+      "balanced_accuracy": 0.946378189906042,
+      "precision": 0.9503378114298459,
+      "recall": 0.9463779814190526,
+      "f1": 0.947150650739048
+    },
+    {
+      "model": "Hybrid XGB-LGBM (calibrated)",
+      "accuracy": 0.946140575787791,
+      "balanced_accuracy": 0.9461407632337253,
+      "precision": 0.9502358220976618,
+      "recall": 0.946140575787791,
+      "f1": 0.9469469339124802
+    }
+  ],
+  "final_model": "Hybrid XGB-LGBM (calibrated)",
+  "paper_comparison": [
+    {
+      "metric": "accuracy",
+      "paper": 0.9371,
+      "reproduction": 0.946140575787791,
+      "difference": 0.009040575787790939
+    },
+    {
+      "metric": "balanced_accuracy",
+      "paper": 0.9372,
+      "reproduction": 0.9461407632337253,
+      "difference": 0.00894076323372528
+    },
+    {
+      "metric": "precision",
+      "paper": 0.9409,
+      "reproduction": 0.9502358220976618,
+      "difference": 0.009335822097661817
+    },
+    {
+      "metric": "recall",
+      "paper": 0.9371,
+      "reproduction": 0.946140575787791,
+      "difference": 0.009040575787790939
+    },
+    {
+      "metric": "f1",
+      "paper": 0.9374,
+      "reproduction": 0.9469469339124802,
+      "difference": 0.009546933912480182
+    }
+  ],
+  "efficiency": [
+    {
+      "model": "Random Forest",
+      "inference_time_per_sample_ms": 0.014477676321155588,
+      "memory_footprint_kb": 31398.427734375,
+      "total_inference_time_s": 0.9147430229995734,
+      "training_time_s": 27.066433331000553
+    },
+    {
+      "model": "CatBoost",
+      "inference_time_per_sample_ms": 0.002199045233684108,
+      "memory_footprint_kb": 494.13671875,
+      "total_inference_time_s": 0.138942274999863,
+      "training_time_s": 201.62932621100026
+    },
+    {
+      "model": "XGBoost",
+      "inference_time_per_sample_ms": 0.03434326006995182,
+      "memory_footprint_kb": 3708.4306640625,
+      "total_inference_time_s": 2.169910200999766,
+      "training_time_s": 50.61429096200027
+    },
+    {
+      "model": "LGBM",
+      "inference_time_per_sample_ms": 0.16998036281911172,
+      "memory_footprint_kb": 7530.2783203125,
+      "total_inference_time_s": 10.739869263999935,
+      "training_time_s": 43.85134697800004
+    },
+    {
+      "model": "Hybrid XGB-LGBM",
+      "inference_time_per_sample_ms": 0.19081809815931466,
+      "memory_footprint_kb": 16113.40625,
+      "total_inference_time_s": 12.056459895999978,
+      "training_time_s": 94.4656379400003
+    }
+  ],
+  "confusion_matrix": {
+    "model": "Hybrid XGB-LGBM (calibrated)",
+    "labels": [
+      "Backdoor",
+      "DDoS_HTTP",
+      "DDoS_ICMP",
+      "DDoS_TCP",
+      "DDoS_UDP",
+      "Normal",
+      "Password",
+      "Port_Scanning",
+      "SQL_injection",
+      "Uploading",
+      "Vulnerability_scanner",
+      "XSS",
+      "Zero_Day"
+    ],
+    "matrix": [
+      [
+        4615,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        60,
+        0,
+        0,
+        0,
+        0,
+        185
+      ],
+      [
+        0,
+        4620,
+        0,
+        0,
+        0,
+        0,
+        71,
+        0,
+        114,
+        15,
+        11,
+        29,
+        0
+      ],
+      [
+        0,
+        0,
+        4860,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        4861,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        4860,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        4860,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        426,
+        0,
+        0,
+        0,
+        0,
+        4153,
+        0,
+        170,
+        46,
+        8,
+        58,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4678,
+        0,
+        0,
+        0,
+        0,
+        182
+      ],
+      [
+        0,
+        440,
+        0,
+        0,
+        0,
+        0,
+        124,
+        0,
+        4208,
+        52,
+        5,
+        31,
+        0
+      ],
+      [
+        0,
+        245,
+        0,
+        0,
+        0,
+        0,
+        55,
+        0,
+        42,
+        4412,
+        1,
+        105,
+        0
+      ],
+      [
+        0,
+        56,
+        0,
+        0,
+        0,
+        0,
+        31,
+        0,
+        30,
+        9,
+        4726,
+        9,
+        0
+      ],
+      [
+        0,
+        365,
+        0,
+        0,
+        0,
+        0,
+        60,
+        0,
+        59,
+        31,
+        2,
+        4343,
+        0
+      ],
+      [
+        46,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        230,
+        0,
+        0,
+        0,
+        0,
+        4584
+      ]
+    ]
+  },
+  "per_class": [
+    {
+      "class": "Backdoor",
+      "precision": 0.9901308732031753,
+      "recall": 0.9495884773662552,
+      "f1": 0.9694359836151665,
+      "support": 4860.0
+    },
+    {
+      "class": "DDoS_HTTP",
+      "precision": 0.7509752925877763,
+      "recall": 0.9506172839506173,
+      "f1": 0.8390846349436978,
+      "support": 4860.0
+    },
+    {
+      "class": "DDoS_ICMP",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4860.0
+    },
+    {
+      "class": "DDoS_TCP",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4861.0
+    },
+    {
+      "class": "DDoS_UDP",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4860.0
+    },
+    {
+      "class": "Normal",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 4860.0
+    },
+    {
+      "class": "Password",
+      "precision": 0.9241210502892746,
+      "recall": 0.8543509565932935,
+      "f1": 0.8878674505611972,
+      "support": 4861.0
+    },
+    {
+      "class": "Port_Scanning",
+      "precision": 0.9416264090177133,
+      "recall": 0.9625514403292181,
+      "f1": 0.951973951973952,
+      "support": 4860.0
+    },
+    {
+      "class": "SQL_injection",
+      "precision": 0.9102314514384598,
+      "recall": 0.8658436213991769,
+      "f1": 0.8874828640725508,
+      "support": 4860.0
+    },
+    {
+      "class": "Uploading",
+      "precision": 0.9664841182913472,
+      "recall": 0.9078189300411522,
+      "f1": 0.9362334217506632,
+      "support": 4860.0
+    },
+    {
+      "class": "Vulnerability_scanner",
+      "precision": 0.9943193772354303,
+      "recall": 0.9722279366385518,
+      "f1": 0.9831495735385896,
+      "support": 4861.0
+    },
+    {
+      "class": "XSS",
+      "precision": 0.9492896174863388,
+      "recall": 0.8936213991769547,
+      "f1": 0.9206147323794382,
+      "support": 4860.0
+    },
+    {
+      "class": "Zero_Day",
+      "precision": 0.9258735608967885,
+      "recall": 0.9432098765432099,
+      "f1": 0.9344613189277342,
+      "support": 4860.0
+    }
+  ],
+  "feature_importance_rf": [
+    {
+      "feature": "tcp.dstport",
+      "importance": 0.14109672013853017
+    },
+    {
+      "feature": "tcp.len",
+      "importance": 0.10598245403024617
+    },
+    {
+      "feature": "tcp.ack",
+      "importance": 0.09805920892565057
+    },
+    {
+      "feature": "tcp.seq",
+      "importance": 0.0849167252820581
+    },
+    {
+      "feature": "tcp.checksum",
+      "importance": 0.07293387971343862
+    },
+    {
+      "feature": "tcp.ack_raw",
+      "importance": 0.061141850254286444
+    },
+    {
+      "feature": "mqtt.protoname",
+      "importance": 0.05985235987615639
+    },
+    {
+      "feature": "udp.stream",
+      "importance": 0.05373832133646421
+    },
+    {
+      "feature": "http.request.version",
+      "importance": 0.05360758824889937
+    },
+    {
+      "feature": "tcp.flags",
+      "importance": 0.050189553452101736
+    },
+    {
+      "feature": "http.request.method",
+      "importance": 0.04846267366277653
+    },
+    {
+      "feature": "icmp.checksum",
+      "importance": 0.04106577579232545
+    },
+    {
+      "feature": "http.content_length",
+      "importance": 0.02919199656288704
+    },
+    {
+      "feature": "icmp.seq_le",
+      "importance": 0.028698234223887276
+    },
+    {
+      "feature": "tcp.connection.rst",
+      "importance": 0.023731498434300016
+    },
+    {
+      "feature": "tcp.connection.syn",
+      "importance": 0.009506277937434582
+    },
+    {
+      "feature": "tcp.flags.ack",
+      "importance": 0.009454278024960771
+    },
+    {
+      "feature": "http.response",
+      "importance": 0.008292439012009739
+    },
+    {
+      "feature": "arp.hw.size",
+      "importance": 0.0037630628991418306
+    },
+    {
+      "feature": "arp.opcode",
+      "importance": 0.0036419792716252475
+    }
+  ],
+  "shap_top_features": {
+    "XGBoost": [
+      {
+        "feature": "http.request.method",
+        "mean_abs_shap": 1.2153816223144531
+      },
+      {
+        "feature": "http.request.version",
+        "mean_abs_shap": 0.8522023558616638
+      },
+      {
+        "feature": "tcp.ack",
+        "mean_abs_shap": 0.6766766309738159
+      },
+      {
+        "feature": "tcp.dstport",
+        "mean_abs_shap": 0.6726998090744019
+      },
+      {
+        "feature": "udp.stream",
+        "mean_abs_shap": 0.4028957188129425
+      },
+      {
+        "feature": "tcp.flags",
+        "mean_abs_shap": 0.3274114727973938
+      },
+      {
+        "feature": "tcp.seq",
+        "mean_abs_shap": 0.3253887891769409
+      },
+      {
+        "feature": "mqtt.protoname",
+        "mean_abs_shap": 0.32153481245040894
+      },
+      {
+        "feature": "tcp.len",
+        "mean_abs_shap": 0.2836405038833618
+      },
+      {
+        "feature": "icmp.checksum",
+        "mean_abs_shap": 0.2527438998222351
+      },
+      {
+        "feature": "tcp.ack_raw",
+        "mean_abs_shap": 0.20384341478347778
+      },
+      {
+        "feature": "icmp.seq_le",
+        "mean_abs_shap": 0.15196028351783752
+      },
+      {
+        "feature": "tcp.checksum",
+        "mean_abs_shap": 0.10437074303627014
+      },
+      {
+        "feature": "tcp.connection.rst",
+        "mean_abs_shap": 0.10264155268669128
+      },
+      {
+        "feature": "http.content_length",
+        "mean_abs_shap": 0.07331109791994095
+      },
+      {
+        "feature": "tcp.connection.syn",
+        "mean_abs_shap": 0.07270169258117676
+      },
+      {
+        "feature": "tcp.connection.synack",
+        "mean_abs_shap": 0.013753981329500675
+      },
+      {
+        "feature": "mqtt.conflag.cleansess",
+        "mean_abs_shap": 0.013029918074607849
+      },
+      {
+        "feature": "tcp.connection.fin",
+        "mean_abs_shap": 0.010747146792709827
+      },
+      {
+        "feature": "arp.hw.size",
+        "mean_abs_shap": 0.00897962599992752
+      }
+    ],
+    "LGBM": [
+      {
+        "feature": "http.request.method",
+        "mean_abs_shap": 1.1610869007501872
+      },
+      {
+        "feature": "http.request.version",
+        "mean_abs_shap": 0.9667180647581826
+      },
+      {
+        "feature": "tcp.ack",
+        "mean_abs_shap": 0.74018645972119
+      },
+      {
+        "feature": "tcp.dstport",
+        "mean_abs_shap": 0.667479730230798
+      },
+      {
+        "feature": "tcp.seq",
+        "mean_abs_shap": 0.37019432253184126
+      },
+      {
+        "feature": "udp.stream",
+        "mean_abs_shap": 0.2807739401000023
+      },
+      {
+        "feature": "tcp.checksum",
+        "mean_abs_shap": 0.2634919352865012
+      },
+      {
+        "feature": "tcp.len",
+        "mean_abs_shap": 0.25805472145251723
+      },
+      {
+        "feature": "mqtt.protoname",
+        "mean_abs_shap": 0.2508187435919947
+      },
+      {
+        "feature": "tcp.ack_raw",
+        "mean_abs_shap": 0.2028340627359175
+      },
+      {
+        "feature": "icmp.checksum",
+        "mean_abs_shap": 0.1794833941839849
+      },
+      {
+        "feature": "tcp.flags",
+        "mean_abs_shap": 0.15518597695587666
+      },
+      {
+        "feature": "tcp.connection.rst",
+        "mean_abs_shap": 0.107235091744531
+      },
+      {
+        "feature": "http.content_length",
+        "mean_abs_shap": 0.06702598726677493
+      },
+      {
+        "feature": "icmp.seq_le",
+        "mean_abs_shap": 0.04965146635963096
+      },
+      {
+        "feature": "tcp.connection.syn",
+        "mean_abs_shap": 0.030960877548847677
+      },
+      {
+        "feature": "tcp.connection.fin",
+        "mean_abs_shap": 0.021494152639891136
+      },
+      {
+        "feature": "mqtt.conflag.cleansess",
+        "mean_abs_shap": 0.012089081536695967
+      },
+      {
+        "feature": "arp.opcode",
+        "mean_abs_shap": 0.010191976221633287
+      },
+      {
+        "feature": "tcp.connection.synack",
+        "mean_abs_shap": 0.008636731086288449
+      }
+    ]
+  },
+  "federated": {
+    "n_clients": 4,
+    "non_iid_alpha": 0.5,
+    "shard_sizes": [
+      55198,
+      69406,
+      66899,
+      61227
+    ],
+    "metrics": {
+      "accuracy": 0.9365177342006552,
+      "balanced_accuracy": 0.9365175786842569,
+      "precision": 0.9383159246490869,
+      "recall": 0.9365177342006552,
+      "f1": 0.9369519738074621
+    },
+    "mean_pairwise_spearman": 0.9687388591800357
+  },
+  "detector": {
+    "n_features": 45,
+    "known_accept_rate": 0.95,
+    "models": {
+      "main": {
+        "title": "Detector (all attack types known)",
+        "held_out": null,
+        "threshold": 0.45387179333611477,
+        "n_trees": 1560,
+        "evaluation": {
+          "test_rows": 31117,
+          "accuracy": 0.9296526014718642,
+          "macro_f1": 0.9206132246654872,
+          "known_sent_to_unknown": 0.04881575987402385,
+          "accuracy_on_accepted": 0.9602000135144266,
+          "normal_false_alarm": 0.025308641975308643
+        }
+      },
+      "zero_day_demo": {
+        "title": "Zero-day demo (never saw DDoS_UDP)",
+        "held_out": "DDoS_UDP",
+        "threshold": 0.4404179527983725,
+        "n_trees": 1440,
+        "evaluation": {
+          "test_rows": 28217,
+          "accuracy": 0.9230605663252649,
+          "macro_f1": 0.9147647696865872,
+          "known_sent_to_unknown": 0.04773717971435659,
+          "accuracy_on_accepted": 0.9528470413100112,
+          "normal_false_alarm": 0.024691358024691357,
+          "held_out_rows": 14498,
+          "held_out_flagged_unknown": 1.0,
+          "held_out_missed": 0.0
+        }
+      }
+    },
+    "verification_max_difference": 1.0068785250005874e-09
+  },
+  "zero_day": {
+    "seeds": [
+      7,
+      42,
+      2026
+    ],
+    "complete": true,
+    "model": "Hybrid XGB-LGBM (paper Table I hyperparameters, soft voting)",
+    "known_accept_rate": 0.95,
+    "protocol": {
+      "artifact_present": {
+        "paper_protocol": {
+          "accuracy": {
+            "mean": 0.9450168557998196,
+            "std": 0.0012119835853996587,
+            "n": 3
+          },
+          "macro_f1": {
+            "mean": 0.9458209703974876,
+            "std": 0.0012116709398340723,
+            "n": 3
+          }
+        },
+        "paper_protocol_real_rows": {
+          "accuracy": {
+            "mean": 0.9466895499120768,
+            "std": 0.0006741903764626346,
+            "n": 3
+          },
+          "macro_f1": {
+            "mean": 0.9386692153471653,
+            "std": 0.000695166661143818,
+            "n": 3
+          }
+        },
+        "fair_protocol": {
+          "accuracy": {
+            "mean": 0.9385437756424677,
+            "std": 0.0010116138331954052,
+            "n": 3
+          },
+          "macro_f1": {
+            "mean": 0.9290251124836825,
+            "std": 0.0011136888254816158,
+            "n": 3
+          }
+        },
+        "share_of_test_rows_synthetic": {
+          "mean": 0.5079689156893468,
+          "std": 0.0027410804182356487,
+          "n": 3
+        }
+      },
+      "artifact_fixed": {
+        "paper_protocol": {
+          "accuracy": {
+            "mean": 0.9376731082727949,
+            "std": 0.00182558372882245,
+            "n": 3
+          },
+          "macro_f1": {
+            "mean": 0.9383990704306041,
+            "std": 0.0018229161636284684,
+            "n": 3
+          }
+        },
+        "paper_protocol_real_rows": {
+          "accuracy": {
+            "mean": 0.9380169384688002,
+            "std": 0.0017364398736094482,
+            "n": 3
+          },
+          "macro_f1": {
+            "mean": 0.9301806812197873,
+            "std": 0.0016856276832009492,
+            "n": 3
+          }
+        },
+        "fair_protocol": {
+          "accuracy": {
+            "mean": 0.9294704930852374,
+            "std": 0.0015940041532338418,
+            "n": 3
+          },
+          "macro_f1": {
+            "mean": 0.9202505419237718,
+            "std": 0.0017852774833098455,
+            "n": 3
+          }
+        },
+        "share_of_test_rows_synthetic": {
+          "mean": 0.5079689156893468,
+          "std": 0.0027410804182356487,
+          "n": 3
+        }
+      }
+    },
+    "calibration_check": {
+      "seed": 42,
+      "calibrated": {
+        "accuracy": 0.9299096956647491,
+        "macro_f1": 0.9208532708128682,
+        "weighted_f1": 0.9303554672462785,
+        "n": 31117
+      },
+      "uncalibrated": {
+        "accuracy": 0.9292669601825368,
+        "macro_f1": 0.9200817939177229,
+        "weighted_f1": 0.9296713761177552,
+        "n": 31117
+      }
+    },
+    "closed_set": {
+      "missed_as_normal": {
+        "mean": 0.020573054931499166,
+        "std": 0.003947500197593448,
+        "n": 3
+      },
+      "normal_false_alarm": {
+        "mean": 0.021844993141289435,
+        "std": 0.0010091864862525478,
+        "n": 3
+      }
+    },
+    "per_detector": {
+      "msp": {
+        "auroc": {
+          "mean": 0.8569612908823866,
+          "std": 0.0018823565483336465,
+          "n": 3
+        },
+        "flagged_unknown": {
+          "mean": 0.32782965305378753,
+          "std": 0.00852385501134055,
+          "n": 3
+        },
+        "missed": {
+          "mean": 0.009760610877156716,
+          "std": 0.0024545711060044648,
+          "n": 3
+        },
+        "known_test_sent_to_unknown": {
+          "mean": 0.047873910623820314,
+          "std": 0.000518100741125666,
+          "n": 3
+        },
+        "normal_false_alarm": {
+          "mean": 0.02270804755372657,
+          "std": 0.0010795057492298168,
+          "n": 3
+        },
+        "known_accuracy_on_accepted": {
+          "mean": 0.9601202817353339,
+          "std": 0.0006084691353162136,
+          "n": 3
+        }
+      },
+      "entropy": {
+        "auroc": {
+          "mean": 0.8598769266807027,
+          "std": 0.0019678247865692958,
+          "n": 3
+        },
+        "flagged_unknown": {
+          "mean": 0.3239421941637975,
+          "std": 0.0033729176800185137,
+          "n": 3
+        },
+        "missed": {
+          "mean": 0.010161268673994346,
+          "std": 0.0027715147998073238,
+          "n": 3
+        },
+        "known_test_sent_to_unknown": {
+          "mean": 0.04850057866383264,
+          "std": 0.0002082966458856581,
+          "n": 3
+        },
+        "normal_false_alarm": {
+          "mean": 0.02193072702331961,
+          "std": 0.00105709100091305,
+          "n": 3
+        },
+        "known_accuracy_on_accepted": {
+          "mean": 0.9597700828005413,
+          "std": 0.0005860698247768633,
+          "n": 3
+        }
+      },
+      "margin": {
+        "auroc": {
+          "mean": 0.8550891230040764,
+          "std": 0.0019672976114747842,
+          "n": 3
+        },
+        "flagged_unknown": {
+          "mean": 0.3409360121943515,
+          "std": 0.008280609333492674,
+          "n": 3
+        },
+        "missed": {
+          "mean": 0.010054138597274845,
+          "std": 0.0032629068632085614,
+          "n": 3
+        },
+        "known_test_sent_to_unknown": {
+          "mean": 0.04834052253178328,
+          "std": 0.0015113302128100087,
+          "n": 3
+        },
+        "normal_false_alarm": {
+          "mean": 0.02520004572473708,
+          "std": 0.0014101652732046188,
+          "n": 3
+        },
+        "known_accuracy_on_accepted": {
+          "mean": 0.9598951247696466,
+          "std": 0.0005231359485503367,
+          "n": 3
+        }
+      },
+      "knn": {
+        "auroc": {
+          "mean": 0.7502716405810727,
+          "std": 0.0010657617177054308,
+          "n": 3
+        },
+        "flagged_unknown": {
+          "mean": 0.41479183685521465,
+          "std": 0.003159018337497256,
+          "n": 3
+        },
+        "missed": {
+          "mean": 0.01997422641609818,
+          "std": 0.003779694217771171,
+          "n": 3
+        },
+        "known_test_sent_to_unknown": {
+          "mean": 0.048828320773490225,
+          "std": 0.0014156361915077164,
+          "n": 3
+        },
+        "normal_false_alarm": {
+          "mean": 0.1302354823959762,
+          "std": 0.0020244010914980334,
+          "n": 3
+        },
+        "known_accuracy_on_accepted": {
+          "mean": 0.9298101905984307,
+          "std": 0.0008914003073160356,
+          "n": 3
+        }
+      },
+      "iforest": {
+        "auroc": {
+          "mean": 0.5133353159847286,
+          "std": 0.0007768625781776399,
+          "n": 3
+        },
+        "flagged_unknown": {
+          "mean": 0.055111938515410186,
+          "std": 0.0030707230332067625,
+          "n": 3
+        },
+        "missed": {
+          "mean": 0.02056198387063336,
+          "std": 0.003951385000622856,
+          "n": 3
+        },
+        "known_test_sent_to_unknown": {
+          "mean": 0.05019155003055376,
+          "std": 0.001424686629638376,
+          "n": 3
+        },
+        "normal_false_alarm": {
+          "mean": 0.2144718792866941,
+          "std": 0.008123338481716527,
+          "n": 3
+        },
+        "known_accuracy_on_accepted": {
+          "mean": 0.9312781356050809,
+          "std": 0.0010972779789578343,
+          "n": 3
+        }
+      },
+      "msp+knn": {
+        "auroc": null,
+        "flagged_unknown": {
+          "mean": 0.3307732770777072,
+          "std": 0.01074176763596919,
+          "n": 3
+        },
+        "missed": {
+          "mean": 0.01297902257407447,
+          "std": 0.004104370627177843,
+          "n": 3
+        },
+        "known_test_sent_to_unknown": {
+          "mean": 0.04520493742665272,
+          "std": 0.0015547199783290512,
+          "n": 3
+        },
+        "normal_false_alarm": {
+          "mean": 0.07832647462277093,
+          "std": 0.0009209378079689975,
+          "n": 3
+        },
+        "known_accuracy_on_accepted": {
+          "mean": 0.9443344423134871,
+          "std": 0.0013290881922667834,
+          "n": 3
+        }
+      }
+    },
+    "per_attack": [
+      {
+        "held_out": "Backdoor",
+        "n_unseen": 10195,
+        "missed_closed": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3
+        },
+        "most_often_called": "Zero_Day",
+        "most_often_called_share": 0.9317744610281924,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.08366846493379108,
+              "std": 0.00969130298847009,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.7213598780494483,
+              "std": 0.008683623219688083,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.12205329409841426,
+              "std": 0.046839968375984836,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.7313143186281884,
+              "std": 0.008218466820073224,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.1134543076671571,
+              "std": 0.03778643313561301,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.716346487549011,
+              "std": 0.01104880835440275,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.21258786987085174,
+              "std": 0.00855567668481628,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.7014456311792348,
+              "std": 0.004847874209125169,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.0059833251593918585,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.34299601665543317,
+              "std": 0.008628287867390222,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.0930194539807095,
+              "std": 0.016954512279280194,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "DDoS_HTTP",
+        "n_unseen": 10561,
+        "missed_closed": {
+          "mean": 0.008300981598964745,
+          "std": 0.00032187731676878957,
+          "n": 3
+        },
+        "most_often_called": "SQL_injection",
+        "most_often_called_share": 0.43249861758432734,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.3557743900514471,
+              "std": 0.013205799033658533,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.007827541583814664,
+              "std": 0.0002927001387335699,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9268456114858251,
+              "std": 0.0008338809059907795,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.41407063725026044,
+              "std": 0.010282553286941354,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.007953792254521351,
+              "std": 0.0002787539332237428,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9322746134031606,
+              "std": 0.0010055051699593167,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.3114288419657229,
+              "std": 0.02392829098459481,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.007448789571694599,
+              "std": 0.00035709082154419564,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.924515823046507,
+              "std": 0.0014302247167410139,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.2904081052930594,
+              "std": 0.0017218295864641448,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.008300981598964745,
+              "std": 0.00032187731676878957,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6248647496706935,
+              "std": 0.0008244018302402874,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.00012625067070668814,
+              "std": 4.4636352693024496e-05,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.008300981598964745,
+              "std": 0.00032187731676878957,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.3226528884114752,
+              "std": 0.016721741010314765,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.415838146640154,
+              "std": 0.011377630311332688,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.00808004292522804,
+              "std": 0.0002715123336503055,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "DDoS_ICMP",
+        "n_unseen": 14090,
+        "missed_closed": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3
+        },
+        "most_often_called": "Zero_Day",
+        "most_often_called_share": 1.0,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.987569926612445,
+              "std": 0.0027353409038095217,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9888282233839188,
+              "std": 0.0027982713599320435,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9746250056627295,
+              "std": 0.01193652795426249,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.9383960255500354,
+              "std": 0.0013328191171992825,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9795358150898555,
+              "std": 0.00023767402916312458,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.7031170552237587,
+              "std": 0.03899089987999194,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.9999290276792051,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "DDoS_TCP",
+        "n_unseen": 10247,
+        "missed_closed": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3
+        },
+        "most_often_called": "Port_Scanning",
+        "most_often_called_share": 0.827568537022803,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.13948798022185357,
+              "std": 0.011528882203637307,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6869247175973845,
+              "std": 0.023004539301850327,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.1356819882241957,
+              "std": 0.009931889968003385,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6877342168926143,
+              "std": 0.022303644597962694,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.19628509157151686,
+              "std": 0.011291558966455098,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6867640861639623,
+              "std": 0.02968418882847649,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.7525454604599721,
+              "std": 0.004741106503186527,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9286828174224743,
+              "std": 0.0007219921776230427,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.18177678019582966,
+              "std": 0.0533321445378571,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.7701824744635308,
+              "std": 0.005807304708854619,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.2598809407631502,
+              "std": 0.1052220703207206,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "DDoS_UDP",
+        "n_unseen": 14498,
+        "missed_closed": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3
+        },
+        "most_often_called": "Zero_Day",
+        "most_often_called_share": 0.9033429898376788,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9841977267666039,
+              "std": 0.0007288935032502516,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 1.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9897306632064082,
+              "std": 0.002421303370163136,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.9033199981606659,
+              "std": 3.2515141453370274e-05,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9740355285641834,
+              "std": 0.0031232510828786216,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.8475881730813445,
+              "std": 0.0002344700194782332,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9463623991625681,
+              "std": 0.003424889845221038,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.4010802586929598,
+              "std": 0.010557169023629187,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.9033199981606659,
+              "std": 3.2515141453370274e-05,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "Password",
+        "n_unseen": 9989,
+        "missed_closed": {
+          "mean": 0.039243167484232656,
+          "std": 0.00021626257878359107,
+          "n": 3
+        },
+        "most_often_called": "DDoS_HTTP",
+        "most_often_called_share": 0.40002506160979073,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.26128741615777357,
+              "std": 0.020534047663736378,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0364734541328795,
+              "std": 0.00012485925807634955,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9112706847823481,
+              "std": 0.0030211096526451113,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.22674942436680348,
+              "std": 0.020921019405838404,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.037474555344211964,
+              "std": 0.0003862861448523455,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9112652573806095,
+              "std": 0.002793462137940316,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.27727166549871524,
+              "std": 0.026451604005182247,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.03577268328494678,
+              "std": 0.0003094610236425303,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9125749710145404,
+              "std": 0.0036289523506801385,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.20112123335669238,
+              "std": 0.0023648036462143736,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.036907264657790234,
+              "std": 0.0006855086790193928,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6327372520913497,
+              "std": 0.0013101486030580932,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.023726098708579436,
+              "std": 0.011723859770012071,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.03920979744385491,
+              "std": 0.0002057067441842361,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.4271986506149931,
+              "std": 0.018060688641479115,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.25000834251009446,
+              "std": 0.008939683719266024,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.03837554643441119,
+              "std": 4.7192363679151726e-05,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "Port_Scanning",
+        "n_unseen": 10071,
+        "missed_closed": {
+          "mean": 0.02085195114685731,
+          "std": 0.008620956834931283,
+          "n": 3
+        },
+        "most_often_called": "DDoS_TCP",
+        "most_often_called_share": 0.49937492896920105,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.004137291894217721,
+              "std": 0.0006085054880630932,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.018899149372786545,
+              "std": 0.007952008480595345,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.8298567969362344,
+              "std": 0.0033614379393292434,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.0014894250819183794,
+              "std": 0.0013830193900490637,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.020719557806242347,
+              "std": 0.008676941774845773,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.8328583029065033,
+              "std": 0.003122497518641719,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.06027206831496376,
+              "std": 0.003416671737480933,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.007248535398669446,
+              "std": 0.004705787155624182,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.827405830132932,
+              "std": 0.004798539998804094,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.42935160361433816,
+              "std": 0.007326778330692251,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.018832952702479065,
+              "std": 0.0077239062372005405,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.8015981638545325,
+              "std": 0.005344361019649649,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.053122827921755544,
+              "std": 0.033812926134565026,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.02085195114685731,
+              "std": 0.008620956834931283,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6930798756471108,
+              "std": 0.018499415411089855,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.055572104723132426,
+              "std": 0.03948774261747668,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.02081885281170357,
+              "std": 0.008667467542227735,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "SQL_injection",
+        "n_unseen": 10311,
+        "missed_closed": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3
+        },
+        "most_often_called": "DDoS_HTTP",
+        "most_often_called_share": 0.5974476395716883,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.12685481524585396,
+              "std": 0.011568613606308462,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.8891332677127998,
+              "std": 0.0017233428668541253,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.12155303397665923,
+              "std": 0.004998404697457904,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.8884725305712471,
+              "std": 0.0016814478500217995,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.164225907606763,
+              "std": 0.01598367102802731,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.8903271114660009,
+              "std": 0.002037999437646624,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.16429056347589951,
+              "std": 0.0009922095660442204,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6660000386199486,
+              "std": 0.0037078113324953465,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.0004525910839556461,
+              "std": 0.00024192011035295262,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.430486675942464,
+              "std": 0.008804562801763824,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.1460899363139689,
+              "std": 0.006800094779393637,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0,
+              "std": 0.0,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "Uploading",
+        "n_unseen": 10269,
+        "missed_closed": {
+          "mean": 0.1148440289544584,
+          "std": 0.027340778455877825,
+          "n": 3
+        },
+        "most_often_called": "XSS",
+        "most_often_called_share": 0.3977138756471372,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.3352809426429058,
+              "std": 0.001533549103907257,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.00840718018632129,
+              "std": 0.0027501242678579715,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9137587662257678,
+              "std": 0.002609349898115293,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.3408965494855065,
+              "std": 0.005017588266709459,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.005323465446164833,
+              "std": 0.00024290955865705478,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9173458976192365,
+              "std": 0.003333259685603334,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.3192131658389327,
+              "std": 0.027744148643150456,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.03187587236666991,
+              "std": 0.02305571495419603,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9112057247066047,
+              "std": 0.0019186327498449446,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.141428896030123,
+              "std": 0.00808407765951106,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.1123445970071737,
+              "std": 0.027372553924210508,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.5953808359307183,
+              "std": 0.002148067094521339,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.0009413444996267083,
+              "std": 0.0005967726916236647,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.1148440289544584,
+              "std": 0.027340778455877825,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.4863758464163043,
+              "std": 0.007804061373047868,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.3023338851559711,
+              "std": 0.025794163643174634,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.03768624014022787,
+              "std": 0.02493941415185298,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "Vulnerability_scanner",
+        "n_unseen": 10076,
+        "missed_closed": {
+          "mean": 0.003804419743284372,
+          "std": 0.00016868530877308397,
+          "n": 3
+        },
+        "most_often_called": "Uploading",
+        "most_often_called_share": 0.771481267177781,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.1438732301177716,
+              "std": 0.025063472197113294,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0037713378324732033,
+              "std": 0.00016206760240725004,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.901872149575398,
+              "std": 0.00473937868650569,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.1433439195447929,
+              "std": 0.013972242059804763,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.003804419743284372,
+              "std": 0.00016868530877308397,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9076619329864841,
+              "std": 0.0037694368713489298,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.23203652242953554,
+              "std": 0.04247624594120366,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.0031758634378721714,
+              "std": 0.00024310140361087523,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9064089956852057,
+              "std": 0.00531197720949539,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.7758700542543338,
+              "std": 0.015999884131906086,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.003804419743284372,
+              "std": 0.00016868530877308397,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9103798992181903,
+              "std": 0.0007510496875219213,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.34047902606854574,
+              "std": 0.0699630247090915,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.003804419743284372,
+              "std": 0.00016868530877308397,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.8446095655652824,
+              "std": 0.0067149729000768495,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.2910877332274712,
+              "std": 0.020599646577857095,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.003804419743284372,
+              "std": 0.00016868530877308397,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "XSS",
+        "n_unseen": 10052,
+        "missed_closed": {
+          "mean": 0.014126541981695185,
+          "std": 0.0017870000776372837,
+          "n": 3
+        },
+        "most_often_called": "Password",
+        "most_often_called_share": 0.4090391621129326,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.29045629393818806,
+              "std": 0.024501886207285013,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.010810452314630589,
+              "std": 0.001641380643422812,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9183171085440739,
+              "std": 0.0008455390497718444,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.3045496750232126,
+              "std": 0.030896311914542,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.012700623424857407,
+              "std": 0.00149849098390967,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9210831638968392,
+              "std": 0.0010445553319684616,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.27427377636291284,
+              "std": 0.014968977150304706,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.009285051067780874,
+              "std": 0.0016027385559881377,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.9161565884587192,
+              "std": 0.0001319082288557122,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.1198103196710439,
+              "std": 0.0022412448930515705,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.013794933014988726,
+              "std": 0.0017083494989244279,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.5596845003683574,
+              "std": 0.0004265416475256676,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.031668656320466906,
+              "std": 0.01823571950113636,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.014027059291683247,
+              "std": 0.0019101367321812802,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.44106498978413794,
+              "std": 0.015459075516116515,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.22025467568643053,
+              "std": 0.031270285990830836,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.012170049078127071,
+              "std": 0.0016129972817370084,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      },
+      {
+        "held_out": "Zero_Day",
+        "n_unseen": 10925,
+        "missed_closed": {
+          "mean": 0.04570556826849733,
+          "std": 0.01626311065268254,
+          "n": 3
+        },
+        "most_often_called": "Backdoor",
+        "most_often_called_share": 0.7442270975179222,
+        "detectors": {
+          "msp": {
+            "flagged_unknown": {
+              "mean": 0.1931350114416476,
+              "std": 0.1213750685804468,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.030938215102974828,
+              "std": 0.021976479407072105,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6124288563003093,
+              "std": 0.021253540569699296,
+              "n": 3
+            }
+          },
+          "entropy": {
+            "flagged_unknown": {
+              "mean": 0.07691838291380626,
+              "std": 0.03181225422955288,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.03395881006864989,
+              "std": 0.024150540161356676,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6099539992932216,
+              "std": 0.01941638204129194,
+              "n": 3
+            }
+          },
+          "margin": {
+            "flagged_unknown": {
+              "mean": 0.2394508009153318,
+              "std": 0.1346156553799606,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.025842868039664377,
+              "std": 0.01845467728527748,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6207033235985208,
+              "std": 0.022441553391415143,
+              "n": 3
+            }
+          },
+          "knn": {
+            "flagged_unknown": {
+              "mean": 0.10410373760488177,
+              "std": 0.0015175994038683005,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.04570556826849733,
+              "std": 0.01626311065268254,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.6565875843649481,
+              "std": 0.0068724126089115285,
+              "n": 3
+            }
+          },
+          "iforest": {
+            "flagged_unknown": {
+              "mean": 0.023066361556064074,
+              "std": 0.0,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.04570556826849733,
+              "std": 0.01626311065268254,
+              "n": 3
+            },
+            "auroc": {
+              "mean": 0.2971794943992927,
+              "std": 0.01571265720278101,
+              "n": 3
+            }
+          },
+          "msp+knn": {
+            "flagged_unknown": {
+              "mean": 0.031945080091533185,
+              "std": 0.022635176591046198,
+              "n": 3
+            },
+            "missed": {
+              "mean": 0.03481311975591152,
+              "std": 0.02138775269786467,
+              "n": 3
+            },
+            "auroc": null
+          }
+        }
+      }
+    ],
+    "file": "experiments/results/zero_day.json",
+    "file_modified": "2026-11-29T16:39:18+00:00"
+  }
+}

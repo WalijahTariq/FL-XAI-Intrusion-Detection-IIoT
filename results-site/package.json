@@ -1,0 +1,20 @@
+{
+  "name": "flxai-results-page",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "sync-data": "node scripts/sync-data.mjs",
+    "predev": "node scripts/sync-data.mjs",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "prebuild": "node scripts/sync-data.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "verify-detector": "node scripts/verify-detector.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5"
+  }
+}

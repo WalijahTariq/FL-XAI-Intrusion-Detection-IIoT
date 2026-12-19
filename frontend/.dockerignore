@@ -1,5 +1,6 @@
 node_modules
-dist
-.vite
-.git
+.next
+out
+.env*.local
 npm-debug.log
+.git

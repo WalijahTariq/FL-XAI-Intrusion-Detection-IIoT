@@ -1,0 +1,8 @@
+{
+  "name": "fl-xai-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Browser end-to-end test of the running stack (see ui_flow.mjs)",
+  "scripts": { "ui": "node ui_flow.mjs" },
+  "devDependencies": { "playwright": "1.66.1" }
+}

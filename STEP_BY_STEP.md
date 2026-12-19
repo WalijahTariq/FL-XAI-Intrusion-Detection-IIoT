@@ -62,7 +62,7 @@ installed (or VS Code needs restarting).
    pip install -r requirements.txt -r requirements-dev.txt
    ```
 
-3. The dataset is **already included** as `data/ML-EdgeIIoT-dataset.csv.gz`
+3. The dataset is **already included** as `dataset/ML-EdgeIIoT-dataset.csv.gz`
    (12.9 MB, compressed from the 78.4 MB Kaggle CSV). Nothing to do.
 
    *Only if you ever replace it:* put a new `ML-EdgeIIoT-dataset.csv` in the `data`
@@ -121,7 +121,7 @@ In the VS Code terminal, inside the project folder:
    git commit -m "Initial commit: paper reproduction with CI/CD"
    ```
 
-3. Check the dataset is included — this must print `data/ML-EdgeIIoT-dataset.csv.gz`:
+3. Check the dataset is included — this must print `dataset/ML-EdgeIIoT-dataset.csv.gz`:
 
    ```
    git ls-files data
@@ -202,61 +202,65 @@ The **Zero-day study** view shows the full comparison over 3 seeds. It comes fro
 python experiments/zero_day.py
 ```
 
-## Part 8c — Use the "Detect attacks" page
+## Part 8c — Use the platform (Next.js → PHP → Python)
 
-Open your page and click **Detect attacks**:
+Start it with Docker (Part 10), then open http://localhost:3000:
 
-- **Choose an example record** → the answer appears on the right (Normal, the attack
-  type, or Unknown attack), with the true label of the example.
-- Change any value in the boxes and press **Check this record**.
-- Click **Zero-day demo** at the top: this model never saw one attack type. Pick an
-  example of that attack to show what happens with a brand-new attack.
-- **Download example CSV**, then **Choose CSV file** and pick the downloaded file to
-  check many records at once.
+- **Register** an account (name, email, password of 8+ characters).
+- **Attack catalog**: the 13 traffic classes; click one to see real example records.
+- **Detect**: choose an example record → the answer appears on the right (Normal, the
+  attack type, or Unknown attack), with the true label of the example.
+- Click **Zero-day demo** at the top: this model never saw DDoS_UDP. Pick a DDoS_UDP
+  example to show what happens with a brand-new attack.
+- **My results**: every detection you made, saved in the PHP backend's database.
+
+The older research results site (paper reproduction + zero-day study) is on GitHub
+Pages; to preview it locally: `cd results-site`, `npm install`, `npm run dev`.
 
 ---
 
-## Part 9 — Preview the page on your computer (optional)
+## Part 9 — Retrain the models (optional)
 
 ```
 python scripts/run_pipeline.py
-cd frontend
-npm install
-npm run dev
 ```
 
-`run_pipeline.py` writes both `frontend/public/results.json` and
-`frontend/public/detector.json` (the model used by **Detect attacks**). Open the
-`http://localhost:...` address it prints (Ctrl+click). Press `Ctrl+C` in the
-terminal to stop it, and `cd ..` to go back to the project folder.
+It writes `artifacts/results.json` and `artifacts/detector.json`, which the platform
+uses. Then restart the stack: `docker compose up -d --build`.
 
 ---
 
-## Part 10 — Run everything with Docker (Lab 13)
+## Part 10 — Run everything with Docker
 
 1. Open **Docker Desktop** and wait until it says *Engine running*.
-2. In the VS Code terminal, in the project folder:
+2. In the VS Code terminal, **in the project folder** (`...\FL-XAI-Intrusion-Detection-IIoT>`):
 
    ```
-   docker compose up --build -d
+   copy .env.example .env
+   docker compose up -d --build
    ```
 
-   The first time takes a few minutes (it downloads Python, Node and nginx).
-3. Check both containers are running:
+   The first time takes several minutes.
+3. Check all three containers are running:
 
    ```
    docker compose ps
    ```
 
-   You should see `fl-xai-backend` (Up, healthy) and `fl-xai-frontend` (Up).
-4. Open http://localhost:8080 → **Detect attacks**. It says *"Records are sent to the
-   Flask backend"*. Pick an example, then open **Last API call** to show the JSON
-   request and response.
-5. Open http://localhost:5000/api/health in the browser: the API answers directly.
-6. Optional automatic check:
+   You should see `fl-xai-frontend`, `fl-xai-backend-php` and `fl-xai-ml-service`, all
+   **Up (healthy)**.
+4. Open http://localhost:3000 (website) and http://localhost:8000/api/health (PHP API).
+5. Automatic end-to-end check (30 checks):
 
    ```
-   python scripts/docker_smoke_test.py
+   python tests/e2e/e2e_api_test.py
+   ```
+
+6. Ansible (installs curl, htop, net-tools in every container; run it twice to show
+   the second run changes nothing):
+
+   ```
+   docker compose --profile ops run --rm ansible
    ```
 
 7. Stop everything:
@@ -265,11 +269,36 @@ terminal to stop it, and `cd ..` to go back to the project folder.
    docker compose down
    ```
 
-On GitHub, the **Build Docker images** job does the same on every push.
+---
 
-**Screenshots for the lab report:** `docker compose ps` output, the Detect page with
-the API call open, http://localhost:5000/api/health, the repository on GitHub, and
-the green Actions run including the Docker job.
+## Part 11 — Branches (main, develop, feature/*)
+
+```
+git checkout -b develop
+git push -u origin develop
+git checkout -b feature/my-change
+# ...edit, then:
+git add .
+git commit -m "Describe the change"
+git push -u origin feature/my-change
+```
+
+On GitHub, open a **Pull request** from `feature/my-change` into `develop`, wait for the
+checks, merge; then a pull request from `develop` into `main`. Only `main` deploys.
+
+---
+
+## Part 12 — AWS EC2
+
+Follow README section 5. In short: launch an Ubuntu 24.04 instance with the security
+group rules (22 from My IP, 80, 443, 8000), then:
+
+```
+ssh -i your-key.pem ubuntu@<EC2-PUBLIC-IP>
+curl -fsSL https://raw.githubusercontent.com/WalijahTariq/FL-XAI-Intrusion-Detection-IIoT/main/deploy/ec2_setup.sh | bash
+```
+
+Open `http://<EC2-PUBLIC-IP>/` in your browser.
 
 ---
 
@@ -277,20 +306,19 @@ the green Actions run including the Docker job.
 
 - **`docker compose up` says it cannot connect / "docker daemon is not running":**
   open Docker Desktop first and wait for *Engine running*.
-- **"port is already allocated":** something else uses port 8080 or 5000. Run
-  `docker compose down`, close the other program, try again.
-- **Detect page says the Flask backend is not reachable:** run `docker compose ps`;
-  if the backend is not healthy, run `docker compose logs backend`. It usually means
-  `frontend/public/detector.json` is missing: run `python scripts/run_pipeline.py`.
+- **"port is already allocated":** something else uses port 3000 or 8000. Run
+  `docker compose down`, close the other program, try again (or change the port in `.env`).
+- **The website says it cannot reach the API:** run `docker compose ps`; if a service
+  is not healthy, run `docker compose logs backend-php` or `docker compose logs ml-service`.
 
 - **A job has a red cross:** click it, then the red step, and read the last lines of
   the log. You can paste them to me.
 - **Deploy fails with a Pages error:** do Part 5, then open the failed run and click
   **Re-run all jobs**.
 - **Train fails with "Dataset missing":** the `.csv.gz` file was not committed. Check
-  that `data/ML-EdgeIIoT-dataset.csv.gz` exists, then run
-  `git add data/ML-EdgeIIoT-dataset.csv.gz`, commit and push.
+  that `dataset/ML-EdgeIIoT-dataset.csv.gz` exists, then run
+  `git add dataset/ML-EdgeIIoT-dataset.csv.gz`, commit and push.
 - **Train fails with "QUALITY GATE FAILED":** your change made accuracy drop below 0.90.
   That is the pipeline protecting the published page; undo or adjust the change and push again.
-- **Run the pipeline again without changing code:** Actions tab → **CI/CD** (left) →
+- **Run a pipeline again without changing code:** Actions tab → pick the workflow (left) →
   **Run workflow**.
