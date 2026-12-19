@@ -11,7 +11,7 @@ from pathlib import Path
 # Paths
 # --------------------------------------------------------------------------- #
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = PROJECT_ROOT / "data"
+DATA_DIR = PROJECT_ROOT / "dataset"
 OUTPUT_DIR = PROJECT_ROOT / "outputs"
 MODELS_DIR = OUTPUT_DIR / "models"
 CONFUSION_MATRICES_DIR = OUTPUT_DIR / "confusion_matrices"

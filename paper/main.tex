@@ -1,0 +1,331 @@
+\documentclass[journal]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\newcommand{\pmval}[2]{#1{\scriptsize$\pm$#2}}
+% values that must be measured on the live AWS deployment (scripts/measure_latency.py)
+\newcommand{\tofill}[1]{\textcolor{red}{#1}}
+
+\begin{document}
+
+\title{Evaluation Leaks and Unseen-Attack Detection in a Federated, Explainable IIoT Intrusion Detector: A Reproducibility Study on Edge-IIoTset}
+
+\author{Walijah~Tariq%
+\thanks{W. Tariq is with the Department of Software Engineering, Air University, Islamabad, Pakistan (e-mail: 232003@students.au.edu.pk).}%
+\thanks{Code, data, pipelines and deployment: \url{https://github.com/WalijahTariq/FL-XAI-Intrusion-Detection-IIoT}.}}
+\markboth{Manuscript prepared for IEEE Internet of Things Journal, December 2026}%
+{Tariq: Evaluation Leaks and Unseen-Attack Detection in an IIoT Intrusion Detector}
+
+\maketitle
+
+\begin{abstract}
+Machine-learning intrusion detection systems (IDS) for the Industrial Internet of Things (IIoT) are often credited with zero-day detection without being tested on attacks that are absent from training. We reproduce a recent framework that combines a soft-voting XGBoost--LightGBM hybrid, SHAP explanations and a simulated federated setting on the Edge-IIoTset dataset, and re-evaluate its claims. The reproduction reaches 94.61\% accuracy against the reported 93.71\%. We identify two evaluation leaks: SMOTE applied before the train--test split, which makes 50.8\% of the test rows synthetic, and a serialization artifact that writes absent fields as ``0'' in normal traffic and ``0.0'' in attack traffic, so that the five label-encoded text features reveal the label. Removing both leaks lowers accuracy from 94.50\% to 92.95\% and macro-F1 from 94.58\% to 92.03\% (mean of three seeds). A leave-one-attack-out test over 12 attack types shows that the hybrid labels 2.06\% of unseen-attack records as Normal and gives every other unseen record the wrong known class. A confidence-based unknown-attack gate, calibrated to accept 95\% of known traffic, flags about one third of unseen-attack records, halves missed attacks to 0.98\%, and keeps false alarms on normal traffic near 2.3\%. We release the full system: a Next.js interface and a PHP REST API backed by a Python inference service, decoupled and combined GitHub Actions pipelines, Docker Compose orchestration, deployment on AWS EC2, and Ansible-based container configuration.
+\end{abstract}
+
+\begin{IEEEkeywords}
+IIoT, intrusion detection, zero-day attacks, open-set recognition, data leakage, reproducibility, Edge-IIoTset
+\end{IEEEkeywords}
+
+\section{Introduction}
+IIoT networks connect controllers, sensors and gateways that run industrial processes, so an intrusion can have physical and economic consequences. Learning-based IDS are attractive because they can be retrained as traffic changes, and recent work reports accuracies above 90\% on public IIoT datasets such as Edge-IIoTset~\cite{ferrag2022}. Two questions are rarely asked of such results. First, does the evaluation protocol let information from the test set reach the model? Second, does the system detect attacks that it has never seen, the setting that the term \emph{zero-day} describes~\cite{sommer2010}?
+
+Akand \emph{et al.}~\cite{akand2026} proposed a framework that balances Edge-IIoTset with SMOTE~\cite{chawla2002}, trains a soft-voting hybrid of XGBoost~\cite{chen2016} and LightGBM~\cite{ke2017}, explains it with SHAP~\cite{lundberg2017}, and simulates federated training. They report 93.71\% accuracy and state that the hybrid ``improves in zero-day detection''. Their ``Zero\_Day'' class, however, is the Ransomware attack relabelled, and it is present in both the training and the test set, so the claim is not tested on unseen traffic.
+
+This paper reproduces that framework and asks how much of its performance survives a leak-free evaluation and a true zero-day test. Our contributions are:
+\begin{enumerate}
+\item an open reproduction of the framework on Edge-IIoTset, with every reported metric recomputed (Section~\ref{sec:repro});
+\item the identification and measurement of two evaluation leaks, SMOTE before the split and a ``0''/``0.0'' serialization artifact, which together inflate accuracy by 1.55 points and macro-F1 by 2.56 points (Section~\ref{sec:leaks});
+\item a leave-one-attack-out (LOAO) evaluation over 12 attack types and three seeds, and a comparison of six unknown-attack detectors that add an ``Unknown attack'' answer to the closed-set classifier (Section~\ref{sec:zeroday});
+\item a reproducible multi-technology deployment: a Next.js interface, a PHP REST API and a Python inference service orchestrated with Docker Compose, independent backend and frontend pipelines plus a combined end-to-end gate in GitHub Actions, hosting on AWS EC2, and Ansible configuration management (Section~\ref{sec:deploy}).
+\end{enumerate}
+Fig.~\ref{fig:overview} summarises the evaluation pipeline and its deployment.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig1_overview.pdf}
+\caption{(a) Evaluation pipeline; orange boxes mark our changes to the original protocol. (b) DevOps pipeline: independent backend and frontend pipelines and a combined end-to-end gate; the Next.js, PHP and Python services run with Docker Compose on AWS EC2 and are configured with Ansible.}
+\label{fig:overview}
+\end{figure}
+
+\section{Related Work}
+\emph{IIoT intrusion detection.} Edge-IIoTset~\cite{ferrag2022} was collected on a seven-layer IoT/IIoT testbed and provides 14 attack types plus normal traffic, with a 157{,}800-row file for machine-learning use and support for centralized and federated learning. Tree ensembles such as Random Forest~\cite{breiman2001}, CatBoost~\cite{prokhorenkova2018}, XGBoost and LightGBM are common baselines on it. Federated learning~\cite{mcmahan2017} keeps traffic at each site, and non-IID client data are usually simulated with a Dirichlet partition~\cite{hsu2019}; Anwer \emph{et al.}~\cite{anwer2025}, for example, combine federated training with LSTM models for IIoT intrusion detection. Explainable AI is increasingly used to make IDS decisions transparent to analysts~\cite{mohale2025}, and SHAP~\cite{lundberg2017} is the most common choice for tree ensembles.
+
+\emph{Pitfalls in learning-based security.} Arp \emph{et al.}~\cite{arp2022} found data snooping, spurious correlations and inappropriate baselines to be widespread in security papers. Kapoor and Narayanan~\cite{kapoor2023} showed that leakage, including preprocessing fitted on test data, affects hundreds of ML-based studies. Dataset artifacts are a specific risk for IDS benchmarks: Engelen \emph{et al.}~\cite{engelen2021} documented labelling and feature-extraction errors in CICIDS2017, and Galal~\cite{galal2026} recently reported that Edge-IIoTset serializes an absent protocol field as ``0'' in normal rows and ``0.0'' in attack rows, so the spelling reveals the source file.
+
+\emph{Zero-day and open-set detection.} Sommer and Paxson~\cite{sommer2010} argued that IDS operate outside the closed world assumed by classifiers. Open-set recognition~\cite{scheirer2013} formalises rejecting inputs from unknown classes. Simple post-hoc scores are strong baselines: the maximum softmax probability (MSP)~\cite{hendrycks2017}, distances to nearest training neighbours~\cite{sun2022}, and Isolation Forest~\cite{liu2008}. Zero-day IDS studies typically hold out attack types during training~\cite{hindy2020}, which is the protocol we adopt, and recent work treats novel-attack detection as a continual-learning problem~\cite{fuhrman2025}. In contrast to these studies, we do not propose a new detector; we ask whether a published closed-set framework supports its zero-day claim, and which simple post-hoc scores close the gap.
+
+\section{Reproduction of the Original Framework}\label{sec:repro}
+\subsection{Data and preprocessing}
+We use the Edge-IIoTset ML file (157{,}800 rows, 63 columns). Following~\cite{akand2026}, MITM and Fingerprinting are dropped as under-represented, Ransomware is relabelled ``Zero\_Day'', and identifiers and payload columns are removed. After cleaning, 155{,}585 rows, 13 classes and 45 features remain (24{,}301 Normal; 9{,}989 to 14{,}498 rows per attack). Text features are label-encoded and all features are standardised. SMOTE ($k=5$) balances every class, and the data are split 80/20 with stratification.
+
+\subsection{Models}
+We train Random Forest, CatBoost, XGBoost and LightGBM, and the hybrid that averages the class probabilities of XGBoost and LightGBM, using the hyperparameters in Table~I of~\cite{akand2026} (XGBoost: 215 trees, depth 15, learning rate 0.101; LightGBM: 291 trees, 74 leaves, learning rate 0.077). The hybrid is calibrated with isotonic regression~\cite{zadrozny2002} (5-fold). The federated setting is simulated with four clients drawn from a Dirichlet partition ($\alpha=0.5$) whose hybrid models are combined by probability averaging. SHAP values are computed for XGBoost.
+
+\subsection{Implementation}
+The pipeline uses Python~3.12 with scikit-learn~1.9.1, XGBoost~3.4.1, LightGBM~4.7.0, imbalanced-learn~0.14.2, SHAP~0.54.1 and pandas~3.0.5. All experiments ran on a cloud virtual machine with two Intel Xeon cores at 2.30\,GHz and no GPU. The random seed is fixed (42 unless stated otherwise), and every number in this paper is written by the pipeline to JSON files in the repository rather than copied by hand.
+
+\subsection{Results}
+Table~\ref{tab:repro} compares the reproduction (seed 42) with the reported values. The calibrated hybrid reaches 94.61\% accuracy, 0.90 points above the paper, within the tolerance usually expected of a reproduction. The single models, however, score 4.7 to 11.6 points higher than reported, so the calibrated hybrid's advantage over XGBoost shrinks from 3.95 points to 0.11 points. Since the paper does not list the hyperparameters of its baselines, we cannot attribute this gap; the claim that the hybrid clearly outperforms its components is not reproduced. The federated simulation reaches 93.65\% accuracy (weighted F1 93.70\%), 0.96 points below the centralized model, and the four clients agree closely on feature-importance rankings (mean pairwise Spearman correlation 0.97).
+
+\begin{table}[t]
+\centering
+\caption{Reproduction of the paper protocol (seed 42) versus reported values}
+\label{tab:repro}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Accuracy (\%)} & \multicolumn{2}{c}{Weighted F1 (\%)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Model & Paper~\cite{akand2026} & Ours & Paper~\cite{akand2026} & Ours \\
+\midrule
+Random Forest & 81.38 & 92.99 & 81.25 & 93.02 \\
+CatBoost & 88.49 & 93.41 & 88.76 & 93.49 \\
+XGBoost & 89.76 & 94.50 & 89.79 & 94.57 \\
+LightGBM & 89.13 & 94.56 & 89.37 & 94.64 \\
+Hybrid XGB--LGBM & -- & 94.64 & -- & 94.72 \\
+Hybrid, calibrated & 93.71 & \textbf{94.61} & 93.74 & \textbf{94.69} \\
+\midrule
+Federated (4 clients) & -- & 93.65 & -- & 93.70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Two Leaks in the Evaluation}\label{sec:leaks}
+\subsection{SMOTE before the split}
+Applying SMOTE to the whole dataset before splitting creates synthetic rows by interpolating between real rows that later fall on both sides of the split. In the paper protocol 50.8\% of the test rows are synthetic, and synthetic training rows are built in part from test rows. Scoring only the real rows of that test set still gives 94.67\% accuracy, so the inflation does not come from easy synthetic test rows; it comes from training on rows derived from the test set. The leak-free alternative splits first and applies SMOTE to the training rows only.
+
+\subsection{The ``0''/``0.0'' serialization artifact}
+Edge-IIoTset writes an absent field as the string ``0'' in normal traffic and ``0.0'' in attack traffic~\cite{galal2026}. Numeric columns are unaffected, but the five features that the pipeline label-encodes as text inherit the difference. Table~\ref{tab:artifact} measures, for each of them, the share of rows whose value never occurs in the other group (Normal versus attack). For three features every value is exclusive to one side; mapping both spellings to ``0'' removes almost all of this separation. The artifact is not hidden from the model: by mean $|$SHAP$|$, \texttt{http.request.method} and \texttt{http.request.version} are the two most important XGBoost features and \texttt{mqtt.protoname} is eighth, yet SHAP alone cannot tell whether a feature's contribution reflects traffic behaviour or file provenance.
+
+\begin{table}[t]
+\centering
+\caption{Share of rows whose value never appears in the other group (Normal vs.\ attack), before and after unifying ``0''/``0.0''}
+\label{tab:artifact}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Text feature & As distributed & Spellings unified \\
+\midrule
+\texttt{mqtt.protoname} & 1.000 & 0.008 \\
+\texttt{mqtt.conack.flags} & 1.000 & 0.008 \\
+\texttt{dns.qry.name.len} & 1.000 & 0.000 \\
+\texttt{http.request.method} & 0.394 & 0.046 \\
+\texttt{http.request.version} & 0.394 & 0.046 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Effect on the reported scores}
+We repeat the hybrid experiment (uncalibrated, Table~I settings) with three seeds (7, 42, 2026) under the four combinations of the two fixes (Fig.~\ref{fig:leaks}). With both leaks removed, accuracy falls from \pmval{94.50}{0.12}\% to \pmval{92.95}{0.16}\% and macro-F1 from \pmval{94.58}{0.12}\% to \pmval{92.03}{0.18}\%. Each leak accounts for roughly half of the drop. Macro-F1 falls more than accuracy because the leak-free test set keeps the real class imbalance, in which the smaller and harder attack classes weigh as much as Normal. Isotonic calibration does not change this conclusion (seed 42, leak-free: 92.99\% calibrated versus 92.93\% uncalibrated), so the uncalibrated hybrid, which trains about five times faster, is used in Section~\ref{sec:zeroday}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig2_leaks.pdf}
+\caption{Hybrid XGB--LGBM under the four combinations of the two fixes (mean $\pm$ standard deviation over three seeds; labels give mean accuracy).}
+\label{fig:leaks}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\caption{Unknown-attack detectors, averaged over the 12 held-out attacks (mean $\pm$ std over three seeds). Every threshold accepts $\approx$95\% of known traffic.}
+\label{tab:detectors}
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Detector & Score & \begin{tabular}[c]{@{}c@{}}Unseen attacks flagged\\as unknown (\%) $\uparrow$\end{tabular} & \begin{tabular}[c]{@{}c@{}}Unseen attacks\\missed (\%) $\downarrow$\end{tabular} & \begin{tabular}[c]{@{}c@{}}False alarms on\\Normal (\%) $\downarrow$\end{tabular} & \begin{tabular}[c]{@{}c@{}}Accuracy on accepted\\known traffic (\%) $\uparrow$\end{tabular} & AUROC $\uparrow$ \\
+\midrule
+None (paper) & -- & 0 & \pmval{2.06}{0.39} & \pmval{2.18}{0.10} & \pmval{93.28}{0.08} & -- \\
+MSP~\cite{hendrycks2017} & $1-\max_k p_k$ & \pmval{32.78}{0.85} & \pmval{\textbf{0.98}}{0.25} & \pmval{2.27}{0.11} & \pmval{\textbf{96.01}}{0.06} & \pmval{0.857}{0.002} \\
+Entropy & $-\sum_k p_k\log p_k$ & \pmval{32.39}{0.34} & \pmval{1.02}{0.28} & \pmval{2.19}{0.11} & \pmval{95.98}{0.06} & \pmval{\textbf{0.860}}{0.002} \\
+Margin & $1-(p_{(1)}-p_{(2)})$ & \pmval{34.09}{0.83} & \pmval{1.01}{0.33} & \pmval{2.52}{0.14} & \pmval{95.99}{0.05} & \pmval{0.855}{0.002} \\
+5-NN~\cite{sun2022} & mean distance to 5 nearest & \pmval{\textbf{41.48}}{0.32} & \pmval{2.00}{0.38} & \pmval{13.02}{0.20} & \pmval{92.98}{0.09} & \pmval{0.750}{0.001} \\
+Isolation Forest~\cite{liu2008} & isolation depth & \pmval{5.51}{0.31} & \pmval{2.06}{0.40} & \pmval{21.45}{0.81} & \pmval{93.13}{0.11} & \pmval{0.513}{0.001} \\
+MSP$\lor$5-NN & either test & \pmval{33.08}{1.07} & \pmval{1.30}{0.41} & \pmval{7.83}{0.09} & \pmval{94.43}{0.13} & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Zero-Day Evaluation}\label{sec:zeroday}
+\subsection{Leave-one-attack-out protocol}
+We use the leak-free protocol and fix the artifact. For each seed, the data are split 80/20, and 10\% of the training part is kept aside as a validation set. For each of the 12 attack classes $c$, all rows of $c$ are removed from training and validation, the hybrid is trained on the remaining 12 classes (SMOTE on training rows only), and the model is then shown every row of $c$ (9{,}989 to 14{,}498 rows). This yields 36 folds (Algorithm~\ref{alg:loao}). A detection system that has no notion of ``unknown'' must assign each unseen record to Normal or to a known attack.
+
+\begin{algorithm}[t]
+\caption{Leave-one-attack-out test with an unknown-attack gate}
+\label{alg:loao}
+\small
+\begin{algorithmic}[1]
+\Require data $(X,y)$, attack classes $\mathcal{A}$, seeds $\mathcal{S}$, acceptance rate $q=0.95$, novelty score $s(\cdot)$
+\For{each seed in $\mathcal{S}$}
+  \State $(T,E)\gets$ stratified 80/20 split of $(X,y)$
+  \State $(F,V)\gets$ stratified 90/10 split of $T$
+  \For{each attack $c\in\mathcal{A}$}
+    \State remove class $c$ from $F$ and $V$
+    \State train hybrid $f$ on $\mathrm{SMOTE}(F)$ \Comment{12 known classes}
+    \State $\tau\gets$ $q$-quantile of $s(x)$ over $x\in V$
+    \State $U\gets$ all rows of class $c$; \ $K\gets E$ without class $c$
+    \State flag $x\in U\cup K$ as ``Unknown attack'' if $s(x)>\tau$
+    \State record flagged and missed rates on $U$, false alarms on Normal rows of $K$, AUROC($K$ vs.\ $U$)
+  \EndFor
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Unknown-attack detectors}
+Each detector gives a record $x$ a novelty score $s(x)$; the record is reported as ``Unknown attack'' when $s(x)>\tau$. With $p_k(x)$ the hybrid's class probabilities, we compare: \emph{MSP}, $1-\max_k p_k$~\cite{hendrycks2017}; \emph{entropy}, $-\sum_k p_k\log p_k$; \emph{margin}, $1-(p_{(1)}-p_{(2)})$; \emph{5-NN}, the mean Euclidean distance to the five nearest of 20{,}000 real known training rows~\cite{sun2022}; \emph{Isolation Forest}~\cite{liu2008} fitted on the same rows; and \emph{MSP$\lor$5-NN}, which flags a record if either test does. The threshold $\tau$ is the 95th percentile of $s$ on the validation set (97.5th for each part of the OR rule), so every detector accepts about 95\% of known traffic and the comparison is fair. The test rows are never used to choose $\tau$.
+
+We report the share of unseen-attack records flagged as unknown; the share \emph{missed}, i.e., called Normal and not flagged, which is the case in which no alert is raised; the false-alarm rate on real normal test traffic (predicted as an attack or flagged); and the threshold-free AUROC between unseen and known test records.
+
+\subsection{Results}
+\emph{The closed-set hybrid.} Without a detector, the hybrid calls \pmval{2.06}{0.39}\% of unseen-attack records Normal, and every other unseen record receives a known attack label, which is wrong by construction (Table~\ref{tab:attacks}). The errors are systematic: an unseen Backdoor is called Zero\_Day 93\% of the time, and an unseen DDoS\_TCP is called Port\_Scanning 83\% of the time, so an analyst would receive a confident but wrong diagnosis. The worst missed rates are Uploading (11.48\%), Zero\_Day/Ransomware (4.57\%) and Password (3.92\%).
+
+
+
+\emph{Comparing detectors.} Table~\ref{tab:detectors} shows that the three confidence-based scores perform almost identically. They flag about one third of unseen-attack records, halve missed attacks (2.06\% $\rightarrow$ 0.98\% for MSP), and leave false alarms on normal traffic nearly unchanged (2.18\% $\rightarrow$ 2.19--2.52\%). Because the gate also rejects the known records on which the model is least certain, accuracy on the accepted known traffic rises from 93.28\% to 96.01\%. The largest gain is for Uploading, whose missed rate drops from 11.48\% to 0.84\%. The feature-space detectors are not suitable as a default: 5-NN flags the most unseen records but raises false alarms on 13.0\% of normal traffic, and Isolation Forest is no better than chance (AUROC 0.513). Normal IIoT traffic in Edge-IIoTset is varied enough that ``unusual'' does not imply ``malicious''.
+
+\emph{Complementarity.} Fig.~\ref{fig:attacks} shows that the two families fail on different attacks. Confidence flags all DDoS\_UDP and DDoS\_ICMP records but almost no Port\_Scanning (0.4\%); 5-NN flags 42.9\% of Port\_Scanning, 75.3\% of DDoS\_TCP and 77.6\% of Vulnerability\_scanner, attacks that resemble a known class closely enough that the classifier is confident. A simple OR of the two lowers false alarms relative to 5-NN alone but does not improve on MSP, so combining them effectively requires a per-family rule that we leave to future work.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig3_per_attack.pdf}
+\caption{Share of each unseen attack flagged as ``Unknown attack'' by the confidence (MSP) and nearest-neighbour detectors (mean of three seeds).}
+\label{fig:attacks}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Per-attack LOAO results (mean of three seeds)}
+\label{tab:attacks}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrlcc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Missed (\%)} \\
+\cmidrule(l){4-5}
+Held-out attack & Rows & Mistaken for (share) & No detector & MSP \\
+\midrule
+Backdoor & 10{,}195 & Zero\_Day (93\%) & 0.00 & 0.00 \\
+DDoS\_HTTP & 10{,}561 & SQL\_injection (43\%) & 0.83 & 0.78 \\
+DDoS\_ICMP & 14{,}090 & Zero\_Day (100\%) & 0.00 & 0.00 \\
+DDoS\_TCP & 10{,}247 & Port\_Scanning (83\%) & 0.00 & 0.00 \\
+DDoS\_UDP & 14{,}498 & Zero\_Day (90\%) & 0.00 & 0.00 \\
+Password & 9{,}989 & DDoS\_HTTP (40\%) & 3.92 & 3.65 \\
+Port\_Scanning & 10{,}071 & DDoS\_TCP (50\%) & 2.09 & 1.89 \\
+SQL\_injection & 10{,}311 & DDoS\_HTTP (60\%) & 0.00 & 0.00 \\
+Uploading & 10{,}269 & XSS (40\%) & 11.48 & 0.84 \\
+Vuln.\_scanner & 10{,}076 & Uploading (77\%) & 0.38 & 0.38 \\
+XSS & 10{,}052 & Password (41\%) & 1.41 & 1.08 \\
+Zero\_Day & 10{,}925 & Backdoor (74\%) & 4.57 & 3.09 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{System Architecture, DevOps Pipeline \& Reproducibility}\label{sec:deploy}
+Every number in this paper is regenerated from one Git repository (Fig.~\ref{fig:overview}b). The two fixes of Section~\ref{sec:leaks} are configuration switches, so the paper protocol and the leak-free protocol run from the same code, and the trained model files are versioned with the code so that a deployment needs no retraining.
+
+\subsection{Multi-technology architecture}
+The research model is exposed through three services (Table~\ref{tab:services}). A Next.js~15 interface, exported as static pages and served by nginx, lets a user register, log in, browse the catalog of the 13 traffic classes with real test-set records, submit a record for detection and review past results. It calls a PHP~8.3 REST API (Apache, Composer autoloading) that owns users, bearer-token sessions, the catalog and the stored detection results in SQLite. The PHP API forwards each detection request over the private Docker network to a Python Flask inference service, which evaluates the exported LightGBM detector and returns Normal, the attack type or ``Unknown attack'' with the class probabilities; PHP stores the answer and returns it to the interface. Only the interface and the PHP API are published; the inference service is reachable only from the Docker network, and the PHP API accepts cross-origin requests only from the interface's origin.
+
+\begin{table}[t]
+\centering
+\caption{Services of the deployed platform}
+\label{tab:services}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lp{0.95in}lp{0.95in}@{}}
+\toprule
+Service & Technology & Port & Role \\
+\midrule
+\texttt{frontend} & Next.js 15, nginx & 80 & Login, catalog, detection, history \\
+\texttt{backend-php} & PHP 8.3, Apache, SQLite & 8000 & REST API, users, results, CORS \\
+\texttt{ml-service} & Python, Flask, gunicorn & internal & Inference with the detector \\
+\texttt{ansible} & Ansible, \texttt{community.docker} & -- & Configuration management \\
+\texttt{pipeline} & Python, scikit-learn & -- & Retraining (optional) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The deployed detector is a compact LightGBM model (120 boosting rounds, 1{,}560 trees, 31 leaves) trained with the leak-free protocol and the MSP gate. It reaches 92.97\% accuracy on 31{,}117 real test records (seed 42), sends 4.88\% of known traffic to ``Unknown attack'' and raises false alarms on 2.53\% of normal traffic. Its trees and preprocessing are exported to JSON; the inference service evaluates them in plain Python, and the probabilities match those of LightGBM to within $5\times10^{-11}$. A second exported model omits DDoS\_UDP to demonstrate the unknown-attack answer.
+
+\subsection{Containers and orchestration}
+Each service has its own Dockerfile and \texttt{.dockerignore} (excluding \texttt{vendor/}, \texttt{node\_modules/}, virtual environments, caches and secrets). The PHP and Next.js images use multi-stage builds (Composer and Node.js build stages, then Apache and nginx runtime stages), and the inference service runs as a non-root user. A single \texttt{compose.yaml} defines the services on a custom bridge network with health checks, so the interface starts only after the API is healthy and the API only after the inference service is healthy; \texttt{docker compose up -d --build} builds and starts the platform. Images are tagged with a semantic version (\texttt{1.0.0}) and \texttt{latest}, and all runtime settings (API address, allowed origins, ports, token lifetime, model paths) come from a documented \texttt{.env} file; no secrets are stored in the repository.
+
+\subsection{Decoupled and combined CI/CD pipelines}
+Four GitHub Actions workflows run on the \texttt{main}, \texttt{develop} and \texttt{feature/*} branches (Table~\ref{tab:pipelines}). The backend and frontend pipelines are path-filtered, so a failure in one is reported independently and never marks the other as passed or failed. The combined pipeline starts all containers with Docker Compose and runs 30 API-level end-to-end checks (registration, login, catalog, detection on all 39 example records, the zero-day demo, history, per-user privacy, CORS and metrics) and a Playwright browser test; it also checks that the probabilities returned through PHP equal those computed by Python at training time. Deployment to EC2 is a job of this workflow that depends on the end-to-end job, so it is blocked whenever an assertion fails.
+
+\begin{table}[t]
+\centering
+\caption{GitHub Actions workflows}
+\label{tab:pipelines}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lp{1.85in}@{}}
+\toprule
+Workflow & Steps \\
+\midrule
+\texttt{backend-ci.yml} & Composer install, \texttt{php -l}, PHPStan (level 6), 16 PHPUnit tests, archived build \\
+\texttt{frontend-ci.yml} & \texttt{npm ci}, ESLint, TypeScript check, 9 Vitest tests, production build \\
+\texttt{integration-e2e.yml} & Compose up, 30 API E2E checks, Playwright UI flow, image tags; then deploy to EC2 \\
+\texttt{research-pipeline.yml} & 27 Python tests, full training (accuracy gate 0.90), results site on GitHub Pages \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{AWS EC2 deployment}
+The platform runs on an Ubuntu~24.04 EC2 instance with Docker Engine and the Compose plugin; a setup script installs Docker, adds swap on small instances, clones the repository, writes the \texttt{.env} for the instance's public address and starts the stack. The security group allows inbound traffic only on ports 22 (SSH, restricted to the administrator's address), 80 and 443 (web interface) and 8000 (PHP API). Table~\ref{tab:latency} reports response times measured with \texttt{scripts/measure\_latency.py} (50 requests per endpoint after one warm-up request).
+
+\begin{table}[t]
+\centering
+\caption{Response time in ms (median / 95th percentile, $n=50$)}
+\label{tab:latency}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Request & Dev.\ VM$^{a}$ & AWS EC2 \\
+\midrule
+Web interface (\texttt{GET /}) & 1.0 / 1.2 & \tofill{-- / --} \\
+API health (PHP $\rightarrow$ ML) & 2.4 / 2.9 & \tofill{-- / --} \\
+Catalog & 3.4 / 3.7 & \tofill{-- / --} \\
+Detection (PHP$\rightarrow$ML$\rightarrow$DB) & 10.2 / 11.7 & \tofill{-- / --} \\
+\bottomrule
+\multicolumn{3}{@{}p{\columnwidth}@{}}{\scriptsize $^{a}$Two Xeon cores at 2.30\,GHz, services run without Docker, $n=20$, client on the same machine.}
+\end{tabular}
+\end{table}
+
+\subsection{Configuration management with Ansible}
+An inventory lists the three running application containers and reaches them through the \texttt{community.\allowbreak docker.\allowbreak docker} connection plugin, so no SSH server is needed inside them. One playbook detects each container's package manager (Alpine \texttt{apk} or Debian \texttt{apt}), installs \texttt{curl}, \texttt{htop} and \texttt{net-tools} only where a tool is missing, and verifies that every tool runs. The playbook is idempotent: a second run reports no changes. Ansible itself runs in a container that uses the host's Docker engine, so the same command works on a developer laptop and on EC2.
+
+\section{Discussion}
+\emph{Small leaks change conclusions.} A 1.55-point change in accuracy looks modest, but it is larger than many of the differences on which IIoT IDS papers rank models. In our reproduction the hybrid's margin over XGBoost (0.11 points) is an order of magnitude smaller than the inflation caused by the two leaks, so model comparisons on Edge-IIoTset are only meaningful under a leak-free protocol.
+
+\emph{A class named ``Zero\_Day'' is not zero-day detection.} Three held-out attacks (Backdoor, DDoS\_ICMP and DDoS\_UDP) are mostly predicted as ``Zero\_Day'' (Table~\ref{tab:attacks}). A reader could take this as evidence of zero-day detection, but the class is Ransomware: the classifier uses it as a catch-all for unfamiliar traffic, not because it recognises novelty. The other confusions follow protocol similarity: SQL injection and DDoS\_HTTP both travel over HTTP, and DDoS\_TCP and Port\_Scanning both produce bursts of TCP connection attempts. These are exactly the cases where a confident classifier gives the wrong diagnosis and where a feature-space score helps (Fig.~\ref{fig:attacks}).
+
+\emph{Explanations do not reveal leakage.} SHAP correctly reports that the model relies on the artifact-carrying features, but it cannot say \emph{why} those features are predictive. The check in Table~\ref{tab:artifact}, which counts values that occur in only one group, takes seconds and should be run on every text-encoded feature before training; provenance artifacts are a data problem that model explanations cannot substitute for.
+
+\emph{An unknown answer is cheap.} The MSP gate needs no retraining and no extra model, only a threshold chosen on validation data. At the 95\% operating point it sends about 4.8\% of known traffic to review, which also removes the least reliable predictions. Records flagged as unknown can be labelled by an analyst and added to the training data, which turns the gate into the first step of the adaptive learning loop that~\cite{akand2026} proposes as future work.
+
+\section{Limitations}
+The study uses one dataset and the paper's fixed hyperparameters; tuning on leak-free data might narrow or widen the gaps reported here. Three seeds give small standard deviations but are not a substitute for evaluation on independent captures. The LOAO protocol treats each attack type as novel, while related attacks (e.g., the four DDoS floods) share behaviour, which makes some held-out classes easier than truly new attacks. The 95\% acceptance rate is one operating point; a site that values recall over analyst workload would choose differently. The federated setting is a simulation without communication, privacy attacks or secure aggregation. Finally, the complete study (protocol comparison, 36 LOAO folds and the calibration check) took 102 minutes on two CPU cores, about 71\,s per LOAO training run; these times were not optimised.
+
+\section{Conclusion}
+Re-running a published IIoT intrusion detector showed that its headline accuracy is reproducible but inflated: SMOTE before the split and a ``0''/``0.0'' serialization artifact together add 1.55 points of accuracy and 2.56 points of macro-F1. The model also does not perform zero-day detection as claimed; on held-out attack types it either misses the attack or names the wrong one. A confidence-based ``Unknown attack'' gate is a cheap remedy that halves missed attacks at almost no cost in false alarms, while nearest-neighbour scores cover the attacks that confidence misses. We recommend that IIoT IDS studies split before any resampling, audit text-encoded features for provenance artifacts, and report leave-one-attack-out results whenever they claim zero-day detection. Our code, results and deployment are available at \url{https://github.com/WalijahTariq/FL-XAI-Intrusion-Detection-IIoT}.
+
+\section*{Acknowledgment}
+The author thanks the authors of~\cite{akand2026} for releasing their implementation, on which the reproduction is based, and the creators of Edge-IIoTset~\cite{ferrag2022}.
+
+\IEEEtriggeratref{19}
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,71 @@
+# Installs and verifies the same monitoring / diagnostic tools (curl, htop,
+# net-tools) in every running application container, in one run.
+#
+# Idempotent: a tool that is already present is not installed again, so a
+# second run reports "changed=0".
+#
+# Run (from the project folder, with the stack up):
+#   docker compose --profile ops run --rm ansible
+# or with Ansible installed locally (Linux / EC2 / WSL):
+#   ansible-playbook -i ansible/inventory.ini ansible/install_monitoring.yml
+#
+# The containers run different Linux distributions (nginx on Alpine, PHP and
+# Python on Debian) and some have no Python, so the tasks use the raw module.
+
+- name: Install and verify monitoring tools in all application containers
+  hosts: app_containers
+  gather_facts: false
+  vars:
+    tools: "curl htop netstat"           # commands checked
+    apk_packages: "curl htop net-tools"   # Alpine package names
+    apt_packages: "curl htop net-tools"   # Debian package names
+
+  tasks:
+    - name: Detect the package manager
+      ansible.builtin.raw: |
+        if command -v apk >/dev/null 2>&1; then echo apk
+        elif command -v apt-get >/dev/null 2>&1; then echo apt
+        else echo none; fi
+      register: pkg_manager
+      changed_when: false
+
+    - name: Fail clearly on an unsupported container
+      ansible.builtin.fail:
+        msg: "No apk or apt-get in {{ inventory_hostname }}"
+      when: pkg_manager.stdout | trim == 'none'
+
+    - name: Install missing tools (Alpine / apk)
+      ansible.builtin.raw: |
+        missing=""
+        for t in {{ tools }}; do command -v "$t" >/dev/null 2>&1 || missing="$missing $t"; done
+        if [ -z "$missing" ]; then echo "ALREADY_PRESENT"
+        else apk add --no-cache {{ apk_packages }} >/dev/null && echo "INSTALLED:$missing"; fi
+      register: apk_result
+      changed_when: "'INSTALLED' in apk_result.stdout"
+      when: pkg_manager.stdout | trim == 'apk'
+
+    - name: Install missing tools (Debian / apt)
+      ansible.builtin.raw: |
+        missing=""
+        for t in {{ tools }}; do command -v "$t" >/dev/null 2>&1 || missing="$missing $t"; done
+        if [ -z "$missing" ]; then echo "ALREADY_PRESENT"
+        else
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update -qq >/dev/null && apt-get install -y -qq --no-install-recommends {{ apt_packages }} >/dev/null \
+            && rm -rf /var/lib/apt/lists/* && echo "INSTALLED:$missing"
+        fi
+      register: apt_result
+      changed_when: "'INSTALLED' in apt_result.stdout"
+      when: pkg_manager.stdout | trim == 'apt'
+
+    - name: Verify every tool works
+      ansible.builtin.raw: |
+        curl --version | head -n 1
+        htop --version | head -n 1
+        netstat --version 2>&1 | head -n 1
+      register: verify
+      changed_when: false
+
+    - name: Show versions
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} ({{ pkg_manager.stdout | trim }}): {{ verify.stdout_lines | reject('equalto', '') | list }}"

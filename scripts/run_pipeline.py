@@ -5,12 +5,12 @@ This is the single entry point used by CI (GitHub Actions) and by you locally:
     python scripts/run_pipeline.py
 
 It trains every model with the settings in ``src/config.py``, evaluates them on
-the held-out test set, and writes ``frontend/public/results.json``. The
+the held-out test set, and writes ``artifacts/results.json``. The
 frontend page reads that file, so whatever the code produced is exactly what
 the page shows -- together with the commit and settings that produced it.
 
 It also trains the small detector used by the "Detect attacks" page and writes
-it to ``frontend/public/detector.json`` (skip with --no-detector), and copies
+it to ``artifacts/detector.json`` (skip with --no-detector), and copies
 the summary of the zero-day experiments (``experiments/results/zero_day.json``,
 made by ``python experiments/zero_day.py``) into results.json.
 """
@@ -40,7 +40,7 @@ from sklearn.metrics import classification_report  # noqa: E402
 from src import config, data_loader, detector, evaluation, federated  # noqa: E402
 from src.pipeline import Pipeline  # noqa: E402
 
-DEFAULT_OUTPUT = ROOT / "frontend" / "public" / "results.json"
+DEFAULT_OUTPUT = ROOT / "artifacts" / "results.json"
 DETECTOR_FILE_NAME = "detector.json"   # written next to results.json
 ZERO_DAY_RESULTS = ROOT / "experiments" / "results" / "zero_day.json"
 PACKAGES = ["numpy", "pandas", "scikit-learn", "imbalanced-learn", "xgboost",
@@ -292,9 +292,9 @@ def write_step_summary(results: dict) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--data", type=Path, default=None,
-                        help="Dataset path (default: data/ML-EdgeIIoT-dataset.csv or .csv.gz)")
+                        help="Dataset path (default: dataset/ML-EdgeIIoT-dataset.csv or .csv.gz)")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT,
-                        help="Where to write results.json (default: frontend/public/results.json)")
+                        help="Where to write results.json (default: artifacts/results.json)")
     parser.add_argument("--no-calibration", action="store_true", help="Skip isotonic calibration")
     parser.add_argument("--no-shap", action="store_true", help="Skip SHAP explainability")
     parser.add_argument("--no-federated", action="store_true", help="Skip the federated simulation")

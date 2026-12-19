@@ -11,8 +11,8 @@ from . import config
 def resolve_dataset_path(path=None) -> Path:
     """Return the dataset path, accepting either the plain or gzip-compressed CSV.
 
-    ``data/ML-EdgeIIoT-dataset.csv`` is tried first, then
-    ``data/ML-EdgeIIoT-dataset.csv.gz`` (the compressed copy that is committed
+    ``dataset/ML-EdgeIIoT-dataset.csv`` is tried first, then
+    ``dataset/ML-EdgeIIoT-dataset.csv.gz`` (the compressed copy that is committed
     to git, because GitHub rejects files larger than 100 MB).
     """
     path = Path(path or config.RAW_DATASET_PATH)

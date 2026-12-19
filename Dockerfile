@@ -1,5 +1,5 @@
 # Training pipeline (optional): reproduces the paper and writes the website
-# files frontend/public/results.json and detector.json.
+# files artifacts/results.json and artifacts/detector.json.
 # The image holds only Python and the packages; docker compose mounts the
 # project folder at /project, so it always runs your current code and data.
 FROM python:3.12-slim

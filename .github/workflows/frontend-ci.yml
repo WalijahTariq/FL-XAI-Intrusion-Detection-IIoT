@@ -1,0 +1,68 @@
+# Pipeline 2: Next.js frontend only. Runs when frontend/ changes; a failure here
+# is reported on its own and does not affect the backend pipeline.
+name: Frontend CI (Next.js)
+
+on:
+  push:
+    branches: [main, develop, "feature/**"]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-ci.yml"
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/frontend-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: frontend
+
+jobs:
+  lint-test-build:
+    name: ESLint, TypeScript, unit tests, production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies (npm ci)
+        run: npm ci
+
+      - name: Lint (ESLint, Next.js rules)
+        run: npm run lint
+
+      - name: Type-check (TypeScript)
+        run: npm run typecheck
+
+      - name: Unit tests (Vitest)
+        run: npm test
+
+      - name: Production build (static export)
+        run: npm run build
+
+      - name: Archive the production bundle
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-build
+          path: frontend/out
+          if-no-files-found: error
+          retention-days: 14

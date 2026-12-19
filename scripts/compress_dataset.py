@@ -1,4 +1,4 @@
-"""Compress data/ML-EdgeIIoT-dataset.csv to data/ML-EdgeIIoT-dataset.csv.gz.
+"""Compress dataset/ML-EdgeIIoT-dataset.csv to dataset/ML-EdgeIIoT-dataset.csv.gz.
 
 GitHub rejects any single file larger than 100 MB, so the dataset is committed
 in gzip form. pandas reads the .gz file directly; nothing else changes.
@@ -14,8 +14,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "data" / "ML-EdgeIIoT-dataset.csv"
-DST = ROOT / "data" / "ML-EdgeIIoT-dataset.csv.gz"
+SRC = ROOT / "dataset" / "ML-EdgeIIoT-dataset.csv"
+DST = ROOT / "dataset" / "ML-EdgeIIoT-dataset.csv.gz"
 
 GITHUB_HARD_LIMIT_MB = 100
 GITHUB_WARNING_MB = 50
@@ -39,7 +39,7 @@ def main() -> int:
         return 1
     if dst_mb >= GITHUB_WARNING_MB:
         print("NOTE: GitHub will show a warning for files over 50 MB, but the push will still work.")
-    print("OK: commit data/ML-EdgeIIoT-dataset.csv.gz (the plain .csv stays ignored by git).")
+    print("OK: commit dataset/ML-EdgeIIoT-dataset.csv.gz (the plain .csv stays ignored by git).")
     return 0
 
 

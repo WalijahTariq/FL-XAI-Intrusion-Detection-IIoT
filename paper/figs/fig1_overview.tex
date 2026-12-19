@@ -1,0 +1,53 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{mathptmx}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\definecolor{acc}{HTML}{257DE0}
+\definecolor{acc2}{HTML}{F47230}
+\definecolor{ink}{HTML}{222222}
+\begin{document}
+\begin{tikzpicture}[
+  font=\fontsize{7}{8.4}\selectfont, color=ink,
+  box/.style={draw=ink!70, rounded corners=1.5pt, fill=white, align=center, inner sep=2.6pt, minimum height=5.6mm, text width=#1},
+  box/.default=33mm,
+  new/.style={box=#1, draw=acc2, line width=0.7pt, fill=acc2!8},
+  new/.default=33mm,
+  arr/.style={-{Latex[length=1.6mm]}, draw=ink!75, line width=0.5pt},
+  lane/.style={draw=ink!25, rounded corners=2pt, inner sep=3pt},
+  title/.style={font=\fontsize{7}{8}\selectfont\bfseries, anchor=south west}
+]
+% ---- left lane: evaluation -------------------------------------------------
+\node[box] (data) {Edge-IIoTset ML file\\157{,}800 rows, 63 columns};
+\node[new, below=2.6mm of data] (fix) {Preprocessing $+$ \textbf{``0''/``0.0'' fix}\\13 classes, 45 features};
+\node[new, below=2.6mm of fix] (split) {\textbf{Stratified 80/20 split first}};
+\node[new, below=2.6mm of split] (smote) {SMOTE on \textbf{training rows only}};
+\node[box, below=2.6mm of smote] (model) {Hybrid XGB--LGBM\\(soft voting, Table~I settings)};
+\node[new, below=2.6mm of model] (gate) {\textbf{Unknown-attack gate}\\score $>$ $\tau$ (95\% of known kept)};
+\node[box, below=2.6mm of gate, text width=33mm] (out) {Normal \,/\, attack type \,/\, \textbf{Unknown attack}};
+\foreach \a/\b in {data/fix,fix/split,split/smote,smote/model,model/gate,gate/out} \draw[arr] (\a) -- (\b);
+\draw[arr, acc2, dashed] (split.west) -- ++(-3.2mm,0) |- node[pos=0.25, left, align=right, text=acc2, font=\fontsize{6.3}{7}\selectfont] {LOAO:\\remove\\attack $c$\\from\\training} (model.west);
+% ---- right lane: deployment -----------------------------------------------
+\node[box=35mm, right=9mm of data] (push) {\texttt{git push} (\texttt{main}, \texttt{develop}, \texttt{feature/*})};
+\node[box=10.2mm, below=2.6mm of push.south west, anchor=north west, font=\fontsize{5.6}{6.4}\selectfont] (bci) {backend-ci\\PHPUnit};
+\node[box=10.2mm, below=2.6mm of push.south, anchor=north, font=\fontsize{5.6}{6.4}\selectfont] (fci) {frontend-ci\\lint, build};
+\node[box=10.2mm, below=2.6mm of push.south east, anchor=north east, font=\fontsize{5.6}{6.4}\selectfont] (e2e) {integration\\E2E gate};
+\node[box=35mm, below=7mm of fci] (fe) {Next.js UI (nginx) :80};
+\node[box=35mm, below=2.6mm of fe] (php) {PHP REST API :8000\\users, catalog, results};
+\node[box=35mm, below=2.6mm of php] (ml) {Python ML service (internal)};
+\node[box=35mm, below=5.6mm of ml] (ans) {Ansible playbook $\rightarrow$ all containers};
+\draw[arr] (push.south -| bci) -- (bci);
+\draw[arr] (push.south) -- (fci);
+\draw[arr] (push.south -| e2e) -- (e2e);
+\draw[arr, acc2] (e2e.south) -- ++(0,-1.6mm) -| node[pos=0.75, right, font=\fontsize{5.6}{6}\selectfont, text=acc2] {deploy if passed} ([xshift=6mm]fe.north);
+\draw[arr, acc] (fe) -- node[right, font=\fontsize{5.6}{6}\selectfont] {REST + CORS} (php);
+\draw[arr, acc] (php) -- node[right, font=\fontsize{5.6}{6}\selectfont] {HTTP} (ml);
+\draw[arr] ([xshift=11mm]ans.north) -- ([xshift=11mm]ml.south);
+\begin{scope}[on background layer]
+  \node[lane, fit=(data)(out)(fix), inner xsep=9mm, xshift=-3mm] (L) {};
+  \node[lane, fit=(push)(ans)(bci)(e2e)] (R) {};
+  \node[lane, draw=acc!60, dashed, fit=(fe)(ml), inner sep=2pt] (dc) {};
+\end{scope}
+\node[title] at (L.north west) {(a) Leak-free evaluation and zero-day test};
+\node[title] at (R.north west) {(b) DevOps pipeline and deployment};
+\node[font=\fontsize{5.8}{6}\selectfont, text=acc, anchor=north west] at (dc.south west) {Docker Compose on AWS EC2};
+\end{tikzpicture}
+\end{document}

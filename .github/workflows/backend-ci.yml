@@ -1,0 +1,77 @@
+# Pipeline 1: PHP backend only. Runs when backend-php/ changes; a failure here
+# is reported on its own and does not affect the frontend pipeline.
+name: Backend CI (PHP)
+
+on:
+  push:
+    branches: [main, develop, "feature/**"]
+    paths:
+      - "backend-php/**"
+      - ".github/workflows/backend-ci.yml"
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - "backend-php/**"
+      - ".github/workflows/backend-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: backend-php
+
+jobs:
+  build-and-test:
+    name: Composer, php -l, PHPStan, PHPUnit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up PHP 8.3 with Composer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_sqlite, curl, mbstring, json
+          tools: composer:v2
+          coverage: none
+
+      - name: Validate composer.json
+        run: composer validate --no-check-lock --no-check-publish
+
+      - name: Install dependencies (composer install)
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Syntax check every PHP file (php -l)
+        run: find src public tests -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Static analysis (PHPStan level 6)
+        run: vendor/bin/phpstan analyse --no-progress --error-format=github
+
+      - name: Unit and API tests (PHPUnit)
+        run: |
+          mkdir -p build
+          vendor/bin/phpunit --log-junit build/junit.xml
+
+      - name: Build production package (no dev dependencies)
+        run: |
+          composer install --no-dev --no-interaction --no-progress --optimize-autoloader
+          tar -czf build/backend-php-${{ github.sha }}.tar.gz src public vendor composer.json
+
+      - name: Archive build artifacts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-php-build
+          path: |
+            backend-php/build/*.tar.gz
+            backend-php/build/junit.xml
+          if-no-files-found: warn
+          retention-days: 14
