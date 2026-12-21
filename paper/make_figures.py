@@ -80,3 +80,61 @@ ax.legend(loc="lower center", bbox_to_anchor=(0.42, 1.0), ncol=2, fontsize=6.8, 
           columnspacing=1.0, borderaxespad=0.2)
 save(fig, "fig3_per_attack")
 print("ok")
+
+# ---- Fig. 4 and 5: from artifacts/results.json (paper protocol, seed 42) -----------------
+R = json.load(open(HERE.parent / "artifacts" / "results.json"))
+
+# Fig. 4: confusion matrix of the calibrated hybrid, row-normalised (recall per class)
+import numpy as np
+cm = R["confusion_matrix"]
+labs = [l.replace("Vulnerability_scanner", "Vuln._scan.").replace("SQL_injection", "SQL_inj.")
+         .replace("Port_Scanning", "Port_Scan.").replace("_", " ") for l in cm["labels"]]
+M = np.array(cm["matrix"], dtype=float)
+P = M / M.sum(axis=1, keepdims=True) * 100
+fig, ax = plt.subplots(figsize=(3.45, 3.2))
+im = ax.imshow(P, cmap="Blues", vmin=0, vmax=100)
+for i in range(len(labs)):
+    for j in range(len(labs)):
+        v = P[i, j]
+        if v >= 0.5:
+            ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=5.2,
+                    color="white" if v > 55 else INK)
+ax.set_xticks(range(len(labs)), labs, rotation=60, ha="right", fontsize=5.8)
+ax.set_yticks(range(len(labs)), labs, fontsize=5.8)
+ax.set_xlabel("Predicted class")
+ax.set_ylabel("True class")
+ax.tick_params(length=0)
+for sp in ax.spines.values():
+    sp.set_visible(False)
+cb = fig.colorbar(im, ax=ax, fraction=0.045, pad=0.02)
+cb.ax.tick_params(labelsize=6, length=2)
+cb.set_label("Share of true class (%)", fontsize=6.5)
+cb.outline.set_visible(False)
+save(fig, "fig4_confusion")
+
+# Fig. 5: top-10 mean |SHAP| for XGBoost and LightGBM; artifact-carrying features marked
+ART = {"http.request.method", "http.request.version", "mqtt.protoname", "mqtt.conack.flags", "dns.qry.name.len"}
+fig, axes = plt.subplots(1, 2, figsize=(3.45, 2.35), sharex=False)
+for ax, key, title in zip(axes, ["XGBoost", "LGBM"], ["XGBoost", "LightGBM"]):
+    top = R["shap_top_features"][key][:10][::-1]
+    names = [t["feature"] for t in top]
+    vals = [t["mean_abs_shap"] for t in top]
+    cols = [ORANGE if n in ART else BLUE for n in names]
+    hat = ["////" if n in ART else "" for n in names]
+    bars = ax.barh(range(len(names)), vals, color=cols, edgecolor="white", lw=0.5, height=0.7)
+    for b, h_ in zip(bars, hat):
+        b.set_hatch(h_)
+    ax.set_yticks(range(len(names)), names, fontsize=5.8)
+    ax.set_title(title, fontsize=7.5, pad=3)
+    ax.set_xlabel("Mean |SHAP|", fontsize=6.5)
+    ax.tick_params(axis="x", labelsize=6)
+    ax.grid(axis="x", color=GRID, lw=0.5)
+    ax.set_axisbelow(True)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+from matplotlib.patches import Patch
+fig.legend(handles=[Patch(facecolor=ORANGE, hatch="////", edgecolor="white", label="Carries the “0”/“0.0” artifact"),
+                    Patch(facecolor=BLUE, label="Other feature")],
+           loc="lower center", bbox_to_anchor=(0.5, -0.06), ncol=2, fontsize=6.3, handlelength=1.3)
+fig.tight_layout(w_pad=0.6, rect=(0, 0.06, 1, 1))
+save(fig, "fig5_shap")

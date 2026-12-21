@@ -58,24 +58,72 @@ Fig.~\ref{fig:overview} summarises the evaluation pipeline and its deployment.
 \end{figure}
 
 \section{Related Work}
-\emph{IIoT intrusion detection.} Edge-IIoTset~\cite{ferrag2022} was collected on a seven-layer IoT/IIoT testbed and provides 14 attack types plus normal traffic, with a 157{,}800-row file for machine-learning use and support for centralized and federated learning. Tree ensembles such as Random Forest~\cite{breiman2001}, CatBoost~\cite{prokhorenkova2018}, XGBoost and LightGBM are common baselines on it. Federated learning~\cite{mcmahan2017} keeps traffic at each site, and non-IID client data are usually simulated with a Dirichlet partition~\cite{hsu2019}; Anwer \emph{et al.}~\cite{anwer2025}, for example, combine federated training with LSTM models for IIoT intrusion detection. Explainable AI is increasingly used to make IDS decisions transparent to analysts~\cite{mohale2025}, and SHAP~\cite{lundberg2017} is the most common choice for tree ensembles.
+\emph{IIoT intrusion detection.} Public IoT intrusion benchmarks have grown from botnet captures such as N-BaIoT~\cite{meidan2018} and Bot-IoT~\cite{koroniotis2019} to heterogeneous telemetry and network data such as TON\_IoT~\cite{alsaedi2020} and CICIoT2023~\cite{neto2023}; unsupervised detectors such as Kitsune~\cite{mirsky2018} learn normal traffic online with autoencoders. Edge-IIoTset~\cite{ferrag2022} was collected on a seven-layer IoT/IIoT testbed and provides 14 attack types plus normal traffic, with a 157{,}800-row file for machine-learning use and support for centralized and federated learning. Tree ensembles such as Random Forest~\cite{breiman2001}, CatBoost~\cite{prokhorenkova2018}, XGBoost and LightGBM are common baselines on it. Federated learning~\cite{mcmahan2017} keeps traffic at each site, and non-IID client data are usually simulated with a Dirichlet partition~\cite{hsu2019}. Ferrag \emph{et al.}~\cite{ferrag2021} showed experimentally that federated deep models can match centralized ones on IoT traffic, and Campos \emph{et al.}~\cite{campos2022} reviewed federated IDS for IoT and found that non-IID data strongly affect results; Anwer \emph{et al.}~\cite{anwer2025}, for example, combine federated training with LSTM models for IIoT intrusion detection. Explainable AI is increasingly used to make IDS decisions transparent to analysts~\cite{mohale2025}. Wang \emph{et al.}~\cite{wang2020} first applied SHAP~\cite{lundberg2017} to explain an IDS, and SHAP and LIME~\cite{ribeiro2016} are now the most common choices.
 
-\emph{Pitfalls in learning-based security.} Arp \emph{et al.}~\cite{arp2022} found data snooping, spurious correlations and inappropriate baselines to be widespread in security papers. Kapoor and Narayanan~\cite{kapoor2023} showed that leakage, including preprocessing fitted on test data, affects hundreds of ML-based studies. Dataset artifacts are a specific risk for IDS benchmarks: Engelen \emph{et al.}~\cite{engelen2021} documented labelling and feature-extraction errors in CICIDS2017, and Galal~\cite{galal2026} recently reported that Edge-IIoTset serializes an absent protocol field as ``0'' in normal rows and ``0.0'' in attack rows, so the spelling reveals the source file.
+\emph{Pitfalls in learning-based security.} Reproducibility of ML research is itself a recognised problem~\cite{pineau2021}. Arp \emph{et al.}~\cite{arp2022} found data snooping, spurious correlations and inappropriate baselines to be widespread in security papers. Kapoor and Narayanan~\cite{kapoor2023} showed that leakage, including preprocessing fitted on test data, affects hundreds of ML-based studies. Dataset artifacts are a specific risk for IDS benchmarks: Engelen \emph{et al.}~\cite{engelen2021} documented labelling and feature-extraction errors in CICIDS2017, and Galal~\cite{galal2026} recently reported that Edge-IIoTset serializes an absent protocol field as ``0'' in normal rows and ``0.0'' in attack rows, so the spelling reveals the source file.
 
-\emph{Zero-day and open-set detection.} Sommer and Paxson~\cite{sommer2010} argued that IDS operate outside the closed world assumed by classifiers. Open-set recognition~\cite{scheirer2013} formalises rejecting inputs from unknown classes. Simple post-hoc scores are strong baselines: the maximum softmax probability (MSP)~\cite{hendrycks2017}, distances to nearest training neighbours~\cite{sun2022}, and Isolation Forest~\cite{liu2008}. Zero-day IDS studies typically hold out attack types during training~\cite{hindy2020}, which is the protocol we adopt, and recent work treats novel-attack detection as a continual-learning problem~\cite{fuhrman2025}. In contrast to these studies, we do not propose a new detector; we ask whether a published closed-set framework supports its zero-day claim, and which simple post-hoc scores close the gap.
+\emph{Zero-day and open-set detection.} Sommer and Paxson~\cite{sommer2010} argued that IDS operate outside the closed world assumed by classifiers. Open-set recognition~\cite{scheirer2013} formalises rejecting inputs from unknown classes. Simple post-hoc scores are strong baselines: the maximum softmax probability (MSP)~\cite{hendrycks2017}, temperature-scaled and perturbed confidence (ODIN)~\cite{liang2018}, class-conditional Mahalanobis distances~\cite{lee2018}, energy scores~\cite{liu2020}, distances to nearest training neighbours~\cite{sun2022}, and Isolation Forest~\cite{liu2008}. We use the scores that need only class probabilities or input features, since our classifier is a tree ensemble without the logits or hidden layers that ODIN, Mahalanobis and energy scores use. Zero-day IDS studies typically hold out attack types during training~\cite{hindy2020}, which is the protocol we adopt, and recent work treats novel-attack detection as a continual-learning problem~\cite{fuhrman2025}. In contrast to these studies, we do not propose a new detector; we ask whether a published closed-set framework supports its zero-day claim, and which simple post-hoc scores close the gap.
+
+\emph{DevOps and MLOps.} Continuous integration, delivery and deployment shorten release cycles but require automated tests and pipelines that fail early~\cite{shahin2017}. ML systems add data and model dependencies on top of code, which Sculley \emph{et al.}~\cite{sculley2015} describe as hidden technical debt, and MLOps extends DevOps with versioned data, models and automated retraining~\cite{kreuzberger2023}. Containers make such systems portable across machines~\cite{merkel2014}. Research IDS prototypes are rarely released with these practices, which makes their reported results hard to re-run; Section~\ref{sec:deploy} applies them to the reproduction.
+
+\section{Problem Formulation and Threat Model}\label{sec:problem}
+\subsection{Threat model}
+We consider an IIoT site in which field devices (sensors, actuators and controllers) communicate with edge gateways over TCP/IP, MQTT, Modbus, HTTP and DNS, as in the Edge-IIoTset testbed~\cite{ferrag2022}. The IDS runs at the edge and observes packet-level features extracted from the traffic passing the gateway. The adversary is an external or compromised host on the same network who launches one of the attack families present in the dataset: distributed denial of service (TCP SYN, UDP, ICMP and HTTP floods), information gathering (port scanning and vulnerability scanning), injection (SQL injection, cross-site scripting and malicious file uploading) and malware (backdoor, password cracking and ransomware)~\cite{ferrag2022}. A \emph{zero-day} attack is an attack type whose traffic was not available when the model was trained. We do not consider adversaries who craft traffic to evade the model or who poison the federated training process; both are important but separate problems. The IDS is expected to raise an alert for every attack, to name the attack type when it is known, and to say ``Unknown attack'' rather than guess when the traffic does not match any known type.
+
+\subsection{Problem formulation}
+Each record is a feature vector $\mathbf{x}\in\mathbb{R}^{d}$ ($d=45$) with a label $y\in\mathcal{Y}=\{\text{Normal}\}\cup\mathcal{A}$, where $\mathcal{A}$ holds the $|\mathcal{A}|=12$ attack classes. A closed-set classifier outputs class probabilities $p_k(\mathbf{x})$, $k\in\mathcal{Y}$. The soft-voting hybrid averages the probabilities of its two members,
+\begin{equation}
+p_k(\mathbf{x})=\tfrac{1}{2}\bigl(p_k^{\mathrm{XGB}}(\mathbf{x})+p_k^{\mathrm{LGBM}}(\mathbf{x})\bigr),\qquad \hat{y}=\arg\max_{k} p_k(\mathbf{x}).
+\end{equation}
+An open-set detector adds a novelty score $s(\mathbf{x})$ and a threshold $\tau$:
+\begin{equation}
+\hat{y}_{\mathrm{open}}(\mathbf{x})=\begin{cases}\text{Unknown attack}, & s(\mathbf{x})>\tau,\\ \hat{y}(\mathbf{x}), & \text{otherwise.}\end{cases}
+\end{equation}
+Closed-set performance is reported as accuracy and as macro-F1,
+\begin{equation}
+\mathrm{F1}_{\mathrm{macro}}=\frac{1}{|\mathcal{Y}|}\sum_{k\in\mathcal{Y}}\frac{2\,P_k R_k}{P_k+R_k},
+\end{equation}
+where $P_k$ and $R_k$ are the precision and recall of class $k$; macro-F1 weighs every class equally and is therefore sensitive to the small and hard attack classes. For a held-out attack $c$ with unseen records $U_c$, the \emph{missed rate} is the share of $U_c$ that is predicted Normal and not flagged, i.e., the records for which no alert is raised:
+\begin{equation}
+\mathrm{Missed}(c)=\frac{\bigl|\{\mathbf{x}\in U_c:\hat{y}_{\mathrm{open}}(\mathbf{x})=\text{Normal}\}\bigr|}{|U_c|}.
+\end{equation}
+The \emph{false-alarm rate} is the share of real normal test records that are predicted as an attack or flagged as unknown. A useful detector lowers the missed rate without raising the false-alarm rate.
 
 \section{Reproduction of the Original Framework}\label{sec:repro}
 \subsection{Data and preprocessing}
 We use the Edge-IIoTset ML file (157{,}800 rows, 63 columns). Following~\cite{akand2026}, MITM and Fingerprinting are dropped as under-represented, Ransomware is relabelled ``Zero\_Day'', and identifiers and payload columns are removed. After cleaning, 155{,}585 rows, 13 classes and 45 features remain (24{,}301 Normal; 9{,}989 to 14{,}498 rows per attack). Text features are label-encoded and all features are standardised. SMOTE ($k=5$) balances every class, and the data are split 80/20 with stratification.
 
 \subsection{Models}
-We train Random Forest, CatBoost, XGBoost and LightGBM, and the hybrid that averages the class probabilities of XGBoost and LightGBM, using the hyperparameters in Table~I of~\cite{akand2026} (XGBoost: 215 trees, depth 15, learning rate 0.101; LightGBM: 291 trees, 74 leaves, learning rate 0.077). The hybrid is calibrated with isotonic regression~\cite{zadrozny2002} (5-fold). The federated setting is simulated with four clients drawn from a Dirichlet partition ($\alpha=0.5$) whose hybrid models are combined by probability averaging. SHAP values are computed for XGBoost.
+We train Random Forest, CatBoost, XGBoost and LightGBM, and the hybrid that averages the class probabilities of XGBoost and LightGBM, using the hyperparameters in Table~I of~\cite{akand2026}, listed in full in Table~\ref{tab:hparams}. The hybrid is calibrated with isotonic regression~\cite{zadrozny2002} (5-fold). The federated setting is simulated with four clients drawn from a Dirichlet partition ($\alpha=0.5$) whose hybrid models are combined by probability averaging. SHAP values~\cite{lundberg2017} are computed with the tree explainer for both XGBoost and LightGBM on a sample of test records.
+
+\begin{table}[t]
+\centering
+\caption{Hyperparameters of the hybrid's members (from~\cite{akand2026})}
+\label{tab:hparams}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & XGBoost & LightGBM \\
+\midrule
+Trees (\texttt{n\_estimators}) & 215 & 291 \\
+Learning rate & 0.101 & 0.077 \\
+Tree size & depth $\le$ 15 & 74 leaves \\
+Row subsample & 0.884 & 0.622 \\
+Column subsample & 0.809 & 0.898 \\
+Regularisation & $\gamma=0.187$ & $\alpha=0.027$, $\lambda=0.013$ \\
+Min.\ child weight & 3 & -- \\
+Min.\ samples per leaf & -- & 24 \\
+Objective & \texttt{multi:softprob} & \texttt{multiclass} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Implementation}
 The pipeline uses Python~3.12 with scikit-learn~1.9.1, XGBoost~3.4.1, LightGBM~4.7.0, imbalanced-learn~0.14.2, SHAP~0.54.1 and pandas~3.0.5. All experiments ran on a cloud virtual machine with two Intel Xeon cores at 2.30\,GHz and no GPU. The random seed is fixed (42 unless stated otherwise), and every number in this paper is written by the pipeline to JSON files in the repository rather than copied by hand.
 
 \subsection{Results}
-Table~\ref{tab:repro} compares the reproduction (seed 42) with the reported values. The calibrated hybrid reaches 94.61\% accuracy, 0.90 points above the paper, within the tolerance usually expected of a reproduction. The single models, however, score 4.7 to 11.6 points higher than reported, so the calibrated hybrid's advantage over XGBoost shrinks from 3.95 points to 0.11 points. Since the paper does not list the hyperparameters of its baselines, we cannot attribute this gap; the claim that the hybrid clearly outperforms its components is not reproduced. The federated simulation reaches 93.65\% accuracy (weighted F1 93.70\%), 0.96 points below the centralized model, and the four clients agree closely on feature-importance rankings (mean pairwise Spearman correlation 0.97).
+Table~\ref{tab:repro} compares the reproduction (seed 42) with the reported values. The calibrated hybrid reaches 94.61\% accuracy, 0.90 points above the paper, within the tolerance usually expected of a reproduction. The single models, however, score 4.7 to 11.6 points higher than reported, so the calibrated hybrid's advantage over XGBoost shrinks from 3.95 points to 0.11 points. Since the paper does not list the hyperparameters of its baselines, we cannot attribute this gap; the claim that the hybrid clearly outperforms its components is not reproduced. The federated simulation is analysed below.
 
 \begin{table}[t]
 \centering
@@ -101,12 +149,86 @@ Federated (4 clients) & -- & 93.65 & -- & 93.70 \\
 \end{tabular}
 \end{table}
 
+\subsection{Per-class behaviour}
+Table~\ref{tab:perclass} and Fig.~\ref{fig:confusion} break the calibrated hybrid's result down by class. Normal traffic and the three volumetric floods (DDoS\_ICMP, DDoS\_TCP and DDoS\_UDP) are recognised perfectly, because their packet-level signatures (protocol, flags and rates) are distinctive. The errors are concentrated in the application-layer attacks that travel over HTTP: Password (F1 88.79\%), SQL injection (88.75\%) and XSS (92.06\%) are each confused with DDoS\_HTTP in 8--9\% of cases, which in turn gives DDoS\_HTTP the lowest precision (75.10\%). Port scanning and Ransomware (``Zero\_Day'') are confused with each other in 4--5\% of cases. These are the same pairs that dominate the zero-day confusions in Section~\ref{sec:zeroday}, which suggests that the features describe the transport protocol well and the application payload poorly.
+
+\begin{table}[t]
+\centering
+\caption{Per-class results of the calibrated hybrid (paper protocol, seed 42). Rows: records after cleaning, before SMOTE}
+\label{tab:perclass}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrccc@{}}
+\toprule
+Class & Rows & Precision (\%) & Recall (\%) & F1 (\%) \\
+\midrule
+Normal & 24{,}301 & 100.00 & 100.00 & 100.00 \\
+Backdoor & 10{,}195 & 99.01 & 94.96 & 96.94 \\
+DDoS\_HTTP & 10{,}561 & 75.10 & 95.06 & 83.91 \\
+DDoS\_ICMP & 14{,}090 & 100.00 & 100.00 & 100.00 \\
+DDoS\_TCP & 10{,}247 & 100.00 & 100.00 & 100.00 \\
+DDoS\_UDP & 14{,}498 & 100.00 & 100.00 & 100.00 \\
+Password & 9{,}989 & 92.41 & 85.44 & 88.79 \\
+Port\_Scanning & 10{,}071 & 94.16 & 96.26 & 95.20 \\
+SQL\_injection & 10{,}311 & 91.02 & 86.58 & 88.75 \\
+Uploading & 10{,}269 & 96.65 & 90.78 & 93.62 \\
+Vuln.\_scanner & 10{,}076 & 99.43 & 97.22 & 98.31 \\
+XSS & 10{,}052 & 94.93 & 89.36 & 92.06 \\
+Zero\_Day (Ransomware) & 10{,}925 & 92.59 & 94.32 & 93.45 \\
+\midrule
+Macro average & 155{,}585 & & & 94.69 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig4_confusion.pdf}
+\caption{Confusion matrix of the calibrated hybrid (paper protocol, seed 42), normalised by true class; cells below 0.5\% are left blank.}
+\label{fig:confusion}
+\end{figure}
+
+\subsection{Computational cost}
+Table~\ref{tab:cost} reports training time, prediction time per record and model memory, measured on the same two-core machine. All models classify a record in well under a millisecond, so prediction cost is not a constraint at the edge. The hybrid pays for its small accuracy gain with the sum of its members' costs: it trains in 94\,s, about 3.5 times longer than Random Forest, and needs 0.19\,ms per record, five times more than XGBoost alone. CatBoost is the fastest and smallest model at prediction time (0.002\,ms, 0.5\,MB) but the slowest to train. Random Forest is the largest model in memory (30.7\,MB) because its trees are grown to full depth.
+
+\begin{table}[t]
+\centering
+\caption{Computational cost (two Xeon cores at 2.30\,GHz, no GPU)}
+\label{tab:cost}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & Training (s) & Prediction (ms/record) & Memory (MB) \\
+\midrule
+Random Forest & 27.1 & 0.014 & 30.7 \\
+CatBoost & 201.6 & 0.002 & 0.5 \\
+XGBoost & 50.6 & 0.034 & 3.6 \\
+LightGBM & 43.9 & 0.170 & 7.4 \\
+Hybrid XGB--LGBM & 94.5 & 0.191 & 15.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Explanations}
+Fig.~\ref{fig:shap} shows the ten features with the largest mean absolute SHAP value for each member of the hybrid. The two models agree closely: eight of the ten features are shared, and both rank \texttt{http.request.method} and \texttt{http.request.version} first and second, followed by \texttt{tcp.ack} and \texttt{tcp.dstport}. At first sight this is a plausible explanation, since HTTP fields separate the web attacks and TCP fields separate floods and scans. Section~\ref{sec:leaks} shows, however, that the two top features and \texttt{mqtt.protoname} carry a serialization artifact that reveals whether a row came from a normal or an attack capture. The explanation is faithful to the model; it is the model that has learned a shortcut.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig5_shap.pdf}
+\caption{Top-10 features by mean $|$SHAP$|$ for the two members of the hybrid (paper protocol). Hatched bars are text features that carry the ``0''/``0.0'' serialization artifact (Section~\ref{sec:leaks}).}
+\label{fig:shap}
+\end{figure}
+
+\subsection{Federated simulation}
+The Dirichlet partition with $\alpha=0.5$ gives four clients of unequal size (55{,}198, 69{,}406, 66{,}899 and 61{,}227 training rows) and unequal class mixes, so each client sees some attack types much more often than others. Each client trains its own hybrid, and the global model averages their class probabilities. The global model reaches 93.65\% accuracy and 93.70\% weighted F1, 0.96 and 0.99 points below the centralized calibrated hybrid (Table~\ref{tab:repro}). The cost of keeping data at the sites is therefore about one point of accuracy in this setting. The clients' SHAP-based feature rankings agree closely (mean pairwise Spearman correlation 0.97), so the explanation a site receives does not depend much on which site trained the model. Because the simulation averages predictions once instead of exchanging model updates over several rounds, it does not measure communication cost or the effect of client drift.
+
 \section{Two Leaks in the Evaluation}\label{sec:leaks}
 \subsection{SMOTE before the split}
 Applying SMOTE to the whole dataset before splitting creates synthetic rows by interpolating between real rows that later fall on both sides of the split. In the paper protocol 50.8\% of the test rows are synthetic, and synthetic training rows are built in part from test rows. Scoring only the real rows of that test set still gives 94.67\% accuracy, so the inflation does not come from easy synthetic test rows; it comes from training on rows derived from the test set. The leak-free alternative splits first and applies SMOTE to the training rows only.
 
 \subsection{The ``0''/``0.0'' serialization artifact}
-Edge-IIoTset writes an absent field as the string ``0'' in normal traffic and ``0.0'' in attack traffic~\cite{galal2026}. Numeric columns are unaffected, but the five features that the pipeline label-encodes as text inherit the difference. Table~\ref{tab:artifact} measures, for each of them, the share of rows whose value never occurs in the other group (Normal versus attack). For three features every value is exclusive to one side; mapping both spellings to ``0'' removes almost all of this separation. The artifact is not hidden from the model: by mean $|$SHAP$|$, \texttt{http.request.method} and \texttt{http.request.version} are the two most important XGBoost features and \texttt{mqtt.protoname} is eighth, yet SHAP alone cannot tell whether a feature's contribution reflects traffic behaviour or file provenance.
+Edge-IIoTset writes an absent field as the string ``0'' in normal traffic and ``0.0'' in attack traffic~\cite{galal2026}. Numeric columns are unaffected, but the five features that the pipeline label-encodes as text inherit the difference. Table~\ref{tab:artifact} measures, for each of them, the share of rows whose value never occurs in the other group (Normal versus attack). For three features every value is exclusive to one side; mapping both spellings to ``0'' removes almost all of this separation. The artifact is not hidden from the model: by mean $|$SHAP$|$, \texttt{http.request.method} and \texttt{http.request.version} are the two most important features of both members and \texttt{mqtt.protoname} is eighth or ninth (Fig.~\ref{fig:shap}), yet SHAP alone cannot tell whether a feature's contribution reflects traffic behaviour or file provenance.
 
 \begin{table}[t]
 \centering
@@ -249,7 +371,7 @@ Service & Technology & Port & Role \\
 \texttt{frontend} & Next.js 15, nginx & 80 & Login, catalog, detection, history \\
 \texttt{backend-php} & PHP 8.3, Apache, SQLite & 8000 & REST API, users, results, CORS \\
 \texttt{ml-service} & Python, Flask, gunicorn & internal & Inference with the detector \\
-\texttt{ansible} & Ansible, \texttt{community.docker} & -- & Configuration management \\
+\texttt{ansible} & Ansible & -- & Configuration management \\
 \texttt{pipeline} & Python, scikit-learn & -- & Retraining (optional) \\
 \bottomrule
 \end{tabular}
@@ -257,8 +379,34 @@ Service & Technology & Port & Role \\
 
 The deployed detector is a compact LightGBM model (120 boosting rounds, 1{,}560 trees, 31 leaves) trained with the leak-free protocol and the MSP gate. It reaches 92.97\% accuracy on 31{,}117 real test records (seed 42), sends 4.88\% of known traffic to ``Unknown attack'' and raises false alarms on 2.53\% of normal traffic. Its trees and preprocessing are exported to JSON; the inference service evaluates them in plain Python, and the probabilities match those of LightGBM to within $5\times10^{-11}$. A second exported model omits DDoS\_UDP to demonstrate the unknown-attack answer.
 
+\emph{REST API.} Table~\ref{tab:api} lists the endpoints of the PHP API. Requests and responses are JSON; protected endpoints require an \texttt{Authorization: Bearer} token issued at registration or login. A detection request names either one of the 39 real test records in the catalog or a complete 45-value record, and the response contains the verdict, the class ranking and the identifier of the stored result.
+
+\begin{table}[t]
+\centering
+\caption{REST API of the PHP backend (\checkmark: bearer token required)}
+\label{tab:api}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcp{1.15in}@{}}
+\toprule
+Method & Path & Auth & Purpose \\
+\midrule
+GET & \texttt{/api/health} & & PHP, database and ML-service status \\
+POST & \texttt{/api/auth/register} & & Create account, return token \\
+POST & \texttt{/api/auth/login} & & Return token \\
+GET & \texttt{/api/auth/me} & \checkmark & Current user \\
+POST & \texttt{/api/auth/logout} & \checkmark & Revoke token \\
+GET & \texttt{/api/catalog[/\{id\}]} & & 13 traffic classes, details \\
+GET & \texttt{/api/samples[/\{id\}]} & & Real example records \\
+GET & \texttt{/api/model}, \texttt{/api/metrics} & & Detector and research results \\
+POST & \texttt{/api/detections} & \checkmark & Run and store a detection \\
+GET & \texttt{/api/detections[/\{id\}]} & \checkmark & The user's own results \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Containers and orchestration}
-Each service has its own Dockerfile and \texttt{.dockerignore} (excluding \texttt{vendor/}, \texttt{node\_modules/}, virtual environments, caches and secrets). The PHP and Next.js images use multi-stage builds (Composer and Node.js build stages, then Apache and nginx runtime stages), and the inference service runs as a non-root user. A single \texttt{compose.yaml} defines the services on a custom bridge network with health checks, so the interface starts only after the API is healthy and the API only after the inference service is healthy; \texttt{docker compose up -d --build} builds and starts the platform. Images are tagged with a semantic version (\texttt{1.0.0}) and \texttt{latest}, and all runtime settings (API address, allowed origins, ports, token lifetime, model paths) come from a documented \texttt{.env} file; no secrets are stored in the repository.
+Following common MLOps practice~\cite{kreuzberger2023}, code, configuration and model files are versioned together and every service is containerised~\cite{merkel2014}. Each service has its own Dockerfile and \texttt{.dockerignore} (excluding \texttt{vendor/}, \texttt{node\_modules/}, virtual environments, caches and secrets). The PHP and Next.js images use multi-stage builds (Composer and Node.js build stages, then Apache and nginx runtime stages), and the inference service runs as a non-root user. A single \texttt{compose.yaml} defines the services on a custom bridge network with health checks, so the interface starts only after the API is healthy and the API only after the inference service is healthy; \texttt{docker compose up -d --build} builds and starts the platform. Images are tagged with a semantic version (\texttt{1.0.0}) and \texttt{latest}, and all runtime settings (API address, allowed origins, ports, token lifetime, model paths) come from a documented \texttt{.env} file; no secrets are stored in the repository.
 
 \subsection{Decoupled and combined CI/CD pipelines}
 Four GitHub Actions workflows run on the \texttt{main}, \texttt{develop} and \texttt{feature/*} branches (Table~\ref{tab:pipelines}). The backend and frontend pipelines are path-filtered, so a failure in one is reported independently and never marks the other as passed or failed. The combined pipeline starts all containers with Docker Compose and runs 30 API-level end-to-end checks (registration, login, catalog, detection on all 39 example records, the zero-day demo, history, per-user privacy, CORS and metrics) and a Playwright browser test; it also checks that the probabilities returned through PHP equal those computed by Python at training time. Deployment to EC2 is a job of this workflow that depends on the end-to-end job, so it is blocked whenever an assertion fails.
@@ -282,7 +430,7 @@ Workflow & Steps \\
 \end{table}
 
 \subsection{AWS EC2 deployment}
-The platform runs on an Ubuntu~24.04 EC2 instance with Docker Engine and the Compose plugin; a setup script installs Docker, adds swap on small instances, clones the repository, writes the \texttt{.env} for the instance's public address and starts the stack. The security group allows inbound traffic only on ports 22 (SSH, restricted to the administrator's address), 80 and 443 (web interface) and 8000 (PHP API). Table~\ref{tab:latency} reports response times measured with \texttt{scripts/measure\_latency.py} (50 requests per endpoint after one warm-up request).
+The platform runs on a \texttt{t3.micro} EC2 instance (2 vCPUs, 1\,GiB memory, 20\,GiB gp3 storage) with Ubuntu~24.04 in the \texttt{ap-southeast-2} region, with Docker Engine and the Compose plugin; a setup script installs Docker, adds swap on small instances, clones the repository, writes the \texttt{.env} for the instance's public address and starts the stack. On this instance the three images were built in about 106\,s and all three containers reported healthy within 23\,s of starting. The security group allows inbound traffic only on ports 22 (SSH, restricted to the administrator's address), 80 and 443 (web interface) and 8000 (PHP API). Table~\ref{tab:latency} reports response times measured with \texttt{scripts/measure\_latency.py} (50 requests per endpoint after one warm-up request). From a client in Pakistan, every endpoint takes about 385--404\,ms at the median, and even the static home page takes 385\,ms, so the time is dominated by the network round trip to the Sydney region. Server-side work adds little: a detection, which passes through PHP, the inference service and SQLite, is only about 19\,ms slower at the median than the static page, close to the 10\,ms measured on the development machine. Hosting in a region near the users would remove most of the delay.
 
 \begin{table}[t]
 \centering
@@ -294,17 +442,23 @@ The platform runs on an Ubuntu~24.04 EC2 instance with Docker Engine and the Com
 \toprule
 Request & Dev.\ VM$^{a}$ & AWS EC2 \\
 \midrule
-Web interface (\texttt{GET /}) & 1.0 / 1.2 & \tofill{-- / --} \\
-API health (PHP $\rightarrow$ ML) & 2.4 / 2.9 & \tofill{-- / --} \\
-Catalog & 3.4 / 3.7 & \tofill{-- / --} \\
-Detection (PHP$\rightarrow$ML$\rightarrow$DB) & 10.2 / 11.7 & \tofill{-- / --} \\
+Web interface (\texttt{GET /}) & 1.0 / 1.2 & 385.3 / 411.4 \\
+API health (PHP $\rightarrow$ ML) & 2.4 / 2.9 & 388.6 / 419.4 \\
+Catalog & 3.4 / 3.7 & 389.1 / 404.6 \\
+Detection (PHP$\rightarrow$ML$\rightarrow$DB) & 10.2 / 11.7 & 403.9 / 517.9 \\
 \bottomrule
-\multicolumn{3}{@{}p{\columnwidth}@{}}{\scriptsize $^{a}$Two Xeon cores at 2.30\,GHz, services run without Docker, $n=20$, client on the same machine.}
+\multicolumn{3}{@{}p{\columnwidth}@{}}{\scriptsize $^{a}$Two Xeon cores at 2.30\,GHz, services run without Docker, $n=20$, client on the same machine. AWS: client in Islamabad, Pakistan, over the public Internet to \texttt{ap-southeast-2}.}
 \end{tabular}
 \end{table}
 
 \subsection{Configuration management with Ansible}
-An inventory lists the three running application containers and reaches them through the \texttt{community.\allowbreak docker.\allowbreak docker} connection plugin, so no SSH server is needed inside them. One playbook detects each container's package manager (Alpine \texttt{apk} or Debian \texttt{apt}), installs \texttt{curl}, \texttt{htop} and \texttt{net-tools} only where a tool is missing, and verifies that every tool runs. The playbook is idempotent: a second run reports no changes. Ansible itself runs in a container that uses the host's Docker engine, so the same command works on a developer laptop and on EC2.
+An inventory lists the three running application containers and reaches them through the \texttt{community.\allowbreak docker.\allowbreak docker} connection plugin, so no SSH server is needed inside them. One playbook detects each container's package manager (Alpine \texttt{apk} or Debian \texttt{apt}), installs \texttt{curl}, \texttt{htop} and \texttt{net-tools} only where a tool is missing, and verifies that every tool runs. The playbook is idempotent: on EC2 the first run reported one change per container (\texttt{changed=1}, \texttt{failed=0}) and a second run reports none (\texttt{changed=0}). Ansible itself runs in a container that uses the host's Docker engine, so the same command works on a developer laptop and on EC2.
+
+\subsection{Security of the platform}
+An IDS front end is itself an attack surface, so the platform follows a few basic rules. Passwords are stored only as salted hashes (PHP \texttt{password\_hash}), and bearer tokens are random 256-bit values of which only a SHA-256 hash is kept in the database, so a leaked database does not reveal usable sessions; tokens expire after a configurable time (24\,h by default). Each user can read only their own detection results, which the end-to-end tests check explicitly. Cross-origin requests are accepted only from the configured interface origin. The inference service has no published port and runs as a non-root user, the database lives in a Docker volume rather than in the image, and no secret or private key is stored in the repository. On EC2, SSH is open only to the administrator's address. Transport encryption is not yet configured: port 443 is open, but a TLS certificate requires a domain name, which the student deployment does not have.
+
+\subsection{Lessons from deployment}
+Building the same images on a Windows laptop, in GitHub Actions and on EC2 exposed problems that the research code alone would not have shown. First, a corrupted cached layer of the PHP base image made the backend container fail with an ``exec format error'' on the laptop while the same Dockerfile built correctly elsewhere; the fix was to delete the cached image and rebuild with \texttt{--pull --no-cache}, and the health checks made the failure visible immediately instead of at the first user request. Second, Git on Windows converted line endings to CRLF in the working copy, which shows every file as modified and would break shell scripts copied into Linux images; the committed files keep LF endings, so the images built in CI and on EC2 are unaffected. Third, a statically exported Next.js interface fixes the API address at build time, so the EC2 setup script must write the instance's public address into \texttt{.env} before the images are built. Finally, the setup script adds 2\,GB of swap on instances with less than 3\,GB of memory, such as \texttt{t3.micro}, so that the frontend build does not run out of memory. Each of these issues is now handled by a script or a pipeline step, so a new deployment needs a single command.
 
 \section{Discussion}
 \emph{Small leaks change conclusions.} A 1.55-point change in accuracy looks modest, but it is larger than many of the differences on which IIoT IDS papers rank models. In our reproduction the hybrid's margin over XGBoost (0.11 points) is an order of magnitude smaller than the inflation caused by the two leaks, so model comparisons on Edge-IIoTset are only meaningful under a leak-free protocol.
@@ -315,16 +469,17 @@ An inventory lists the three running application containers and reaches them thr
 
 \emph{An unknown answer is cheap.} The MSP gate needs no retraining and no extra model, only a threshold chosen on validation data. At the 95\% operating point it sends about 4.8\% of known traffic to review, which also removes the least reliable predictions. Records flagged as unknown can be labelled by an analyst and added to the training data, which turns the gate into the first step of the adaptive learning loop that~\cite{akand2026} proposes as future work.
 
+\emph{Recommendations for practitioners.} Four checks would have caught the problems reported here and cost little: (i) split the data before any resampling, scaling or feature selection; (ii) for every text feature, count the values that occur in only one class group (Table~\ref{tab:artifact}); (iii) if a ``zero-day'' claim is made, hold out whole attack types, not individual records; and (iv) report missed attacks and false alarms on normal traffic, not only accuracy, since these two numbers drive the cost of operating an IDS. Packaging the pipeline with containers and CI, as in Section~\ref{sec:deploy}, makes such checks repeatable on every change instead of once per paper.
+
 \section{Limitations}
 The study uses one dataset and the paper's fixed hyperparameters; tuning on leak-free data might narrow or widen the gaps reported here. Three seeds give small standard deviations but are not a substitute for evaluation on independent captures. The LOAO protocol treats each attack type as novel, while related attacks (e.g., the four DDoS floods) share behaviour, which makes some held-out classes easier than truly new attacks. The 95\% acceptance rate is one operating point; a site that values recall over analyst workload would choose differently. The federated setting is a simulation without communication, privacy attacks or secure aggregation. Finally, the complete study (protocol comparison, 36 LOAO folds and the calibration check) took 102 minutes on two CPU cores, about 71\,s per LOAO training run; these times were not optimised.
 
 \section{Conclusion}
-Re-running a published IIoT intrusion detector showed that its headline accuracy is reproducible but inflated: SMOTE before the split and a ``0''/``0.0'' serialization artifact together add 1.55 points of accuracy and 2.56 points of macro-F1. The model also does not perform zero-day detection as claimed; on held-out attack types it either misses the attack or names the wrong one. A confidence-based ``Unknown attack'' gate is a cheap remedy that halves missed attacks at almost no cost in false alarms, while nearest-neighbour scores cover the attacks that confidence misses. We recommend that IIoT IDS studies split before any resampling, audit text-encoded features for provenance artifacts, and report leave-one-attack-out results whenever they claim zero-day detection. Our code, results and deployment are available at \url{https://github.com/WalijahTariq/FL-XAI-Intrusion-Detection-IIoT}.
+Re-running a published IIoT intrusion detector showed that its headline accuracy is reproducible but inflated: SMOTE before the split and a ``0''/``0.0'' serialization artifact together add 1.55 points of accuracy and 2.56 points of macro-F1. The model also does not perform zero-day detection as claimed; on held-out attack types it either misses the attack or names the wrong one. A confidence-based ``Unknown attack'' gate is a cheap remedy that halves missed attacks at almost no cost in false alarms, while nearest-neighbour scores cover the attacks that confidence misses. We recommend that IIoT IDS studies split before any resampling, audit text-encoded features for provenance artifacts, and report leave-one-attack-out results whenever they claim zero-day detection. Future work will extend the evaluation to other IIoT datasets such as TON\_IoT~\cite{alsaedi2020} and CICIoT2023~\cite{neto2023}, test logit-based novelty scores~\cite{liu2020} with neural classifiers, design a per-family rule that combines confidence and nearest-neighbour scores, replace the one-shot federated simulation with multi-round training under secure aggregation, and close the loop by retraining on records that analysts label after they are flagged as unknown. Our code, results and deployment are available at \url{https://github.com/WalijahTariq/FL-XAI-Intrusion-Detection-IIoT}.
 
 \section*{Acknowledgment}
 The author thanks the authors of~\cite{akand2026} for releasing their implementation, on which the reproduction is based, and the creators of Edge-IIoTset~\cite{ferrag2022}.
 
-\IEEEtriggeratref{19}
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 

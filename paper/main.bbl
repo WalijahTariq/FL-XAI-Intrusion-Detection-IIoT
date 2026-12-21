@@ -60,6 +60,35 @@ S.~M. Lundberg and S.-I. Lee, ``A unified approach to interpreting model
   predictions,'' in \emph{Advances in Neural Information Processing Systems},
   vol.~30, 2017, pp. 4765--4774.
 
+\bibitem{meidan2018}
+Y.~Meidan, M.~Bohadana, Y.~Mathov, Y.~Mirsky, A.~Shabtai, D.~Breitenbacher, and
+  Y.~Elovici, ``{N-BaIoT}---network-based detection of {IoT} botnet attacks
+  using deep autoencoders,'' \emph{IEEE Pervasive Comput.}, vol.~17, no.~3, pp.
+  12--22, 2018.
+
+\bibitem{koroniotis2019}
+N.~Koroniotis, N.~Moustafa, E.~Sitnikova, and B.~Turnbull, ``Towards the
+  development of realistic botnet dataset in the {Internet of Things} for
+  network forensic analytics: {Bot-IoT} dataset,'' \emph{Future Gener. Comput.
+  Syst.}, vol. 100, pp. 779--796, 2019.
+
+\bibitem{alsaedi2020}
+A.~Alsaedi, N.~Moustafa, Z.~Tari, A.~Mahmood, and A.~Anwar, ``{TON\_IoT}
+  telemetry dataset: A new generation dataset of {IoT} and {IIoT} for
+  data-driven intrusion detection systems,'' \emph{IEEE Access}, vol.~8, pp.
+  165\,130--165\,150, 2020.
+
+\bibitem{neto2023}
+E.~C.~P. Neto, S.~Dadkhah, R.~Ferreira, A.~Zohourian, R.~Lu, and A.~A.
+  Ghorbani, ``{CICIoT2023}: A real-time dataset and benchmark for large-scale
+  attacks in {IoT} environment,'' \emph{Sensors}, vol.~23, no.~13, p. 5941,
+  2023.
+
+\bibitem{mirsky2018}
+Y.~Mirsky, T.~Doitshman, Y.~Elovici, and A.~Shabtai, ``Kitsune: An ensemble of
+  autoencoders for online network intrusion detection,'' in \emph{Proc. Network
+  and Distributed System Security Symposium (NDSS)}, 2018.
+
 \bibitem{breiman2001}
 L.~Breiman, ``Random forests,'' \emph{Mach. Learn.}, vol.~45, no.~1, pp. 5--32,
   2001.
@@ -81,6 +110,18 @@ T.-M.~H. Hsu, H.~Qi, and M.~Brown, ``Measuring the effects of non-identical
   data distribution for federated visual classification,'' arXiv:1909.06335,
   2019.
 
+\bibitem{ferrag2021}
+M.~A. Ferrag, O.~Friha, L.~Maglaras, H.~Janicke, and L.~Shu, ``Federated deep
+  learning for cyber security in the {Internet of Things}: Concepts,
+  applications, and experimental analysis,'' \emph{IEEE Access}, vol.~9, pp.
+  138\,509--138\,542, 2021.
+
+\bibitem{campos2022}
+E.~M. Campos, P.~F. Saura, A.~Gonz{\'a}lez-Vidal, J.~L. Hern{\'a}ndez-Ramos,
+  J.~B. Bernabe, G.~Baldini, and A.~Skarmeta, ``Evaluating federated learning
+  for intrusion detection in {Internet of Things}: Review and challenges,''
+  \emph{Comput. Netw.}, vol. 203, p. 108661, 2022.
+
 \bibitem{anwer2025}
 R.~W. Anwer, M.~Abrar, M.~Ullah, A.~Salam, and F.~Ullah, ``Advanced intrusion
   detection in the industrial {Internet of Things} using federated learning and
@@ -90,6 +131,22 @@ R.~W. Anwer, M.~Abrar, M.~Ullah, A.~Salam, and F.~Ullah, ``Advanced intrusion
 V.~Z. Mohale and I.~C. Obagbuwa, ``Evaluating machine learning-based intrusion
   detection systems with explainable {AI}: Enhancing transparency and
   interpretability,'' \emph{Front. Comput. Sci.}, vol.~7, May 2025.
+
+\bibitem{wang2020}
+M.~Wang, K.~Zheng, Y.~Yang, and X.~Wang, ``An explainable machine learning
+  framework for intrusion detection systems,'' \emph{IEEE Access}, vol.~8, pp.
+  73\,127--73\,141, 2020.
+
+\bibitem{ribeiro2016}
+M.~T. Ribeiro, S.~Singh, and C.~Guestrin, ````{Why} should {I} trust you?'':
+  Explaining the predictions of any classifier,'' in \emph{Proc. 22nd ACM
+  SIGKDD Int. Conf. Knowledge Discovery and Data Mining}, 2016, pp. 1135--1144.
+
+\bibitem{pineau2021}
+J.~Pineau, P.~Vincent-Lamarre, K.~Sinha, V.~Larivi{\`e}re, A.~Beygelzimer,
+  F.~d'Alch{\'e} Buc, E.~Fox, and H.~Larochelle, ``Improving reproducibility in
+  machine learning research (a report from the {NeurIPS} 2019 reproducibility
+  program),'' \emph{J. Mach. Learn. Res.}, vol.~22, no. 164, pp. 1--20, 2021.
 
 \bibitem{arp2022}
 D.~Arp, E.~Quiring, F.~Pendlebury, A.~Warnecke, F.~Pierazzi, C.~Wressnegger,
@@ -122,6 +179,21 @@ D.~Hendrycks and K.~Gimpel, ``A baseline for detecting misclassified and
   out-of-distribution examples in neural networks,'' in \emph{Proc. Int. Conf.
   Learning Representations (ICLR)}, 2017.
 
+\bibitem{liang2018}
+S.~Liang, Y.~Li, and R.~Srikant, ``Enhancing the reliability of
+  out-of-distribution image detection in neural networks,'' in \emph{Proc. Int.
+  Conf. Learning Representations (ICLR)}, 2018.
+
+\bibitem{lee2018}
+K.~Lee, K.~Lee, H.~Lee, and J.~Shin, ``A simple unified framework for detecting
+  out-of-distribution samples and adversarial attacks,'' in \emph{Advances in
+  Neural Information Processing Systems}, vol.~31, 2018.
+
+\bibitem{liu2020}
+W.~Liu, X.~Wang, J.~Owens, and Y.~Li, ``Energy-based out-of-distribution
+  detection,'' in \emph{Advances in Neural Information Processing Systems},
+  vol.~33, 2020, pp. 21\,464--21\,475.
+
 \bibitem{sun2022}
 Y.~Sun, Y.~Ming, X.~Zhu, and Y.~Li, ``Out-of-distribution detection with deep
   nearest neighbors,'' in \emph{Proc. 39th Int. Conf. Machine Learning (ICML)},
@@ -140,6 +212,26 @@ H.~Hindy, R.~Atkinson, C.~Tachtatzis, J.-N. Colin, E.~Bayne, and X.~Bellekens,
 S.~Fuhrman, O.~Gungor, and T.~Rosing, ``{CND-IDS}: Continual novelty detection
   for intrusion detection systems,'' in \emph{Proc. 62nd ACM/IEEE Design
   Automation Conference (DAC)}, 2025.
+
+\bibitem{shahin2017}
+M.~Shahin, M.~Ali~Babar, and L.~Zhu, ``Continuous integration, delivery and
+  deployment: A systematic review on approaches, tools, challenges and
+  practices,'' \emph{IEEE Access}, vol.~5, pp. 3909--3943, 2017.
+
+\bibitem{sculley2015}
+D.~Sculley, G.~Holt, D.~Golovin, E.~Davydov, T.~Phillips, D.~Ebner,
+  V.~Chaudhary, M.~Young, J.-F. Crespo, and D.~Dennison, ``Hidden technical
+  debt in machine learning systems,'' in \emph{Advances in Neural Information
+  Processing Systems}, vol.~28, 2015, pp. 2503--2511.
+
+\bibitem{kreuzberger2023}
+D.~Kreuzberger, N.~K{\"u}hl, and S.~Hirschl, ``Machine learning operations
+  ({MLOps}): Overview, definition, and architecture,'' \emph{IEEE Access},
+  vol.~11, pp. 31\,866--31\,879, 2023.
+
+\bibitem{merkel2014}
+D.~Merkel, ``Docker: Lightweight {Linux} containers for consistent development
+  and deployment,'' \emph{Linux J.}, vol. 2014, no. 239, p.~2, 2014.
 
 \bibitem{zadrozny2002}
 B.~Zadrozny and C.~Elkan, ``Transforming classifier scores into accurate

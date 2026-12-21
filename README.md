@@ -12,7 +12,7 @@ with **Ansible**. The research is written up as an IEEE-format journal manuscrip
 |---|---|
 | Repository | https://github.com/WalijahTariq/FL-XAI-Intrusion-Detection-IIoT |
 | Research results site (GitHub Pages) | https://walijahtariq.github.io/FL-XAI-Intrusion-Detection-IIoT/ |
-| Live platform (AWS EC2) | `http://<EC2-PUBLIC-IP>/` *(fill in after deployment, section 5)* |
+| Live platform (AWS EC2) | http://3.107.36.131/ (PHP API: http://3.107.36.131:8000/api/health) |
 | Manuscript | [paper/Journal_Manuscript.pdf](paper/Journal_Manuscript.pdf) |
 
 ---
@@ -256,7 +256,9 @@ metrics, and a browser run of register → detect → history. Screenshots are u
 
 | Instance | Region | Type | vCPU / RAM | OS | Public IP |
 |---|---|---|---|---|---|
-| *(fill in)* | | | | Ubuntu 24.04 | |
+| i-0eecefeacc3e9d123 (fl-xai-ids-server) | ap-southeast-2 (Sydney) | t3.micro | 2 vCPU / 1 GiB | Ubuntu 24.04 | 3.107.36.131 |
+
+Measured from Islamabad (median / p95 ms, n=50): website 385.3 / 411.4, API health 388.6 / 419.4, catalog 389.1 / 404.6, detection 403.9 / 517.9. Almost all of this is network distance to Sydney.
 
 Evidence: `docs/screenshots/ec2-instance.png`, `ec2-security-group.png`, `ec2-live-site.png`.
 
